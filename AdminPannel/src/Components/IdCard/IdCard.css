@@ -1,0 +1,334 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* ------------------------------------------------------------------ */
+/*  Theme – every colour of this component lives here.                 */
+/*  Override these variables (parent or className) to re-theme only    */
+/*  this component.                                                    */
+/* ------------------------------------------------------------------ */
+.id-card-report {
+  --idc-accent: #0ea5e9;
+  --idc-accent-dark: #0284c7;
+  --idc-purple: #7c4dd6;
+  --idc-head: #0ea5e9;          /* table header (sky blue) */
+  --idc-head-2: #38bdf8;
+  --idc-zebra: #f5fbff;
+  --idc-icon-size: 36px;        /* print / check / reset buttons */
+  --idc-sky-50: #f0f9ff;
+  --idc-sky-100: #e0f2fe;
+  --idc-sky-200: #bae6fd;
+  --idc-border: #7dd3fc;
+  --idc-line: #cfe8f8;          /* table borders */
+  --idc-ink: #0c2a43;
+  --idc-muted: #4b7391;
+  --idc-placeholder: #7da3bf;
+  --idc-danger: #dc2626;
+  --idc-ok: #16a34a;
+  --idc-surface: #ffffff;
+
+  --idc-height: 44px;
+  --idc-radius: 12px;
+  --idc-result-height: 380px; /* min height of the area under the controls */
+
+  font-family: "Manrope", system-ui, sans-serif;
+  color: var(--idc-ink);
+  background: var(--idc-surface);
+  padding: 24px 16px 32px;
+  container-type: inline-size;
+}
+.id-card-report *,
+.id-card-report *::before,
+.id-card-report *::after { box-sizing: border-box; }
+
+/* ---------- Top section : everything in one line ---------- */
+.idc-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+/* ---------- Dropdown ---------- */
+.idc-field { flex: 0 1 160px; min-width: 130px; }
+
+.idc-field__box {
+  position: relative;
+  height: var(--idc-height);
+  border: 1.5px solid var(--idc-border);
+  border-radius: var(--idc-radius);
+  background: #fff;
+}
+.idc-field__box--filled { background: var(--idc-sky-100); }
+.idc-field__box:hover { border-color: var(--idc-accent); }
+.idc-field__box--open,
+.idc-field__box:focus-within {
+  border-color: var(--idc-accent-dark);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+}
+.idc-field__btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 62px 0 14px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--idc-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  outline: none;
+}
+.idc-field__box--empty .idc-field__btn { color: var(--idc-placeholder); font-weight: 500; }
+
+.idc-field__label {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  background: var(--idc-surface);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--idc-accent-dark);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.idc-field__star { color: var(--idc-danger); }
+
+.idc-field__chevron {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 100%;
+  color: var(--idc-accent-dark);
+  pointer-events: none;
+}
+.idc-field__chevron svg { transition: transform 0.2s; }
+.idc-field__box--open .idc-field__chevron svg { transform: rotate(180deg); }
+
+.idc-field__clear {
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--idc-muted);
+  cursor: pointer;
+}
+.idc-field__clear:hover { background: var(--idc-sky-200); color: var(--idc-ink); }
+
+.idc-field__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  z-index: 40;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  max-height: 280px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1.5px solid var(--idc-border);
+  border-radius: var(--idc-radius);
+  box-shadow: 0 12px 28px rgba(12, 42, 67, 0.16);
+}
+.idc-field__option {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--idc-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.idc-field__option--active { background: var(--idc-sky-100); }
+.idc-field__option--selected { background: var(--idc-accent); color: #fff; font-weight: 800; }
+
+/* ---------- Buttons ---------- */
+.idc-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--idc-height);
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--idc-radius);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+}
+.idc-btn:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+.idc-btn--primary {
+  background: linear-gradient(135deg, #29b6f6, var(--idc-purple));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(124, 77, 214, 0.3);
+}
+/* Id Card Layout's – light blue + sky blue mix */
+.idc-btn--layout {
+  padding: 0 18px;
+  background: linear-gradient(135deg, #bae6fd, #38bdf8);
+  color: var(--idc-ink);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
+}
+.idc-btn--icon {
+  width: var(--idc-icon-size);
+  height: var(--idc-icon-size);
+  padding: 0;
+  border-radius: 10px;
+  background: var(--idc-accent);
+  color: #fff;
+}
+.idc-btn--ok { background: var(--idc-ok); }
+.idc-btn--danger { background: var(--idc-danger); }
+.idc-btn:disabled {
+  background: var(--idc-sky-200);
+  color: #fff;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.idc-btn:focus-visible { outline: 3px solid rgba(14, 165, 233, 0.45); outline-offset: 2px; }
+
+/* ---------- Area under the controls (same container, plain white) ---------- */
+.idc-body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: var(--idc-result-height);
+  margin-top: 22px;
+}
+.idc-empty {
+  margin: 70px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--idc-ink);
+}
+
+/* ---------- Student table ---------- */
+.idc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--idc-border);
+  border-radius: var(--idc-radius);
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12);
+}
+.idc-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-weight: 500;
+}
+.idc-table th,
+.idc-table td {
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--idc-line);
+  white-space: nowrap;
+}
+.idc-table tr > :first-child { border-left: 0; }
+.idc-table tr > :last-child { border-right: 0; }
+.idc-table tbody tr:last-child td { border-bottom: 0; }
+.idc-table thead th {
+  background: linear-gradient(135deg, var(--idc-head), var(--idc-head-2));
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.idc-table tbody tr:nth-child(even) { background: var(--idc-zebra); }
+.idc-table tbody tr:hover { background: var(--idc-sky-100); }
+.idc-table tbody tr.is-selected { background: var(--idc-sky-200); }
+.idc-col-check { width: 52px; text-align: center !important; }
+
+/* checkbox */
+.idc-check {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  vertical-align: middle;
+  border: 2px solid #9fd4f3;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+}
+.idc-table thead .idc-check { border-color: #fff; background: transparent; }
+.idc-check:hover { border-color: var(--idc-accent); }
+.idc-check:checked {
+  border-color: var(--idc-accent-dark);
+  background: var(--idc-accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 80% no-repeat;
+}
+.idc-table thead .idc-check:checked { background-color: rgba(255, 255, 255, 0.28); border-color: #fff; }
+.idc-check:focus-visible { outline: 3px solid rgba(14, 165, 233, 0.45); outline-offset: 2px; }
+
+/* status badge */
+.idc-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.idc-badge--issued { background: #e6f7ee; color: #1f8a56; }
+.idc-badge--pending { background: #fff3e0; color: #b7791f; }
+
+/* ---------- Responsive (based on the component width) ---------- */
+@container (max-width: 900px) {
+  .idc-toolbar { flex-wrap: wrap; gap: 16px 12px; }
+}
+@container (max-width: 560px) {
+  .idc-field { flex: 1 1 100%; }
+  .idc-btn--primary { flex: 1 1 80px; }
+  .idc-btn--layout { flex: 2 1 140px; }
+  .idc-empty { font-size: 17px; }
+  .idc-table { font-size: 13px; }
+  .idc-table th,
+  .idc-table td { padding: 7px 10px; }
+}
+
+/* ---------- Print : only the table ---------- */
+@media print {
+  .idc-no-print { display: none !important; }
+  .id-card-report { padding: 0; }
+  .idc-body { margin-top: 0; min-height: 0; }
+  .idc-print-skip { display: none; }
+  .idc-col-check { display: none; }
+  .idc-table thead th,
+  .idc-badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-card-report * { transition: none !important; }
+}
