@@ -1,0 +1,483 @@
+
+/* ==========================================
+   AGE ANALYSIS
+   Royal Blue | Sky Blue | White
+   Responsive Design
+========================================== */
+
+.ageAnalysis {
+  --age-primary: #3478F6;
+  --age-primary-dark: #2452A4;
+  --age-hover: #2865D8;
+  --age-sky: #E1F1FF;
+  --age-ice: #F0F6FF;
+  --age-white: #FFFFFF;
+  --age-text: #263449;
+  --age-muted: #718096;
+  --age-border: #D7E2F0;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 6px;
+  background: #F5F9FD;
+  color: var(--age-text);
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.ageAnalysis *,
+.ageAnalysis *::before,
+.ageAnalysis *::after {
+  box-sizing: border-box;
+}
+
+/* ================= HEADER ================= */
+
+.ageAnalysis__header {
+  min-height: 76px;
+  background: var(--age-white);
+  border: 1px solid #E7EEF7;
+  border-radius: 8px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.ageAnalysis__back {
+  width: 28px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: var(--age-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.ageAnalysis__back:hover {
+  color: var(--age-primary);
+}
+
+.ageAnalysis__heading {
+  flex: 1;
+}
+
+.ageAnalysis__heading h2 {
+  margin: 0 0 4px;
+  font-size: 25px;
+  font-weight: 500;
+  color: #172B45;
+}
+
+.ageAnalysis__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--age-primary);
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+
+.ageAnalysis__breadcrumb svg {
+  color: #8494A8;
+}
+
+/* HEADER ACTIONS */
+
+.ageAnalysis__headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ageAnalysis__actionBtn,
+.ageAnalysis__excelBtn {
+  height: 40px;
+  border: none;
+  border-radius: 9px;
+  background: var(--age-primary);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.2s ease;
+}
+
+.ageAnalysis__actionBtn {
+  padding: 0 17px;
+  font-size: 15px;
+}
+
+.ageAnalysis__excelBtn {
+  width: 44px;
+}
+
+.ageAnalysis__actionBtn:hover,
+.ageAnalysis__excelBtn:hover {
+  background: var(--age-hover);
+}
+
+/* ================= CONTENT ================= */
+
+.ageAnalysis__content {
+  background: var(--age-white);
+  border-radius: 8px;
+  padding: 25px;
+  min-height: 680px;
+  border: 1px solid #EDF2F8;
+}
+
+/* ================= FILTERS ================= */
+
+.ageAnalysis__filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.ageAnalysis__field {
+  width: 140px;
+  position: relative;
+  padding-top: 13px;
+}
+
+.ageAnalysis__field label {
+  position: absolute;
+  top: 0;
+  left: 17px;
+  z-index: 1;
+  padding: 0 5px;
+  background: white;
+  font-size: 14px;
+  color: var(--age-primary);
+}
+
+.ageAnalysis__field label span {
+  color: #E53935;
+}
+
+.ageAnalysis__selectWrap,
+.ageAnalysis__dateWrap {
+  width: 100%;
+  height: 43px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #C8D7E8;
+  border-radius: 7px;
+  background: white;
+}
+
+.ageAnalysis__selectWrap select {
+  width: 100%;
+  height: 100%;
+  padding: 0 35px 0 14px;
+  border: none;
+  outline: none;
+  appearance: none;
+  background: transparent;
+  color: var(--age-text);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.ageAnalysis__selectWrap svg {
+  position: absolute;
+  right: 11px;
+  color: #657991;
+  pointer-events: none;
+}
+
+.ageAnalysis__selectWrap:focus-within,
+.ageAnalysis__dateWrap:focus-within {
+  border-color: var(--age-primary);
+}
+
+/* DATE */
+
+.ageAnalysis__dateField {
+  width: 177px;
+}
+
+.ageAnalysis__dateWrap {
+  background: var(--age-ice);
+  border-color: #BBD5FF;
+}
+
+.ageAnalysis__dateWrap input {
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--age-primary-dark);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ageAnalysis__dateWrap svg {
+  display: none;
+}
+
+/* GET BUTTON */
+
+.ageAnalysis__getBtn {
+  height: 41px;
+  min-width: 42px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 8px;
+  background: var(--age-primary);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ageAnalysis__getBtn:hover {
+  background: var(--age-hover);
+  transform: translateY(-1px);
+}
+
+/* ================= TABLE ================= */
+
+.ageAnalysis__tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--age-border);
+}
+
+.ageAnalysis__table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.ageAnalysis__table thead {
+  background: var(--age-primary);
+  color: white;
+}
+
+.ageAnalysis__table th {
+  height: 42px;
+  padding: 10px 12px;
+  border-right: 1px solid rgba(255,255,255,0.4);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ageAnalysis__table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--age-border);
+  font-size: 14px;
+}
+
+/* ================= EMPTY STATE ================= */
+
+.ageAnalysis__emptyCell {
+  height: 445px;
+  padding: 0 !important;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ageAnalysis__emptyState {
+  min-height: 445px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.ageAnalysis__illustration {
+  width: 190px;
+  height: 250px;
+  margin-bottom: 5px;
+}
+
+.ageAnalysis__illustration svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ageAnalysis__emptyState h3 {
+  margin: 8px 0 5px;
+  color: #172B45;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.ageAnalysis__emptyState p {
+  margin: 3px 0;
+  color: var(--age-muted);
+  font-size: 13px;
+}
+
+/* ================= VIEW BUTTON ================= */
+
+.ageAnalysis__viewBtn {
+  padding: 7px 15px;
+  border: none;
+  border-radius: 5px;
+  background: var(--age-primary);
+  color: white;
+  cursor: pointer;
+}
+
+.ageAnalysis__viewBtn:hover {
+  background: var(--age-hover);
+}
+
+/* ================= PRINT ================= */
+
+@media print {
+  .ageAnalysis {
+    background: white;
+    padding: 0;
+  }
+
+  .ageAnalysis__back,
+  .ageAnalysis__headerActions,
+  .ageAnalysis__getBtn {
+    display: none !important;
+  }
+
+  .ageAnalysis__content {
+    border: none;
+    padding: 10px 0;
+  }
+
+  .ageAnalysis__tableContainer {
+    overflow: visible;
+  }
+
+  .ageAnalysis__table {
+    min-width: 100%;
+  }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 768px) {
+  .ageAnalysis__header {
+    padding: 12px 15px;
+    gap: 12px;
+  }
+
+  .ageAnalysis__heading h2 {
+    font-size: 21px;
+  }
+
+  .ageAnalysis__breadcrumb {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .ageAnalysis__content {
+    padding: 18px 14px;
+  }
+
+  .ageAnalysis__filters {
+    gap: 12px;
+  }
+
+  .ageAnalysis__field {
+    width: calc(50% - 6px);
+  }
+
+  .ageAnalysis__dateField {
+    width: calc(50% - 6px);
+  }
+
+  .ageAnalysis__getBtn {
+    min-width: 75px;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 480px) {
+  .ageAnalysis__header {
+    min-height: 70px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .ageAnalysis__heading h2 {
+    font-size: 18px;
+  }
+
+  .ageAnalysis__breadcrumb {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .ageAnalysis__headerActions {
+    gap: 6px;
+  }
+
+  .ageAnalysis__actionBtn {
+    width: 38px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .ageAnalysis__actionBtn svg {
+    width: 17px;
+  }
+
+  .ageAnalysis__excelBtn {
+    width: 36px;
+  }
+
+  .ageAnalysis__content {
+    padding: 15px 10px;
+  }
+
+  .ageAnalysis__filters {
+    gap: 12px;
+  }
+
+  .ageAnalysis__field,
+  .ageAnalysis__dateField {
+    width: 100%;
+  }
+
+  .ageAnalysis__getBtn {
+    width: 100%;
+  }
+
+  .ageAnalysis__emptyCell,
+  .ageAnalysis__emptyState {
+    min-height: 350px;
+    height: 350px;
+  }
+
+  .ageAnalysis__illustration {
+    width: 150px;
+    height: 205px;
+  }
+
+  .ageAnalysis__emptyState h3 {
+    font-size: 19px;
+  }
+
+  .ageAnalysis__emptyState p {
+    max-width: 250px;
+    line-height: 1.5;
+  }
+}

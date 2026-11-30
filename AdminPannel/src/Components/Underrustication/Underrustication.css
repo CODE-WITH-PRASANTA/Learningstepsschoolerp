@@ -1,0 +1,137 @@
+
+/* ==========================================
+   UNDERRUSTICATION - EMPTY STATE
+   Royal Blue | Sky Blue | White
+   Fully Responsive
+========================================== */
+
+.underRustication {
+  --ur-primary: #3478F6;
+  --ur-dark: #2452A4;
+  --ur-sky: #87CEEB;
+  --ur-light: #E1F1FF;
+  --ur-ice: #F0F6FF;
+
+  width: 100%;
+  min-height: 420px;
+  padding: 35px 20px 45px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: #FFFFFF;
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Illustration */
+
+.underRustication__illustration {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.underRustication__doll {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Text Content */
+
+.underRustication__content {
+  width: 100%;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.underRustication__content h2 {
+  margin: 0 0 12px;
+
+  color: var(--ur-dark);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.underRustication__content p {
+  margin: 0;
+
+  color: #718096;
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .underRustication {
+    min-height: 380px;
+    padding: 30px 18px 35px;
+  }
+
+  .underRustication__doll {
+    width: 230px;
+  }
+
+  .underRustication__illustration {
+    margin-bottom: 15px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .underRustication {
+    min-height: 330px;
+    padding: 25px 15px 30px;
+  }
+
+  .underRustication__doll {
+    width: 205px;
+  }
+
+  .underRustication__illustration {
+    margin-bottom: 12px;
+  }
+
+  .underRustication__content h2 {
+    font-size: 22px;
+    margin-bottom: 9px;
+  }
+
+  .underRustication__content p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 360px) {
+  .underRustication {
+    min-height: 300px;
+    padding: 20px 12px 25px;
+  }
+
+  .underRustication__doll {
+    width: 180px;
+  }
+
+  .underRustication__content h2 {
+    font-size: 20px;
+  }
+
+  .underRustication__content p {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,254 @@
+
+/* =========================================
+   BIRTHDATE PAGE
+   Royal Blue | Sky Blue | White
+========================================= */
+
+.birthdayPage {
+  --birthday-primary: #3478F6;
+  --birthday-dark: #2452A4;
+  --birthday-hover: #2865D8;
+  --birthday-sky: #E1F1FF;
+  --birthday-ice: #F0F6FF;
+
+  width: 100%;
+  min-height: 450px;
+  padding: 28px;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* SEARCH AREA */
+
+.birthdayPage__search {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.birthdayPage__dateGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.birthdayPage__dateGroup label {
+  color: var(--birthday-primary);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.birthdayPage__dateGroup label span {
+  color: #EF4444;
+}
+
+.birthdayPage__dateGroup input {
+  width: 185px;
+  height: 42px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #BBD5FF;
+  border-radius: 5px;
+  background: var(--birthday-ice);
+  color: var(--birthday-dark);
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+}
+
+.birthdayPage__dateGroup input:focus {
+  border-color: var(--birthday-primary);
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.12);
+}
+
+/* GET BUTTON */
+
+.birthdayPage__getBtn {
+  min-width: 58px;
+  height: 42px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 8px;
+  background: var(--birthday-primary);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.birthdayPage__getBtn:hover {
+  background: var(--birthday-hover);
+  transform: translateY(-1px);
+}
+
+.birthdayPage__getBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ERROR */
+
+.birthdayPage__error {
+  margin-top: 18px;
+  color: #DC2626;
+  font-size: 14px;
+}
+
+/* EMPTY STATE */
+
+.birthdayEmpty {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.birthdayEmpty__illustration {
+  display: block;
+  width: 220px;
+  max-width: 80%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.birthdayEmpty h2 {
+  margin: 8px 0;
+  color: var(--birthday-dark);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.birthdayEmpty p {
+  margin: 4px 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+/* STUDENT RESULTS */
+
+.birthdayResults {
+  margin-top: 35px;
+}
+
+.birthdayResults__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: var(--birthday-dark);
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.birthdayResults__heading span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: var(--birthday-sky);
+  color: var(--birthday-primary);
+  font-size: 13px;
+}
+
+.birthdayResults__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.birthdayStudent {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #DCE9FF;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(36, 82, 164, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.birthdayStudent:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(36, 82, 164, 0.11);
+}
+
+.birthdayStudent__avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--birthday-sky);
+  color: var(--birthday-primary);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.birthdayStudent__info h3 {
+  margin: 0 0 6px;
+  color: var(--birthday-dark);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.birthdayStudent__info p {
+  margin: 3px 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .birthdayPage {
+    padding: 18px 14px;
+  }
+
+  .birthdayPage__search {
+    align-items: flex-end;
+    gap: 9px;
+  }
+
+  .birthdayPage__dateGroup {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .birthdayPage__dateGroup input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .birthdayPage__getBtn {
+    flex-shrink: 0;
+  }
+
+  .birthdayEmpty {
+    min-height: 350px;
+  }
+
+  .birthdayEmpty__illustration {
+    width: 190px;
+  }
+
+  .birthdayEmpty h2 {
+    font-size: 19px;
+  }
+
+  .birthdayResults__grid {
+    grid-template-columns: 1fr;
+  }
+}
