@@ -1,0 +1,1465 @@
+
+/* =========================================================
+   ACADEMIC PROMOTION MAIN
+   PREMIUM ROYAL BLUE & SKY BLUE THEME
+   Responsive: Desktop | Laptop | Tablet | Mobile
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ================= COLOR SYSTEM ================= */
+
+.AcademicpromotionMain {
+  --ap-primary: #3478F6;
+  --ap-primary-dark: #2452A4;
+  --ap-primary-hover: #2865D8;
+
+  --ap-sky: #E1F1FF;
+  --ap-ice: #F0F6FF;
+
+  --ap-heading: #2452A4;
+  --ap-text: #344563;
+  --ap-muted: #64748B;
+
+  --ap-border: #D7E6FA;
+  --ap-white: #FFFFFF;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 10px;
+
+  overflow-x: clip;
+
+  color: var(--ap-text);
+  font-family: 'Poppins', sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #F0F6FF 0%,
+    #FFFFFF 50%,
+    #EAF3FF 100%
+  );
+
+  -webkit-font-smoothing: antialiased;
+}
+
+.AcademicpromotionMain *,
+.AcademicpromotionMain *::before,
+.AcademicpromotionMain *::after {
+  box-sizing: border-box;
+}
+
+.AcademicpromotionMain button,
+.AcademicpromotionMain select {
+  font-family: inherit;
+}
+
+/* =========================================================
+   HOME SCREEN
+========================================================= */
+
+.AcademicpromotionMain__home {
+  width: 100%;
+  min-height: calc(100vh - 20px);
+
+  padding: clamp(30px, 4vw, 65px)
+           clamp(16px, 3vw, 45px);
+
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 10%,
+      rgba(52, 120, 246, 0.07),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 90% 90%,
+      rgba(100, 170, 245, 0.08),
+      transparent 45%
+    ),
+    #FFFFFF;
+}
+
+/* ================= HEADING ================= */
+
+.AcademicpromotionMain__heading {
+  text-align: center;
+  margin: 0 auto clamp(30px, 4vw, 48px);
+}
+
+.AcademicpromotionMain__heading h1 {
+  margin: 0;
+
+  color: #2452A4;
+
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1.2px;
+}
+
+.AcademicpromotionMain__heading p {
+  margin: 12px 0 0;
+
+  color: #344563;
+
+  font-size: clamp(14px, 1.5vw, 20px);
+  line-height: 1.6;
+}
+
+/* =========================================================
+   PROMOTION CARDS
+========================================================= */
+
+.AcademicpromotionMain__cards {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: clamp(18px, 2.6vw, 40px);
+
+  width: 100%;
+}
+
+.AcademicpromotionMain__card {
+  min-width: 0;
+  min-height: clamp(260px, 24vw, 325px);
+
+  padding: 35px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  border: 1.5px solid #D7E6FA;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F8FBFF
+  );
+
+  color: #344563;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 25px rgba(36, 82, 164, 0.055);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Student Card */
+
+.AcademicpromotionMain__card--student {
+  background: linear-gradient(
+    145deg,
+    #E1F1FF,
+    #F0F6FF
+  );
+
+  border-color: #3478F6;
+
+  box-shadow:
+    0 12px 30px rgba(52, 120, 246, 0.10);
+}
+
+/* Card Hover */
+
+.AcademicpromotionMain__card:hover {
+  transform: translateY(-5px);
+
+  border-color: #3478F6;
+
+  background: linear-gradient(
+    145deg,
+    #E1F1FF,
+    #FFFFFF
+  );
+
+  box-shadow:
+    0 18px 40px rgba(36, 82, 164, 0.12);
+}
+
+.AcademicpromotionMain__card:focus-visible {
+  outline: 3px solid rgba(52, 120, 246, 0.35);
+  outline-offset: 4px;
+}
+
+/* Card Icon */
+
+.AcademicpromotionMain__cardIcon {
+  width: 88px;
+  height: 88px;
+
+  flex-shrink: 0;
+
+  margin-bottom: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #D2EBFF,
+    #B9DEFF
+  );
+
+  color: #2452A4;
+
+  box-shadow:
+    0 5px 15px rgba(52, 120, 246, 0.08);
+
+  transition: transform 0.3s ease;
+}
+
+.AcademicpromotionMain__cardIcon svg {
+  width: 38px;
+  height: 38px;
+}
+
+.AcademicpromotionMain__card:hover
+.AcademicpromotionMain__cardIcon {
+  transform: scale(1.07);
+}
+
+/* Card Title */
+
+.AcademicpromotionMain__card h2 {
+  margin: 0 0 18px;
+
+  color: #2452A4;
+
+  font-size: clamp(19px, 1.8vw, 25px);
+  font-weight: 600;
+}
+
+/* Card Description */
+
+.AcademicpromotionMain__card p {
+  max-width: 390px;
+  margin: 0;
+
+  color: #344563;
+
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.75;
+}
+
+.AcademicpromotionMain .desktop-break {
+  display: block;
+}
+
+/* =========================================================
+   PROMOTION SCREEN
+========================================================= */
+
+.AcademicpromotionMain__wrapper {
+  width: 100%;
+  min-height: calc(100vh - 20px);
+
+  margin: 0 auto;
+
+  padding: clamp(16px, 2vw, 26px);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 23px;
+
+  background: #FFFFFF;
+
+  box-shadow:
+    0 15px 50px rgba(36, 82, 164, 0.09),
+    0 2px 8px rgba(36, 82, 164, 0.025);
+}
+
+/* ================= TOP HEADER ================= */
+
+.AcademicpromotionMain__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.AcademicpromotionMain__topbar h2 {
+  margin: 0;
+
+  color: #2452A4;
+
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 650;
+}
+
+/* Back Button */
+
+.AcademicpromotionMain__backBtn {
+  min-width: 136px;
+  min-height: 50px;
+
+  padding: 0 20px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  border: none;
+  border-radius: 13px;
+
+  background: linear-gradient(
+    135deg,
+    #3478F6,
+    #2452A4
+  );
+
+  color: #FFFFFF;
+
+  font-size: 17px;
+  font-weight: 500;
+
+  box-shadow:
+    0 5px 14px rgba(52, 120, 246, 0.20);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.AcademicpromotionMain__backBtn:hover {
+  background: linear-gradient(
+    135deg,
+    #2865D8,
+    #1E468F
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(52, 120, 246, 0.25);
+}
+
+.AcademicpromotionMain__backBtn:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   STEPPER
+========================================================= */
+
+.AcademicpromotionMain__stepper {
+  width: 100%;
+  min-height: 86px;
+
+  padding: 14px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 29px;
+
+  border: 1px solid #D7E6FA;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    105deg,
+    #DCEEFF,
+    #CBE4FF 50%,
+    #DCEEFF
+  );
+}
+
+.AcademicpromotionMain__step {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  flex-shrink: 0;
+}
+
+/* Step Number */
+
+.AcademicpromotionMain__stepNumber {
+  width: 41px;
+  height: 41px;
+  min-width: 41px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+
+  color: #344563;
+
+  font-size: 19px;
+  font-weight: 500;
+}
+
+/* Active Step */
+
+.AcademicpromotionMain__step--active
+.AcademicpromotionMain__stepNumber {
+  border-color: #3478F6;
+
+  background: #FFFFFF;
+
+  color: #2452A4;
+}
+
+/* Step Text */
+
+.AcademicpromotionMain__stepText h3 {
+  margin: 0;
+
+  color: #2452A4;
+
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.AcademicpromotionMain__stepText p {
+  margin: 3px 0 0;
+
+  color: #344563;
+
+  font-size: 15px;
+
+  white-space: nowrap;
+}
+
+/* Step Line */
+
+.AcademicpromotionMain__stepLine {
+  height: 2px;
+  min-width: 20px;
+
+  flex: 1;
+
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* =========================================================
+   STUDENT SELECTION
+========================================================= */
+
+.AcademicpromotionMain__selection {
+  width: 100%;
+  min-height: 428px;
+
+  padding: clamp(18px, 2vw, 30px);
+
+  border: 1px solid #D7E6FA;
+  border-radius: 13px;
+
+  background: #FFFFFF;
+
+  box-shadow:
+    0 5px 12px rgba(36, 82, 164, 0.07);
+}
+
+/* Selection Header */
+
+.AcademicpromotionMain__selectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 29px;
+}
+
+.AcademicpromotionMain__selectionHeader h2 {
+  margin: 0;
+
+  color: #2452A4;
+
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 600;
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.AcademicpromotionMain__stats {
+  min-height: 72px;
+
+  padding: 10px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(14px, 2vw, 26px);
+
+  border: 1px solid #D7E6FA;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #F0F6FF,
+    #E1F1FF
+  );
+}
+
+.AcademicpromotionMain__stat {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #3478F6;
+}
+
+.AcademicpromotionMain__stat > svg {
+  flex-shrink: 0;
+
+  color: #3478F6;
+}
+
+.AcademicpromotionMain__stat > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1px;
+}
+
+.AcademicpromotionMain__stat span {
+  color: #2452A4;
+
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.AcademicpromotionMain__stat strong {
+  color: #344563;
+
+  font-size: 19px;
+  line-height: 1.15;
+  font-weight: 650;
+}
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+.AcademicpromotionMain__filters {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+
+  align-items: center;
+
+  gap: clamp(12px, 1.3vw, 20px);
+}
+
+.AcademicpromotionMain__field {
+  position: relative;
+
+  min-width: 0;
+  height: 51px;
+}
+
+/* Floating Labels */
+
+.AcademicpromotionMain__field label {
+  position: absolute;
+
+  top: -19px;
+  left: 16px;
+
+  z-index: 2;
+
+  padding: 0 5px;
+
+  background: #FFFFFF;
+
+  color: #3478F6;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+.AcademicpromotionMain__field label span {
+  color: #E54848;
+}
+
+/* Dropdowns */
+
+.AcademicpromotionMain__field select {
+  width: 100%;
+  height: 51px;
+
+  min-width: 0;
+
+  padding: 0 36px 0 14px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: 1px solid #D7E6FA;
+  border-radius: 9px;
+
+  outline: none;
+
+  background-color: #FFFFFF;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%233478F6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+
+  color: #344563;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* First Dropdown */
+
+.AcademicpromotionMain__field:first-child select {
+  background-color: #EAF2FC;
+
+  color: #2452A4;
+
+  font-weight: 600;
+}
+
+/* Dropdown Hover */
+
+.AcademicpromotionMain__field select:hover {
+  border-color: #3478F6;
+}
+
+/* Dropdown Focus */
+
+.AcademicpromotionMain__field select:focus {
+  border-color: #3478F6;
+
+  box-shadow:
+    0 0 0 3px rgba(52, 120, 246, 0.12);
+}
+
+.AcademicpromotionMain__field select option {
+  background: #FFFFFF;
+  color: #344563;
+}
+
+/* =========================================================
+   GET STUDENTS BUTTON
+========================================================= */
+
+.AcademicpromotionMain__getBtn {
+  min-width: 180px;
+  min-height: 51px;
+
+  padding: 0 22px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    135deg,
+    #3478F6,
+    #2452A4
+  );
+
+  color: #FFFFFF;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 14px rgba(52, 120, 246, 0.18);
+
+  transition: all 0.2s ease;
+}
+
+.AcademicpromotionMain__getBtn:hover {
+  background: linear-gradient(
+    135deg,
+    #2865D8,
+    #1E468F
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 19px rgba(52, 120, 246, 0.25);
+}
+
+.AcademicpromotionMain__getBtn:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   MESSAGE AREA
+========================================================= */
+
+.AcademicpromotionMain__message {
+  width: 100%;
+  min-height: 70px;
+
+  margin-top: 35px;
+  padding: 17px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #E5EDF8;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    110deg,
+    #F0F6FF,
+    #F8FBFF
+  );
+
+  color: #344563;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+/* =========================================================
+   BOTTOM ACTIONS
+========================================================= */
+
+.AcademicpromotionMain__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  margin-top: 30px;
+}
+
+/* Previous Button */
+
+.AcademicpromotionMain__previousBtn {
+  min-width: 145px;
+  min-height: 50px;
+
+  padding: 0 27px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #B9D3FA;
+  border-radius: 9px;
+
+  background: #FFFFFF;
+
+  color: #3478F6;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+/* Next Button */
+
+.AcademicpromotionMain__nextBtn {
+  min-width: 105px;
+  min-height: 50px;
+
+  padding: 0 27px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    135deg,
+    #3478F6,
+    #2452A4
+  );
+
+  color: #FFFFFF;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.AcademicpromotionMain__nextBtn:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #2865D8,
+    #1E468F
+  );
+
+  transform: translateY(-2px);
+}
+
+/* Disabled Buttons */
+
+.AcademicpromotionMain__previousBtn:disabled,
+.AcademicpromotionMain__nextBtn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   LARGE LAPTOPS
+========================================================= */
+
+@media (min-width: 1400px) {
+  .AcademicpromotionMain__home {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+
+  .AcademicpromotionMain__wrapper {
+    padding: 26px;
+  }
+
+  .AcademicpromotionMain__selection {
+    padding: 30px;
+  }
+}
+
+/* =========================================================
+   LAPTOPS
+========================================================= */
+
+@media (max-width: 1100px) {
+  .AcademicpromotionMain__selectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .AcademicpromotionMain__stats {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .AcademicpromotionMain__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    row-gap: 28px;
+    column-gap: 20px;
+  }
+
+  .AcademicpromotionMain__getBtn {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   TABLETS
+========================================================= */
+
+@media (max-width: 768px) {
+  .AcademicpromotionMain {
+    padding: 7px;
+  }
+
+  .AcademicpromotionMain__home {
+    min-height: calc(100vh - 14px);
+
+    padding: 35px 18px;
+
+    border-radius: 15px;
+  }
+
+  .AcademicpromotionMain__heading h1 {
+    font-size: clamp(27px, 5vw, 35px);
+  }
+
+  .AcademicpromotionMain__heading p {
+    font-size: 15px;
+  }
+
+  /* Cards */
+
+  .AcademicpromotionMain__cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .AcademicpromotionMain__card {
+    min-height: 245px;
+
+    padding: 27px 20px;
+
+    border-radius: 17px;
+  }
+
+  .AcademicpromotionMain__cardIcon {
+    width: 72px;
+    height: 72px;
+
+    margin-bottom: 16px;
+  }
+
+  .AcademicpromotionMain__cardIcon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .AcademicpromotionMain__card h2 {
+    margin-bottom: 12px;
+    font-size: 21px;
+  }
+
+  .AcademicpromotionMain__card p {
+    font-size: 14px;
+  }
+
+  /* Promotion Wrapper */
+
+  .AcademicpromotionMain__wrapper {
+    min-height: auto;
+
+    padding: 17px;
+
+    border-radius: 17px;
+  }
+
+  /* Header */
+
+  .AcademicpromotionMain__topbar {
+    margin-bottom: 22px;
+  }
+
+  .AcademicpromotionMain__topbar h2 {
+    font-size: 19px;
+  }
+
+  .AcademicpromotionMain__backBtn {
+    min-width: 105px;
+    min-height: 43px;
+
+    padding: 0 13px;
+
+    font-size: 15px;
+  }
+
+  /* Stepper */
+
+  .AcademicpromotionMain__stepper {
+    justify-content: flex-start;
+
+    gap: 14px;
+
+    min-height: 78px;
+
+    padding: 13px 15px;
+
+    margin-bottom: 22px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #3478F6 transparent;
+  }
+
+  .AcademicpromotionMain__step {
+    gap: 8px;
+  }
+
+  .AcademicpromotionMain__stepNumber {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+
+    font-size: 16px;
+  }
+
+  .AcademicpromotionMain__stepText h3 {
+    font-size: 16px;
+  }
+
+  .AcademicpromotionMain__stepText p {
+    font-size: 12px;
+  }
+
+  .AcademicpromotionMain__stepLine {
+    min-width: 35px;
+  }
+
+  /* Selection */
+
+  .AcademicpromotionMain__selection {
+    min-height: auto;
+
+    padding: 20px 16px;
+  }
+
+  .AcademicpromotionMain__selectionHeader {
+    gap: 17px;
+
+    margin-bottom: 28px;
+  }
+
+  .AcademicpromotionMain__selectionHeader h2 {
+    font-size: 20px;
+  }
+
+  /* Statistics */
+
+  .AcademicpromotionMain__stats {
+    min-height: 68px;
+
+    justify-content: space-around;
+
+    gap: 10px;
+
+    padding: 10px;
+  }
+
+  .AcademicpromotionMain__stat {
+    gap: 5px;
+  }
+
+  .AcademicpromotionMain__stat > svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .AcademicpromotionMain__stat span {
+    font-size: 12px;
+  }
+
+  .AcademicpromotionMain__stat strong {
+    font-size: 17px;
+  }
+
+  /* Filters */
+
+  .AcademicpromotionMain__filters {
+    grid-template-columns: 1fr;
+
+    gap: 27px;
+
+    padding-top: 2px;
+  }
+
+  .AcademicpromotionMain__field {
+    height: 49px;
+  }
+
+  .AcademicpromotionMain__field label {
+    top: -17px;
+
+    font-size: 13px;
+  }
+
+  .AcademicpromotionMain__field select {
+    height: 49px;
+
+    font-size: 14px;
+  }
+
+  .AcademicpromotionMain__getBtn {
+    width: 100%;
+
+    min-height: 49px;
+
+    font-size: 15px;
+  }
+
+  /* Message */
+
+  .AcademicpromotionMain__message {
+    min-height: 65px;
+
+    margin-top: 29px;
+
+    padding: 14px;
+
+    font-size: 14px;
+  }
+
+  /* Actions */
+
+  .AcademicpromotionMain__actions {
+    margin-top: 23px;
+
+    gap: 12px;
+  }
+
+  .AcademicpromotionMain__previousBtn,
+  .AcademicpromotionMain__nextBtn {
+    min-height: 45px;
+
+    padding: 0 20px;
+
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   MOBILE PHONES
+========================================================= */
+
+@media (max-width: 480px) {
+  .AcademicpromotionMain {
+    padding: 5px;
+  }
+
+  /* Home */
+
+  .AcademicpromotionMain__home {
+    padding: 30px 13px;
+
+    border-radius: 12px;
+  }
+
+  .AcademicpromotionMain__heading {
+    margin-bottom: 27px;
+  }
+
+  .AcademicpromotionMain__heading h1 {
+    font-size: 27px;
+
+    line-height: 1.3;
+    letter-spacing: -0.7px;
+  }
+
+  .AcademicpromotionMain__heading p {
+    max-width: 280px;
+
+    margin: 9px auto 0;
+
+    font-size: 13px;
+  }
+
+  /* Cards */
+
+  .AcademicpromotionMain__cards {
+    gap: 16px;
+  }
+
+  .AcademicpromotionMain__card {
+    min-height: 225px;
+
+    padding: 24px 14px;
+
+    border-radius: 15px;
+  }
+
+  .AcademicpromotionMain__cardIcon {
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 14px;
+  }
+
+  .AcademicpromotionMain__cardIcon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .AcademicpromotionMain__card h2 {
+    font-size: 19px;
+  }
+
+  .AcademicpromotionMain__card p {
+    font-size: 13px;
+
+    line-height: 1.7;
+  }
+
+  .AcademicpromotionMain .desktop-break {
+    display: none;
+  }
+
+  /* Promotion Wrapper */
+
+  .AcademicpromotionMain__wrapper {
+    padding: 13px 11px;
+
+    border-radius: 13px;
+  }
+
+  /* Header */
+
+  .AcademicpromotionMain__topbar {
+    gap: 8px;
+
+    margin-bottom: 19px;
+  }
+
+  .AcademicpromotionMain__topbar h2 {
+    font-size: 16px;
+
+    text-align: right;
+  }
+
+  .AcademicpromotionMain__backBtn {
+    min-width: 88px;
+    min-height: 40px;
+
+    padding: 0 10px;
+
+    gap: 6px;
+
+    font-size: 14px;
+  }
+
+  .AcademicpromotionMain__backBtn svg {
+    width: 17px;
+  }
+
+  /* Stepper */
+
+  .AcademicpromotionMain__stepper {
+    gap: 12px;
+
+    padding: 12px;
+
+    border-radius: 10px;
+  }
+
+  .AcademicpromotionMain__step {
+    gap: 7px;
+  }
+
+  .AcademicpromotionMain__stepNumber {
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+
+    font-size: 14px;
+  }
+
+  .AcademicpromotionMain__stepText h3 {
+    font-size: 14px;
+  }
+
+  .AcademicpromotionMain__stepText p {
+    font-size: 11px;
+  }
+
+  .AcademicpromotionMain__stepLine {
+    min-width: 25px;
+  }
+
+  /* Selection */
+
+  .AcademicpromotionMain__selection {
+    padding: 17px 12px;
+  }
+
+  .AcademicpromotionMain__selectionHeader h2 {
+    font-size: 18px;
+  }
+
+  /* Statistics */
+
+  .AcademicpromotionMain__stats {
+    gap: 5px;
+
+    min-height: 65px;
+
+    padding: 8px 5px;
+
+    border-radius: 9px;
+  }
+
+  .AcademicpromotionMain__stat {
+    gap: 4px;
+  }
+
+  .AcademicpromotionMain__stat > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .AcademicpromotionMain__stat span {
+    font-size: 10px;
+  }
+
+  .AcademicpromotionMain__stat strong {
+    font-size: 15px;
+  }
+
+  /* Dropdowns */
+
+  .AcademicpromotionMain__filters {
+    gap: 26px;
+  }
+
+  .AcademicpromotionMain__field {
+    height: 47px;
+  }
+
+  .AcademicpromotionMain__field label {
+    left: 12px;
+
+    font-size: 12px;
+  }
+
+  .AcademicpromotionMain__field select {
+    height: 47px;
+
+    padding: 0 34px 0 12px;
+
+    font-size: 13px;
+
+    background-position: right 10px center;
+  }
+
+  /* Get Students */
+
+  .AcademicpromotionMain__getBtn {
+    min-height: 47px;
+
+    font-size: 14px;
+  }
+
+  /* Message */
+
+  .AcademicpromotionMain__message {
+    min-height: 62px;
+
+    margin-top: 27px;
+
+    padding: 12px 9px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+  }
+
+  /* Bottom Buttons */
+
+  .AcademicpromotionMain__actions {
+    gap: 9px;
+
+    margin-top: 20px;
+  }
+
+  .AcademicpromotionMain__previousBtn {
+    min-width: 112px;
+  }
+
+  .AcademicpromotionMain__nextBtn {
+    min-width: 86px;
+  }
+
+  .AcademicpromotionMain__previousBtn,
+  .AcademicpromotionMain__nextBtn {
+    min-height: 42px;
+
+    padding: 0 13px;
+
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+  .AcademicpromotionMain__heading h1 {
+    font-size: 24px;
+  }
+
+  .AcademicpromotionMain__topbar h2 {
+    font-size: 14px;
+  }
+
+  .AcademicpromotionMain__backBtn {
+    min-width: 78px;
+
+    font-size: 12px;
+  }
+
+  .AcademicpromotionMain__selection {
+    padding: 15px 9px;
+  }
+
+  .AcademicpromotionMain__stats {
+    gap: 3px;
+  }
+
+  .AcademicpromotionMain__stat > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .AcademicpromotionMain__stat span {
+    font-size: 10px;
+  }
+
+  .AcademicpromotionMain__stat strong {
+    font-size: 14px;
+  }
+
+  .AcademicpromotionMain__stepper {
+    gap: 10px;
+  }
+
+  .AcademicpromotionMain__stepText h3 {
+    font-size: 13px;
+  }
+
+  .AcademicpromotionMain__stepText p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .AcademicpromotionMain *,
+  .AcademicpromotionMain *::before,
+  .AcademicpromotionMain *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

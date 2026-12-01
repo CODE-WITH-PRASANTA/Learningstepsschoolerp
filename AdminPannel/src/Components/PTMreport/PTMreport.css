@@ -1,0 +1,496 @@
+
+/* ==========================================
+   PTM REPORT
+   Royal Blue | Sky Blue | White
+   Fully Responsive Design
+========================================== */
+
+.ptmReport {
+  --ptm-primary: #3478F6;
+  --ptm-dark: #2452A4;
+  --ptm-hover: #2865D8;
+  --ptm-sky: #E1F1FF;
+  --ptm-ice: #F0F6FF;
+  --ptm-white: #FFFFFF;
+  --ptm-text: #263449;
+  --ptm-muted: #7B8BA1;
+  --ptm-border: #C9D8E9;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 6px;
+  background: #F5F9FD;
+  color: var(--ptm-text);
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.ptmReport *,
+.ptmReport *::before,
+.ptmReport *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.ptmReport__header {
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--ptm-white);
+  border: 1px solid #E7EEF7;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.ptmReport__backBtn {
+  width: 28px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--ptm-text);
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ptmReport__backBtn:hover {
+  color: var(--ptm-primary);
+}
+
+.ptmReport__headerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ptmReport__headerInfo h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 500;
+  color: #172B45;
+}
+
+.ptmReport__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ptm-primary);
+}
+
+.ptmReport__breadcrumb svg {
+  color: #8191A8;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.ptmReport__content {
+  width: 100%;
+  min-height: 680px;
+  padding: 25px;
+  background: var(--ptm-white);
+  border-radius: 8px;
+  border: 1px solid #EDF2F8;
+}
+
+/* ==========================================
+   FILTER SECTION
+========================================== */
+
+.ptmReport__filterSection {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.ptmReport__filters {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================
+   SELECT BOXES
+========================================== */
+
+.ptmReport__selectBox {
+  width: 270px;
+  height: 41px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #EDF3F9;
+  border: 1px solid #C8D7E8;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.ptmReport__selectBox select {
+  width: 100%;
+  height: 100%;
+  padding: 0 43px 0 15px;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ptm-dark);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ptmReport__selectBox:focus-within {
+  border-color: var(--ptm-primary);
+  box-shadow: 0 0 0 2px rgba(52, 120, 246, 0.1);
+}
+
+.ptmReport__selectBox > svg,
+.ptmReport__dropdownIcon {
+  position: absolute;
+  right: 11px;
+  color: #B6C2D0;
+  pointer-events: none;
+}
+
+.ptmReport__clearBtn {
+  width: 34px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: #B7C2D0;
+  cursor: pointer;
+}
+
+.ptmReport__clearBtn:hover {
+  color: #E05252;
+}
+
+.ptmReport__selectDivider {
+  width: 1px;
+  height: 23px;
+  background: #C8D7E8;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   GET BUTTON
+========================================== */
+
+.ptmReport__getBtn {
+  height: 41px;
+  min-width: 42px;
+  padding: 0 12px;
+  background: var(--ptm-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ptmReport__getBtn:hover {
+  background: var(--ptm-hover);
+}
+
+/* ==========================================
+   CHECK BUTTON
+========================================== */
+
+.ptmReport__checkBtn {
+  min-width: 83px;
+  height: 40px;
+  padding: 0 16px;
+  background: var(--ptm-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ptmReport__checkBtn:hover {
+  background: var(--ptm-hover);
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.ptmReport__tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ptm-border);
+}
+
+.ptmReport__table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.ptmReport__table thead {
+  background: var(--ptm-primary);
+  color: white;
+}
+
+.ptmReport__table th {
+  height: 41px;
+  padding: 9px 12px;
+  border-right: 1px solid rgba(255,255,255,0.45);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ptmReport__table th:last-child {
+  border-right: none;
+}
+
+.ptmReport__table td {
+  height: 45px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #E5EDF6;
+  font-size: 14px;
+}
+
+.ptmReport__checkboxColumn {
+  width: 50px;
+  text-align: center !important;
+}
+
+.ptmReport__table input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--ptm-primary);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.ptmReport__table input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ptmReport__table tbody tr:hover {
+  background: #F6FAFF;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.ptmReport__emptyCell {
+  height: 400px !important;
+  text-align: center;
+}
+
+.ptmReport__emptyState {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+}
+
+.ptmReport__emptyIcon {
+  width: 85px;
+  height: 85px;
+  margin-bottom: 5px;
+}
+
+.ptmReport__emptyIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ptmReport__emptyState h3 {
+  margin: 0;
+  color: #172B45;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.ptmReport__emptyState p {
+  margin: 0;
+  color: var(--ptm-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   VIEW BUTTON
+========================================== */
+
+.ptmReport__viewBtn {
+  padding: 7px 15px;
+  border: none;
+  border-radius: 5px;
+  background: var(--ptm-primary);
+  color: white;
+  cursor: pointer;
+}
+
+.ptmReport__viewBtn:hover {
+  background: var(--ptm-hover);
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+
+  .ptmReport__content {
+    padding: 20px;
+  }
+
+  .ptmReport__filters {
+    gap: 12px;
+  }
+
+  .ptmReport__selectBox {
+    width: 210px;
+  }
+
+}
+
+/* ==========================================
+   TABLET / SMALL LAPTOP
+========================================== */
+
+@media (max-width: 768px) {
+
+  .ptmReport__header {
+    padding: 10px 15px;
+  }
+
+  .ptmReport__headerInfo h2 {
+    font-size: 21px;
+  }
+
+  .ptmReport__content {
+    padding: 17px 13px;
+  }
+
+  .ptmReport__filterSection {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ptmReport__filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ptmReport__selectBox {
+    width: 100%;
+  }
+
+  .ptmReport__getBtn {
+    width: 100%;
+  }
+
+  .ptmReport__checkBtn {
+    align-self: flex-end;
+  }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+  .ptmReport {
+    padding: 5px;
+  }
+
+  .ptmReport__header {
+    min-height: 68px;
+    padding: 9px 10px;
+    gap: 10px;
+  }
+
+  .ptmReport__headerInfo h2 {
+    font-size: 19px;
+  }
+
+  .ptmReport__breadcrumb {
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .ptmReport__content {
+    padding: 14px 10px;
+    min-height: 600px;
+  }
+
+  .ptmReport__filters {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ptmReport__selectBox {
+    height: 43px;
+  }
+
+  .ptmReport__getBtn {
+    height: 42px;
+  }
+
+  .ptmReport__checkBtn {
+    width: 100%;
+    height: 42px;
+  }
+
+  .ptmReport__table {
+    min-width: 600px;
+  }
+
+  .ptmReport__emptyCell {
+    height: 330px !important;
+  }
+
+  .ptmReport__emptyState {
+    min-height: 310px;
+  }
+
+  .ptmReport__emptyState h3 {
+    font-size: 19px;
+  }
+
+  .ptmReport__emptyState p {
+    max-width: 250px;
+  }
+
+}

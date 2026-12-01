@@ -1,0 +1,284 @@
+
+/* ==========================================
+   REMOVED STUDENT - EMPTY STATE
+   Royal Blue | Dark Blue | Sky Blue | White
+   Desktop | Laptop | Tablet | Mobile
+========================================== */
+
+.removedStudent {
+  --rs-primary: #3478F6;
+  --rs-dark: #2452A4;
+  --rs-sky: #E1F1FF;
+  --rs-light: #F0F6FF;
+
+  width: 100%;
+  min-height: 680px;
+  padding: 30px 20px;
+
+  background: #FFFFFF;
+  border: 1px solid #EDF2F8;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.removedStudent *,
+.removedStudent *::before,
+.removedStudent *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.removedStudent__content {
+  width: 100%;
+  max-width: 850px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  animation: rs-fadeIn 0.6s ease both;
+}
+
+/* ==========================================
+   DOLL - 160PX
+   Change width here to manage doll size
+========================================== */
+
+.removedStudent__illustration {
+  display: block;
+
+  width: 160px !important;
+  height: auto;
+
+  max-width: 100%;
+  max-height: none;
+
+  object-fit: contain;
+  flex-shrink: 0;
+  overflow: visible;
+
+  animation: rs-float 3.5s ease-in-out infinite;
+}
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.removedStudent__title {
+  width: 100%;
+
+  margin: 25px 0 0;
+  padding: 0 10px;
+
+  color: var(--rs-dark);
+
+  font-size: clamp(25px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.removedStudent__description {
+  width: 100%;
+  max-width: 750px;
+
+  margin: 12px 0 0;
+  padding: 0 12px;
+
+  color: #7185A5;
+
+  font-size: clamp(14px, 1.6vw, 19px);
+  font-weight: 400;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   OPTIONAL CHILDREN
+========================================== */
+
+.removedStudent__children {
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes rs-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rs-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ==========================================
+   LARGE LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .removedStudent {
+    min-height: 620px;
+    padding: 28px 20px;
+  }
+
+  .removedStudent__illustration {
+    width: 160px !important;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 768px) {
+  .removedStudent {
+    min-height: 500px;
+    padding: 25px 18px;
+  }
+
+  .removedStudent__illustration {
+    width: 160px !important;
+  }
+
+  .removedStudent__title {
+    margin-top: 22px;
+    font-size: 28px;
+    line-height: 1.4;
+  }
+
+  .removedStudent__description {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .removedStudent__children {
+    margin-top: 18px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .removedStudent {
+    min-height: 420px;
+    padding: 22px 14px;
+  }
+
+  .removedStudent__illustration {
+    width: 160px !important;
+  }
+
+  .removedStudent__title {
+    margin-top: 18px;
+    padding: 0 5px;
+
+    font-size: 23px;
+    line-height: 1.4;
+  }
+
+  .removedStudent__description {
+    margin-top: 9px;
+    padding: 0 5px;
+
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .removedStudent__children {
+    margin-top: 15px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 350px) {
+  .removedStudent {
+    min-height: 380px;
+    padding: 18px 10px;
+  }
+
+  .removedStudent__illustration {
+    width: 160px !important;
+  }
+
+  .removedStudent__title {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+
+  .removedStudent__description {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* ==========================================
+   EXTRA SMALL DEVICES
+========================================== */
+
+@media (max-width: 280px) {
+  .removedStudent {
+    padding: 15px 8px;
+  }
+
+  .removedStudent__title {
+    font-size: 18px;
+  }
+
+  .removedStudent__description {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .removedStudent__content,
+  .removedStudent__illustration {
+    animation: none;
+  }
+}

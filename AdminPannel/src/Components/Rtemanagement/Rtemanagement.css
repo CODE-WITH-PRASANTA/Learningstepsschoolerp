@@ -1,0 +1,1065 @@
+
+/* =========================================================
+   RTE MANAGEMENT
+   Royal Blue | Sky Blue | White
+========================================================= */
+
+.rteManagement {
+  --rte-primary: #3478f6;
+  --rte-primary-dark: #2452a4;
+  --rte-primary-hover: #2865d8;
+  --rte-sky: #e1f1ff;
+  --rte-ice: #f0f6ff;
+  --rte-white: #ffffff;
+  --rte-text: #172b4d;
+  --rte-muted: #64748b;
+  --rte-border: #d8e0eb;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 5px 10px 25px;
+  background: #f7faff;
+  color: var(--rte-text);
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.rteManagement *,
+.rteManagement *::before,
+.rteManagement *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   MAIN HEADER
+========================================================= */
+
+.rteManagement__header {
+  width: 100%;
+  min-height: 73px;
+  padding: 10px 22px;
+  margin-bottom: 10px;
+  background: var(--rte-white);
+  border: 1px solid #e6edf5;
+  border-radius: 7px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.rteManagement__headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rteManagement__backBtn {
+  width: 35px;
+  height: 40px;
+  padding: 5px;
+  flex-shrink: 0;
+
+  border: none;
+  background: transparent;
+  color: var(--rte-text);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.rteManagement__backBtn svg {
+  width: 25px;
+  height: 25px;
+}
+
+.rteManagement__backBtn:hover {
+  color: var(--rte-primary);
+}
+
+.rteManagement__headingContent {
+  min-width: 0;
+}
+
+.rteManagement__headingContent h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.rteManagement__headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.rteManagement__actionBtn {
+  min-height: 40px;
+  padding: 0 16px;
+
+  border: 1px solid var(--rte-primary);
+  border-radius: 8px;
+  background: var(--rte-primary);
+  color: white;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.rteManagement__actionBtn:hover {
+  background: var(--rte-primary-dark);
+  border-color: var(--rte-primary-dark);
+}
+
+.rteManagement__actionBtn:active {
+  transform: scale(0.97);
+}
+
+.rteManagement__actionBtn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.rteManagement__printBtn {
+  width: 53px;
+  padding: 0;
+}
+
+.rteManagement__activeBtn {
+  background: var(--rte-primary-dark);
+  border-color: var(--rte-primary-dark);
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.rteManagement__content {
+  width: 100%;
+  min-height: 680px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #edf1f6;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   MAIN TABLE
+========================================================= */
+
+.rteManagement__tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+  scrollbar-color: #a9c6f5 #edf4ff;
+}
+
+.rteManagement__table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+}
+
+.rteManagement__table th {
+  height: 41px;
+  padding: 10px 11px;
+  background: var(--rte-primary);
+  color: white;
+  border: 1px solid #d5e2f5;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rteManagement__table td {
+  height: 61px;
+  padding: 12px 11px;
+  border: 1px solid #d9e0e8;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rteManagement__table tbody tr:not(.rteManagement__totalRow):hover {
+  background: var(--rte-ice);
+}
+
+/* =========================================================
+   TOTAL ROW
+========================================================= */
+
+.rteManagement__totalRow {
+  background: #eaf1f8;
+}
+
+.rteManagement__totalRow td {
+  height: 41px;
+  font-weight: 500;
+}
+
+.rteManagement__totalRow td:first-child {
+  text-align: right;
+  padding-right: 20px;
+}
+
+.rteManagement__totalRow td:nth-child(2) {
+  font-weight: 600;
+}
+
+/* =========================================================
+   EYE BUTTON
+========================================================= */
+
+.rteManagement__viewBtn {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rte-primary);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.rteManagement__viewBtn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.rteManagement__viewBtn:hover {
+  background: var(--rte-sky);
+  color: var(--rte-primary-dark);
+}
+
+/* =========================================================
+   DETAILED VIEW - BACKGROUND OVERLAY
+========================================================= */
+
+.rteManagement__drawerOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  background: rgba(15, 23, 42, 0);
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.4s ease,
+    background 0.4s ease,
+    backdrop-filter 0.4s ease,
+    visibility 0s linear 0.4s;
+}
+
+.rteManagement__drawerOverlay--open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  transition:
+    opacity 0.4s ease,
+    background 0.4s ease,
+    backdrop-filter 0.4s ease,
+    visibility 0s;
+}
+
+/* =========================================================
+   RIGHT SIDE DRAWER
+========================================================= */
+
+.rteManagement__drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 60%;
+  height: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  background: #ffffff;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+
+  display: flex;
+  flex-direction: column;
+
+  transform: translateX(105%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: transform;
+}
+
+.rteManagement__drawer--open {
+  transform: translateX(0);
+}
+
+/* =========================================================
+   DRAWER HEADER
+========================================================= */
+
+.rteManagement__drawerHeader {
+  width: 100%;
+  min-height: 85px;
+  padding: 18px 22px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e7edf5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  flex-shrink: 0;
+}
+
+.rteManagement__drawerTitle {
+  min-width: 0;
+}
+
+.rteManagement__drawerTitle h2 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rteManagement__drawerTitle span {
+  display: block;
+  margin-top: 4px;
+  color: var(--rte-muted);
+  font-size: 12px;
+}
+
+.rteManagement__drawerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.rteManagement__drawerPrint {
+  width: 50px;
+  min-width: 50px;
+  padding: 0;
+}
+
+/* =========================================================
+   DRAWER CLOSE BUTTON
+========================================================= */
+
+.rteManagement__drawerClose {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #27364b;
+
+  font-size: 29px;
+  font-weight: 300;
+  line-height: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s ease;
+}
+
+.rteManagement__drawerClose:hover {
+  background: var(--rte-ice);
+  color: var(--rte-primary);
+}
+
+/* =========================================================
+   DRAWER CONTENT
+========================================================= */
+
+.rteManagement__drawerContent {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 20px 22px;
+  overflow: auto;
+  background: #ffffff;
+}
+
+/* =========================================================
+   DETAILED TABLE
+========================================================= */
+
+.rteManagement__detailTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+  scrollbar-color: #a9c6f5 #edf4ff;
+}
+
+.rteManagement__detailTable {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.rteManagement__detailTable th {
+  height: 39px;
+  padding: 10px 9px;
+
+  background: var(--rte-primary);
+  color: white;
+  border: 1px solid #d5e2f5;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rteManagement__detailTable td {
+  min-height: 39px;
+  padding: 10px 9px;
+
+  color: #111827;
+  background: white;
+  border: 1px solid #d9e0e8;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  vertical-align: middle;
+
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.rteManagement__detailTable tbody tr:hover td {
+  background: var(--rte-ice);
+}
+
+.rteManagement__empty {
+  text-align: center !important;
+  padding: 30px !important;
+  color: var(--rte-muted) !important;
+}
+
+/* =========================================================
+   STUDENT POPUP OVERLAY
+========================================================= */
+
+.rteManagement__studentOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(15, 30, 55, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* =========================================================
+   STUDENT MODAL
+========================================================= */
+
+.rteManagement__studentModal {
+  width: min(900px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+
+  background: white;
+  border: 1px solid #e0eafa;
+  border-radius: 12px;
+
+  box-shadow: 0 20px 70px rgba(15, 40, 80, 0.2);
+  animation: rteModalIn 0.25s ease;
+}
+
+.rteManagement__modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rte-border);
+}
+
+.rteManagement__modalHeader h3 {
+  margin: 0 0 7px;
+  color: var(--rte-primary-dark);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.rteManagement__modalHeader p {
+  margin: 0;
+  color: var(--rte-muted);
+  font-size: 13px;
+}
+
+.rteManagement__modalClose {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  background: var(--rte-ice);
+  color: var(--rte-primary-dark);
+  font-size: 25px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rteManagement__modalClose:hover {
+  background: var(--rte-sky);
+}
+
+/* =========================================================
+   STUDENT COUNT CARDS
+========================================================= */
+
+.rteManagement__studentCount {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.rteManagement__studentCount > div {
+  min-width: 0;
+  padding: 15px;
+  background: var(--rte-ice);
+  border: 1px solid #dbe9fb;
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rteManagement__studentCount span {
+  font-size: 12px;
+  color: var(--rte-muted);
+}
+
+.rteManagement__studentCount strong {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--rte-primary-dark);
+}
+
+/* =========================================================
+   STUDENT MODAL TABLE
+========================================================= */
+
+.rteManagement__modalTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.rteManagement__modalTable {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.rteManagement__modalTable th {
+  padding: 12px;
+  background: var(--rte-primary);
+  color: white;
+  border: 1px solid #d5e2f5;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rteManagement__modalTable td {
+  padding: 13px 12px;
+  border: 1px solid var(--rte-border);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   MODAL FOOTER
+========================================================= */
+
+.rteManagement__modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--rte-border);
+}
+
+.rteManagement__closeBtn {
+  min-width: 90px;
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px solid var(--rte-primary);
+  border-radius: 6px;
+  background: var(--rte-primary);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.rteManagement__closeBtn:hover {
+  background: var(--rte-primary-dark);
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes rteModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+  .rteManagement__header {
+    padding: 12px 16px;
+  }
+
+  .rteManagement__headerActions {
+    gap: 8px;
+  }
+
+  .rteManagement__actionBtn {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+
+  .rteManagement__content {
+    padding: 18px;
+  }
+
+  .rteManagement__drawer {
+    width: 78%;
+  }
+
+  .rteManagement__drawerHeader {
+    padding: 15px;
+  }
+
+  .rteManagement__drawerContent {
+    padding: 16px;
+  }
+}
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 768px) {
+  .rteManagement {
+    padding: 6px;
+  }
+
+  .rteManagement__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .rteManagement__headerLeft {
+    width: 100%;
+  }
+
+  .rteManagement__headerActions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 9px;
+  }
+
+  .rteManagement__printBtn {
+    width: 100%;
+  }
+
+  .rteManagement__actionBtn {
+    min-height: 42px;
+    white-space: normal;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .rteManagement__actionBtn:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .rteManagement__content {
+    min-height: 500px;
+    padding: 14px;
+  }
+
+  .rteManagement__table {
+    min-width: 700px;
+  }
+
+  /* Drawer occupies most of tablet screen */
+
+  .rteManagement__drawer {
+    width: 90%;
+  }
+
+  .rteManagement__drawerHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rteManagement__drawerActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .rteManagement__drawerContent {
+    padding: 12px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .rteManagement {
+    padding: 5px;
+  }
+
+  .rteManagement__header {
+    padding: 12px 10px;
+  }
+
+  .rteManagement__headingContent h2 {
+    font-size: 21px;
+  }
+
+  .rteManagement__backBtn {
+    width: 29px;
+  }
+
+  .rteManagement__backBtn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .rteManagement__headerActions {
+    grid-template-columns: 42px 1fr;
+    gap: 7px;
+  }
+
+  .rteManagement__actionBtn {
+    min-height: 40px;
+    padding: 7px 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .rteManagement__actionBtn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .rteManagement__content {
+    padding: 10px;
+    min-height: 450px;
+  }
+
+  .rteManagement__table {
+    min-width: 650px;
+  }
+
+  /* Full screen drawer on mobile */
+
+  .rteManagement__drawer {
+    width: 100%;
+    height: 100%;
+  }
+
+  .rteManagement__drawerHeader {
+    min-height: auto;
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .rteManagement__drawerTitle h2 {
+    font-size: 18px;
+  }
+
+  .rteManagement__drawerActions {
+    gap: 7px;
+  }
+
+  .rteManagement__drawerActions .rteManagement__actionBtn {
+    min-height: 38px;
+  }
+
+  .rteManagement__drawerPrint {
+    width: 42px;
+    min-width: 42px;
+  }
+
+  .rteManagement__drawerClose {
+    width: 30px;
+    height: 30px;
+  }
+
+  .rteManagement__drawerContent {
+    padding: 12px 10px;
+  }
+
+  .rteManagement__detailTable {
+    min-width: 950px;
+  }
+
+  .rteManagement__detailTable th {
+    font-size: 12px;
+  }
+
+  .rteManagement__detailTable td {
+    font-size: 13px;
+  }
+
+  .rteManagement__studentOverlay {
+    padding: 10px;
+  }
+
+  .rteManagement__studentModal {
+    padding: 16px 12px;
+    max-height: 92vh;
+  }
+
+  .rteManagement__modalHeader h3 {
+    font-size: 18px;
+  }
+
+  .rteManagement__studentCount {
+    gap: 7px;
+  }
+
+  .rteManagement__studentCount > div {
+    padding: 10px 8px;
+  }
+
+  .rteManagement__studentCount span {
+    font-size: 10px;
+  }
+
+  .rteManagement__studentCount strong {
+    font-size: 18px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 350px) {
+  .rteManagement__headingContent h2 {
+    font-size: 19px;
+  }
+
+  .rteManagement__actionBtn {
+    font-size: 11px;
+  }
+
+  .rteManagement__drawerTitle h2 {
+    font-size: 16px;
+  }
+
+  .rteManagement__studentCount {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .rteManagement__drawer,
+  .rteManagement__drawerOverlay,
+  .rteManagement__actionBtn {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .rteManagement,
+  .rteManagement * {
+    visibility: visible !important;
+  }
+
+  .rteManagement {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0;
+    background: white;
+  }
+
+  .rteManagement__header {
+    border: none;
+    margin-bottom: 20px;
+  }
+
+  .rteManagement__headerActions,
+  .rteManagement__backBtn,
+  .rteManagement__viewBtn,
+  .rteManagement__studentOverlay {
+    display: none !important;
+  }
+
+  .rteManagement__content {
+    padding: 0;
+    border: none;
+    min-height: auto;
+  }
+
+  .rteManagement__tableWrapper {
+    overflow: visible;
+  }
+
+  .rteManagement__table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rteManagement__table th {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* When detailed drawer is open, print its contents */
+
+  .rteManagement__drawerOverlay--open {
+    position: static;
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+    background: white !important;
+    backdrop-filter: none !important;
+  }
+
+  .rteManagement__drawer {
+    position: static;
+    width: 100%;
+    height: auto;
+    transform: none !important;
+    box-shadow: none;
+  }
+
+  .rteManagement__drawerHeader {
+    padding: 10px 0;
+  }
+
+  .rteManagement__drawerActions,
+  .rteManagement__drawerClose {
+    display: none !important;
+  }
+
+  .rteManagement__drawerContent {
+    overflow: visible;
+    padding: 10px 0;
+  }
+
+  .rteManagement__detailTableWrapper {
+    overflow: visible;
+  }
+
+  .rteManagement__detailTable {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rteManagement__detailTable th {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
