@@ -1,0 +1,896 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.messageservice-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 5px;
+  color: #263445;
+  background: #f4f4fb;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Page heading */
+
+.ms-page-heading {
+  width: 100%;
+  min-height: 66px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e8ebef;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(20, 45, 75, 0.06);
+}
+
+.ms-heading-left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ms-back-button {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2876b6;
+  background: #edf7fc;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.ms-heading-text {
+  min-width: 0;
+}
+
+.ms-heading-left h1 {
+  margin: 0 0 3px;
+  color: #202c3b;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.ms-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #7b8794;
+  font-size: 12px;
+}
+
+.ms-breadcrumb strong {
+  color: #2873ad;
+  font-weight: 600;
+}
+
+.ms-breadcrumb-separator {
+  color: #a0aab4;
+}
+
+/* SMS Activated button */
+
+.ms-activated-button {
+  min-height: 40px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: #fff;
+  background: #39a477;
+  border: 0;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ms-activated-button:hover {
+  background: #2f9068;
+  transform: translateY(-1px);
+}
+
+/* Table container */
+
+.ms-table-card {
+  width: 100%;
+  min-height: calc(100vh - 95px);
+  margin-top: 12px;
+  padding: 28px 20px;
+  background: #fff;
+  border: 1px solid #edf0f3;
+}
+
+.ms-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e0e4e8;
+  border-radius: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #aab9c8 #f0f3f6;
+}
+
+.ms-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 12.5px;
+}
+
+.ms-table th {
+  height: 34px;
+  padding: 8px 9px;
+  color: #fff;
+  background: #2e70ad;
+  border-right: 1px solid rgba(255, 255, 255, 0.13);
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ms-table th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.ms-table th:last-child {
+  border-top-right-radius: 10px;
+  border-right: 0;
+}
+
+.ms-table td {
+  height: 37px;
+  padding: 7px 9px;
+  color: #293542;
+  background: #fff;
+  border-right: 1px solid #edf0f2;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.ms-table td:last-child {
+  border-right: 0;
+}
+
+.ms-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ms-table tbody tr:hover td {
+  background: #f8fbfe;
+}
+
+.ms-col-number {
+  width: 6%;
+}
+
+.ms-col-template,
+.ms-col-module {
+  width: 18%;
+}
+
+.ms-col-user {
+  width: 12%;
+}
+
+.ms-col-toggle {
+  width: 12%;
+}
+
+.ms-col-action {
+  width: 12%;
+}
+
+.ms-empty-state {
+  height: 90px !important;
+  color: #7a8794 !important;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Toggle switches */
+
+.ms-toggle {
+  width: 35px;
+  height: 20px;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  background: #cbd3dc;
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  vertical-align: middle;
+}
+
+.ms-toggle.is-on {
+  justify-content: flex-end;
+  background: #368dcc;
+}
+
+.ms-toggle-knob {
+  width: 16px;
+  height: 16px;
+  display: block;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Edit action */
+
+.ms-edit-icon {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #3979a8;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ms-edit-icon:hover {
+  color: #1f5f91;
+  background: #eaf4fb;
+}
+
+/* Modal overlay */
+
+.ms-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  background: rgba(9, 20, 35, 0.53);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: ms-overlay-in 0.18s ease;
+}
+
+.ms-modal {
+  width: min(100%, 750px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 16px 55px rgba(0, 0, 0, 0.25);
+  animation: ms-modal-in 0.2s ease;
+}
+
+.ms-bulk-modal {
+  width: min(100%, 752px);
+}
+
+.ms-edit-modal {
+  width: min(100%, 760px);
+}
+
+/* Modal header */
+
+.ms-modal-header {
+  min-height: 56px;
+  padding: 0 17px 0 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  color: #fff;
+  background: linear-gradient(105deg, #348bd0, #1d3d65);
+}
+
+.ms-modal-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ms-modal-title h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ms-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.ms-close-button {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ms-close-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Mobile header Update button */
+
+.ms-header-submit {
+  display: none;
+  min-height: 34px;
+  padding: 0 13px;
+  color: #fff;
+  background: #35a477;
+  border: 0;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Modal form body */
+
+.ms-modal-form {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ms-modal-body {
+  min-height: 0;
+  padding: 23px;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b9c6d3 #f5f7f9;
+}
+
+/* Bulk SMS popup */
+
+.ms-bulk-body {
+  padding: 26px 23px 23px;
+}
+
+.ms-package-label {
+  margin-bottom: 16px;
+  display: block;
+  color: #202c3b;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ms-package-select {
+  width: 100%;
+  height: 47px;
+  padding: 0 13px;
+  color: #263445;
+  background: #fff;
+  border: 1px solid #d4dbe2;
+  border-radius: 9px;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.ms-package-select:focus {
+  border-color: #378dcc;
+  box-shadow: 0 0 0 3px rgba(55, 141, 204, 0.12);
+}
+
+.ms-send-request-button {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 27px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  background: linear-gradient(100deg, #348bd0, #1e3d65);
+  border: 0;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.ms-send-request-button:hover {
+  filter: brightness(1.08);
+}
+
+.ms-bulk-footer {
+  min-height: 63px;
+  padding: 10px 23px;
+  border-top: 1px solid #e7eaee;
+}
+
+.ms-close-footer-button {
+  min-height: 34px;
+  padding: 0 14px;
+  color: #fff;
+  background: #df4545;
+  border: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Edit form */
+
+.ms-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ms-form-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-form-field > span {
+  color: #263545;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ms-form-field input,
+.ms-form-field select {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 12px;
+  color: #263545;
+  background: #fff;
+  border: 1px solid #d4dbe2;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.ms-form-field input:focus,
+.ms-form-field select:focus {
+  border-color: #378dcc;
+  box-shadow: 0 0 0 3px rgba(55, 141, 204, 0.12);
+}
+
+/* Edit settings section */
+
+.ms-edit-options {
+  margin-top: 25px;
+  padding: 16px;
+  background: #f7f9fb;
+  border: 1px solid #e7edf2;
+  border-radius: 9px;
+}
+
+.ms-edit-options h3 {
+  margin: 0 0 13px;
+  color: #263545;
+  font-size: 15px;
+}
+
+.ms-edit-option-row {
+  min-height: 57px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #eaf5fc;
+  border-radius: 6px;
+}
+
+.ms-edit-option-row + .ms-edit-option-row {
+  margin-top: 8px;
+}
+
+.ms-edit-option-row > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ms-edit-option-row strong {
+  color: #314253;
+  font-size: 13px;
+}
+
+.ms-edit-option-row small {
+  color: #718092;
+  font-size: 11px;
+}
+
+/* Desktop edit footer */
+
+.ms-modal-footer {
+  min-height: 63px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  background: #fff;
+  border-top: 1px solid #e7eaee;
+}
+
+.ms-cancel-button,
+.ms-update-button {
+  min-height: 38px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ms-cancel-button {
+  color: #d94b4b;
+  background: #fff;
+  border: 1px solid #dc6a6a;
+}
+
+.ms-update-button {
+  color: #fff;
+  background: #3189c8;
+  border: 1px solid #3189c8;
+}
+
+.ms-update-button:hover {
+  background: #236fa8;
+}
+
+/* Toast notification */
+
+.ms-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 100001;
+  max-width: calc(100vw - 32px);
+  min-height: 44px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  background: #263e56;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+}
+
+/* Animations */
+
+@keyframes ms-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ms-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Laptop and tablet */
+
+@media (max-width: 1023px) {
+  .ms-table-card {
+    padding: 22px 14px;
+  }
+
+  .ms-table {
+    min-width: 1000px;
+  }
+
+  .ms-overlay {
+    padding: 16px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .messageservice-page {
+    padding: 4px;
+  }
+
+  .ms-page-heading {
+    min-height: 62px;
+    padding: 9px 10px;
+    gap: 8px;
+    border-radius: 9px;
+  }
+
+  .ms-heading-left {
+    gap: 8px;
+  }
+
+  .ms-back-button {
+    width: 31px;
+    height: 31px;
+  }
+
+  .ms-heading-left h1 {
+    font-size: 14px;
+  }
+
+  .ms-breadcrumb {
+    gap: 3px;
+    font-size: 10px;
+  }
+
+  .ms-activated-button {
+    min-height: 36px;
+    padding: 0 9px;
+    gap: 5px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  .ms-activated-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .ms-table-card {
+    min-height: calc(100dvh - 82px);
+    margin-top: 8px;
+    padding: 14px 9px;
+  }
+
+  .ms-table {
+    min-width: 1000px;
+    font-size: 12px;
+  }
+
+  .ms-table th {
+    height: 36px;
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .ms-table td {
+    height: 42px;
+    padding: 7px 8px;
+  }
+
+  .ms-toggle {
+    width: 37px;
+    height: 21px;
+  }
+
+  .ms-toggle-knob {
+    width: 17px;
+    height: 17px;
+  }
+
+  .ms-edit-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Full-screen mobile popup with fixed header */
+
+  .ms-overlay {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    overflow: hidden;
+  }
+
+  .ms-modal {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    height: 100dvh;
+    max-height: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .ms-modal-header {
+    min-height: 59px;
+    padding: 0 12px 0 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ms-modal-title {
+    gap: 8px;
+  }
+
+  .ms-modal-title h2 {
+    font-size: 15px;
+  }
+
+  .ms-header-actions {
+    gap: 6px;
+  }
+
+  .ms-close-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* UPDATE -> X stays in header on mobile */
+
+  .ms-header-submit {
+    min-height: 34px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ms-modal-body {
+    padding: 18px 15px 25px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ms-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .ms-form-field > span {
+    font-size: 13px;
+  }
+
+  .ms-form-field input,
+  .ms-form-field select {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .ms-edit-options {
+    margin-top: 20px;
+    padding: 12px;
+  }
+
+  .ms-edit-option-row {
+    min-height: 54px;
+  }
+
+  /* Desktop edit footer is replaced by header Update button */
+
+  .ms-edit-footer {
+    display: none;
+  }
+
+  .ms-bulk-body {
+    padding: 22px 16px;
+  }
+
+  .ms-package-label {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .ms-package-select {
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .ms-send-request-button {
+    min-height: 47px;
+    margin-top: 22px;
+    font-size: 14px;
+  }
+
+  .ms-bulk-footer {
+    min-height: 58px;
+    padding: 10px 15px;
+  }
+
+  .ms-toast {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Very small phones */
+
+@media (max-width: 360px) {
+  .ms-page-heading {
+    padding: 8px 7px;
+  }
+
+  .ms-heading-left {
+    gap: 6px;
+  }
+
+  .ms-heading-left h1 {
+    font-size: 13px;
+  }
+
+  .ms-breadcrumb {
+    font-size: 9px;
+  }
+
+  .ms-activated-button {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  .ms-modal-header {
+    padding-right: 8px;
+    padding-left: 11px;
+  }
+
+  .ms-modal-title h2 {
+    font-size: 14px;
+  }
+
+  .ms-header-submit {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+}

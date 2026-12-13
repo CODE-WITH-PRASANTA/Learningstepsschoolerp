@@ -1,0 +1,759 @@
+
+/* =====================================================
+   ACCOUNT DASHBOARD
+   Sky Blue Theme | Recharts
+   Desktop | Tablet | Mobile
+===================================================== */
+
+.Account-dashboard {
+  --account-blue: #429bd8;
+  --account-blue-dark: #3188c7;
+  --account-blue-light: #eaf5fd;
+  --account-orange: #f0a15a;
+  --account-green: #20a477;
+  --account-red: #e45b5b;
+  --account-text: #273442;
+  --account-muted: #84909c;
+  --account-border: #e8edf2;
+
+  width: 100%;
+  min-width: 0;
+  padding: 22px;
+  color: var(--account-text);
+  font-family: inherit;
+  box-sizing: border-box;
+  animation: AccountFadeIn 0.45s ease both;
+}
+
+.Account-dashboard *,
+.Account-dashboard *::before,
+.Account-dashboard *::after {
+  box-sizing: border-box;
+}
+
+@keyframes AccountFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.Account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.Account-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #8995a1;
+  font-size: 12px;
+}
+
+.Account-breadcrumb span {
+  color: #c1c9d0;
+}
+
+.Account-headerText h1 {
+  margin: 0;
+  color: #293644;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.Account-headerText p {
+  margin: 7px 0 0;
+  color: var(--account-muted);
+  font-size: 13px;
+}
+
+.Account-dateBadge {
+  min-height: 38px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #dcecf8;
+  border-radius: 5px;
+  background: #f3f9fe;
+  color: #438fc3;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.Account-dateBadge svg {
+  font-size: 15px;
+}
+
+/* =====================================================
+   SUMMARY CARDS
+===================================================== */
+
+.Account-statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 21px;
+}
+
+.Account-statCard {
+  min-width: 0;
+  min-height: 150px;
+  padding: 17px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--account-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(32, 75, 110, 0.035);
+  animation: AccountCardIn 0.5s ease both;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+@keyframes AccountCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.Account-statCard:hover {
+  transform: translateY(-4px);
+  border-color: #c5e1f4;
+  box-shadow: 0 8px 20px rgba(52, 128, 181, 0.09);
+}
+
+.Account-statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.Account-statIcon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 19px;
+}
+
+.Account-statTrend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #84929e;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.Account-statTrend svg {
+  font-size: 12px;
+}
+
+.Account-statInfo p {
+  margin: 0 0 7px;
+  color: #84909c;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.Account-statInfo h2 {
+  margin: 0;
+  color: #293644;
+  font-size: clamp(17px, 1.7vw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.Account-statInfo > span {
+  display: block;
+  margin-top: 7px;
+  color: #9aa4ae;
+  font-size: 10px;
+}
+
+/* Individual card themes */
+
+.Account-statCard--income .Account-statIcon {
+  background: #e9f5fd;
+  color: #429bd8;
+}
+
+.Account-statCard--expense .Account-statIcon {
+  background: #fff2e7;
+  color: #e99950;
+}
+
+.Account-statCard--balance .Account-statIcon {
+  background: #e9f8f1;
+  color: #20a477;
+}
+
+.Account-statCard--transactions .Account-statIcon {
+  background: #f0edff;
+  color: #8371cf;
+}
+
+/* =====================================================
+   SECTION COMMON
+===================================================== */
+
+.Account-chartSection,
+.Account-transactionsSection {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 21px;
+  padding: 19px;
+  border: 1px solid var(--account-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(32, 75, 110, 0.035);
+  animation: AccountCardIn 0.55s ease both;
+}
+
+.Account-sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.Account-sectionHeader h2 {
+  margin: 0;
+  color: #2d3946;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.Account-sectionHeader p {
+  margin: 6px 0 0;
+  color: #8a96a1;
+  font-size: 11px;
+}
+
+.Account-chartYear,
+.Account-recordBadge {
+  min-height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #dcecf8;
+  border-radius: 4px;
+  background: #f5faff;
+  color: #438fc3;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   RECHARTS
+===================================================== */
+
+.Account-chart {
+  width: 100%;
+  height: 290px;
+  min-width: 0;
+  margin-top: 5px;
+}
+
+.Account-chart .recharts-wrapper {
+  outline: none;
+}
+
+.Account-chart .recharts-surface {
+  overflow: visible;
+}
+
+.Account-chart .recharts-legend-item {
+  margin-left: 12px !important;
+}
+
+.Account-chart .recharts-tooltip-cursor {
+  fill: rgba(66, 155, 216, 0.06);
+}
+
+.Account-chartTooltip {
+  min-width: 170px;
+  padding: 11px 13px;
+  border: 1px solid #e1eaf1;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(25, 54, 80, 0.12);
+}
+
+.Account-chartTooltip > strong {
+  display: block;
+  margin-bottom: 9px;
+  color: #344251;
+  font-size: 12px;
+}
+
+.Account-tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+  color: #76838e;
+  font-size: 11px;
+}
+
+.Account-tooltipRow b {
+  margin-left: auto;
+  color: #354251;
+  font-size: 11px;
+}
+
+.Account-tooltipDot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* =====================================================
+   TRANSACTION TABLE
+===================================================== */
+
+.Account-tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b6d6eb transparent;
+  border: 1px solid #e0e5e9;
+}
+
+.Account-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.Account-table thead th {
+  height: 36px;
+  padding: 9px 11px;
+  background: #429bd8;
+  border: 1px solid #d4dce3;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.Account-table tbody td {
+  height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #e1e5e9;
+  color: #515d68;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.Account-table tbody tr:hover td {
+  background: #f3faff;
+}
+
+.Account-transactionTitle {
+  color: #303d49 !important;
+  font-weight: 600;
+}
+
+.Account-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.Account-category--income {
+  background: #e8f7f0;
+  color: #22986c;
+}
+
+.Account-category--expense {
+  background: #fff0ed;
+  color: #d45b50;
+}
+
+.Account-amount {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.Account-amount--income {
+  color: #20986c !important;
+}
+
+.Account-amount--expense {
+  color: #dc6262 !important;
+}
+
+/* =====================================================
+   MOBILE TRANSACTION CARDS
+===================================================== */
+
+.Account-mobileTransactions {
+  display: none;
+}
+
+.Account-mobileCard {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e4eaf0;
+  border-radius: 7px;
+  background: #fff;
+  animation: AccountCardIn 0.4s ease both;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Account-mobileCard:hover {
+  border-color: #b9d9ee;
+  box-shadow: 0 4px 12px rgba(55, 130, 185, 0.07);
+}
+
+.Account-mobileCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.Account-mobileTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.Account-mobileIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  font-size: 17px;
+}
+
+.Account-mobileIcon--income {
+  background: #e8f7f0;
+  color: #22986c;
+}
+
+.Account-mobileIcon--expense {
+  background: #fff0ed;
+  color: #dc6262;
+}
+
+.Account-mobileTitle h3 {
+  margin: 0 0 5px;
+  color: #303d49;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.Account-mobileTitle span {
+  color: #8c98a3;
+  font-size: 10px;
+}
+
+.Account-mobileCardTop > strong {
+  flex-shrink: 0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.Account-mobileCardBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eef1f4;
+}
+
+.Account-mobileCardBottom > span:last-child {
+  color: #87929c;
+  font-size: 10px;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+  .Account-dashboard {
+    padding: 18px;
+  }
+
+  .Account-statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .Account-statCard {
+    min-height: 140px;
+  }
+
+  .Account-chart {
+    height: 270px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+  .Account-dashboard {
+    padding: 12px;
+  }
+
+  .Account-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 17px;
+  }
+
+  .Account-headerText h1 {
+    font-size: 20px;
+  }
+
+  .Account-headerText p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .Account-dateBadge {
+    min-height: 34px;
+    font-size: 11px;
+  }
+
+  .Account-statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .Account-statCard {
+    min-height: 135px;
+    padding: 12px;
+    border-radius: 7px;
+  }
+
+  .Account-statTop {
+    margin-bottom: 13px;
+  }
+
+  .Account-statIcon {
+    width: 33px;
+    height: 33px;
+    font-size: 16px;
+  }
+
+  .Account-statTrend {
+    font-size: 9px;
+  }
+
+  .Account-statInfo p {
+    font-size: 10px;
+  }
+
+  .Account-statInfo h2 {
+    font-size: clamp(14px, 4vw, 19px);
+  }
+
+  .Account-statInfo > span {
+    font-size: 9px;
+  }
+
+  .Account-chartSection,
+  .Account-transactionsSection {
+    padding: 13px;
+    margin-bottom: 14px;
+    border-radius: 7px;
+  }
+
+  .Account-sectionHeader {
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+
+  .Account-sectionHeader h2 {
+    font-size: 14px;
+  }
+
+  .Account-sectionHeader p {
+    font-size: 10px;
+  }
+
+  .Account-chart {
+    height: 250px;
+    margin-left: -5px;
+    width: calc(100% + 5px);
+  }
+
+  .Account-chart .recharts-legend-item {
+    margin-left: 5px !important;
+    margin-right: 7px !important;
+  }
+
+  .Account-chart .recharts-legend-item-text {
+    font-size: 10px !important;
+  }
+
+  .Account-chart .recharts-cartesian-axis-tick-value {
+    font-size: 10px;
+  }
+
+  .Account-chart .recharts-yAxis .recharts-cartesian-axis-tick-value {
+    font-size: 9px;
+  }
+
+  .Account-tableWrapper {
+    display: none;
+  }
+
+  .Account-mobileTransactions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .Account-recordBadge {
+    min-height: 27px;
+    font-size: 10px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+  .Account-dashboard {
+    padding: 9px;
+  }
+
+  .Account-statsGrid {
+    gap: 8px;
+  }
+
+  .Account-statCard {
+    padding: 10px;
+    min-height: 128px;
+  }
+
+  .Account-statInfo h2 {
+    font-size: 14px;
+  }
+
+  .Account-statTrend {
+    font-size: 8px;
+  }
+
+  .Account-chartSection,
+  .Account-transactionsSection {
+    padding: 10px;
+  }
+
+  .Account-chart {
+    height: 225px;
+  }
+
+  .Account-mobileCard {
+    padding: 10px;
+  }
+
+  .Account-mobileCardTop {
+    gap: 5px;
+  }
+
+  .Account-mobileTitle {
+    gap: 7px;
+  }
+
+  .Account-mobileCardTop > strong {
+    font-size: 10px;
+  }
+}
+
+/* =====================================================
+   EXTRA SMALL SCREENS
+===================================================== */
+
+@media (max-width: 320px) {
+  .Account-statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .Account-statCard {
+    min-height: 115px;
+  }
+
+  .Account-statInfo h2 {
+    font-size: 19px;
+  }
+
+  .Account-chart {
+    height: 210px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .Account-dashboard *,
+  .Account-dashboard *::before,
+  .Account-dashboard *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

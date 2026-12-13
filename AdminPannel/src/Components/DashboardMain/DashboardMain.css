@@ -1,0 +1,1283 @@
+
+/* =========================================================
+   LEARNINGSTEPSCHOOL
+   DASHBOARD MAIN - RESPONSIVE PREMIUM UI
+========================================================= */
+
+.ls-dashboard {
+  --ls-primary: #287fc0;
+  --ls-primary-dark: #20466f;
+  --ls-primary-light: #eaf5fc;
+  --ls-border: #d8e7f0;
+  --ls-text: #202c3b;
+  --ls-muted: #788697;
+  --ls-green: #20a879;
+
+  width: 100%;
+  min-width: 0;
+  padding: clamp(10px, 1.3vw, 20px);
+  color: var(--ls-text);
+  font-family: inherit;
+  background: #f5f7fc;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.ls-dashboard *,
+.ls-dashboard *::before,
+.ls-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.ls-dashboard button {
+  font-family: inherit;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.ls-DashboardMainheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 17px;
+  min-width: 0;
+}
+
+.ls-welcome {
+  flex: 1;
+  min-width: 0;
+}
+
+.ls-current-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  color: #426c91;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.ls-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #36bd91;
+  box-shadow: 0 0 0 3px rgba(54, 189, 145, .12);
+  flex-shrink: 0;
+}
+
+.ls-welcome h1 {
+  margin: 0;
+  color: #1e2b3c;
+  font-size: clamp(19px, 2vw, 27px);
+  line-height: 1.3;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.ls-wave {
+  display: inline-block;
+  animation: ls-wave-animation 2.2s infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes ls-wave-animation {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(15deg); }
+  20%, 40% { transform: rotate(-10deg); }
+}
+
+.ls-welcome p {
+  margin: 5px 0 0;
+  color: var(--ls-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   QUICK ACTIONS - HOVER ONLY
+========================================================= */
+
+.ls-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(125px, 1fr));
+  gap: 9px;
+  width: min(100%, 430px);
+  flex-shrink: 0;
+}
+
+.ls-dashboard .ls-action-btn,
+.ls-dashboard .ls-action-btn.primary,
+.ls-dashboard .ls-action-btn.active,
+.ls-dashboard .ls-action-btn[aria-pressed="true"],
+.ls-dashboard .ls-action-btn[aria-current="page"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 0 12px;
+
+  border: 1px solid #e3eaf1 !important;
+  border-radius: 11px;
+
+  /* No permanent blue background */
+  background: #ffffff !important;
+  color: #344456 !important;
+
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+
+  box-shadow: 0 3px 9px rgba(31, 59, 85, .04) !important;
+
+  transition:
+    background .22s ease,
+    color .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease,
+    transform .22s ease;
+}
+
+.ls-action-btn span {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.ls-dashboard .ls-action-btn svg {
+  color: var(--ls-primary) !important;
+  flex-shrink: 0;
+  transition: color .22s ease, transform .22s ease;
+}
+
+.ls-action-arrow {
+  margin-left: auto;
+  opacity: .5;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+/* Blue appears only on the button currently hovered */
+
+.ls-dashboard .ls-action-btn:hover {
+  transform: translateY(-2px);
+
+  border-color: #287fc0 !important;
+  background: linear-gradient(135deg, #3998d8, #2675b7) !important;
+  color: #ffffff !important;
+
+  box-shadow: 0 7px 17px rgba(40, 127, 192, .23) !important;
+}
+
+.ls-dashboard .ls-action-btn:hover svg {
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.ls-dashboard .ls-action-btn:hover .ls-action-arrow {
+  color: #ffffff !important;
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* Remove blue when pointer leaves */
+
+.ls-dashboard .ls-action-btn:not(:hover) {
+  background: #ffffff !important;
+  color: #344456 !important;
+  border-color: #e3eaf1 !important;
+  box-shadow: 0 3px 9px rgba(31, 59, 85, .04) !important;
+}
+
+.ls-dashboard .ls-action-btn:not(:hover) svg {
+  color: var(--ls-primary) !important;
+}
+
+.ls-dashboard .ls-action-btn:not(:hover) .ls-action-arrow {
+  opacity: .5;
+  transform: none;
+}
+
+.ls-dashboard .ls-action-btn:active {
+  transform: scale(.97);
+}
+
+.ls-dashboard .ls-action-btn:focus-visible {
+  outline: 3px solid rgba(40, 127, 192, .25);
+  outline-offset: 3px;
+}
+
+/* Touch devices: don't retain a hover-style selector after tapping */
+
+@media (hover: none) {
+  .ls-dashboard .ls-action-btn:hover {
+    transform: none;
+    background: #ffffff !important;
+    color: #344456 !important;
+    border-color: #e3eaf1 !important;
+    box-shadow: 0 3px 9px rgba(31, 59, 85, .04) !important;
+  }
+
+  .ls-dashboard .ls-action-btn:hover svg {
+    color: var(--ls-primary) !important;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   TOP GRID
+========================================================= */
+
+.ls-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 13px;
+  margin-bottom: 13px;
+  min-width: 0;
+}
+
+/* =========================================================
+   FEE OVERVIEW
+========================================================= */
+
+.ls-fee-overview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 256px;
+  padding: 22px;
+  border-radius: 19px;
+  color: white;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(104, 158, 210, .2), transparent 30%),
+    linear-gradient(112deg, #338ac8 0%, #285785 55%, #1d3b61 100%);
+  box-shadow: 0 5px 16px rgba(34, 79, 119, .12);
+}
+
+.ls-fee-background-circle {
+  position: absolute;
+  z-index: -1;
+  width: 270px;
+  height: 270px;
+  right: 6%;
+  bottom: -205px;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px rgba(255, 255, 255, .025),
+    0 0 0 60px rgba(255, 255, 255, .02);
+  pointer-events: none;
+}
+
+.ls-fee-background-lines {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 25%;
+  height: 100%;
+  opacity: .12;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .2) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to left, black, transparent);
+  pointer-events: none;
+}
+
+.ls-fee-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ls-fee-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ls-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+}
+
+.ls-fee-icon {
+  color: white;
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .17);
+}
+
+.ls-fee-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ls-fee-title p {
+  margin: 2px 0 0;
+  color: rgba(255, 255, 255, .73);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ls-show-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  color: #315a80;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.ls-show-details:hover {
+  background: #eaf5ff;
+  transform: translateY(-1px);
+}
+
+.ls-fee-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.ls-total-fees {
+  min-width: 0;
+}
+
+.ls-fee-caption {
+  display: block;
+  margin-bottom: 9px;
+  color: rgba(255, 255, 255, .72);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .9px;
+}
+
+.ls-total-amount {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  margin-bottom: 13px;
+}
+
+.ls-total-amount strong {
+  font-size: clamp(19px, 2.1vw, 29px);
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.ls-fee-progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .18);
+}
+
+.ls-fee-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #72d7b0, #c2f0df);
+  transition: width .5s ease;
+}
+
+.ls-fee-hint {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 11px;
+  color: rgba(255, 255, 255, .85);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ls-fee-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+
+.ls-fee-stat {
+  min-width: 0;
+  min-height: 69px;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .09);
+  backdrop-filter: blur(8px);
+}
+
+.ls-fee-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, .83);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ls-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ls-status-dot.deposit { background: #69d9a4; }
+.ls-status-dot.discount { background: #f1b34e; }
+.ls-status-dot.balance { background: #f18b8b; }
+.ls-status-dot.today { background: #84d6eb; }
+
+.ls-fee-stat strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   COMMON CARDS
+========================================================= */
+
+.ls-attendance-card,
+.ls-DashboardMaincard {
+  min-width: 0;
+  border: 1px solid #b9d6e9;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(39, 83, 116, .045);
+}
+
+.ls-attendance-card {
+  padding: 16px;
+  min-height: 256px;
+}
+
+.ls-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ls-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  color: #367eae;
+  border: 1px solid #cfe5f2;
+  border-radius: 11px;
+  background: #edf7fc;
+}
+
+.ls-card-heading > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.ls-card-heading h2 {
+  margin: 0;
+  color: #253345;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ls-card-heading p {
+  margin: 2px 0 0;
+  color: var(--ls-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ls-overall-badge,
+.ls-card-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 25px;
+  padding: 3px 9px;
+  border: 1px solid #cde3f1;
+  border-radius: 18px;
+  background: #edf7fc;
+  color: #32688e;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   ATTENDANCE
+========================================================= */
+
+.ls-student-count {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 11px 0 9px;
+}
+
+.ls-student-count strong {
+  color: #1e2c3c;
+  font-size: 29px;
+  font-weight: 850;
+}
+
+.ls-student-count span {
+  color: var(--ls-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ls-attendance-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ls-attendance-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 51px;
+  padding: 8px;
+  border: 1px solid;
+  border-radius: 11px;
+}
+
+.ls-attendance-stat span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .25px;
+  overflow-wrap: anywhere;
+}
+
+.ls-attendance-stat strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ls-attendance-stat.present {
+  background: #effcf5;
+  border-color: #d2f0df;
+  color: #237b53;
+}
+
+.ls-attendance-stat.absent {
+  background: #fff4f3;
+  border-color: #f3dddd;
+  color: #a6474e;
+}
+
+.ls-attendance-stat.staff {
+  background: #edf7fd;
+  border-color: #d0e7f4;
+  color: #356e99;
+}
+
+.ls-progress-section {
+  margin-top: 12px;
+}
+
+.ls-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+  color: #465467;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ls-progress-label strong {
+  color: #354356;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ls-progress-label small {
+  color: #278b68;
+  font-size: 10px;
+}
+
+.ls-attendance-progress {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid #d8f0e4;
+  border-radius: 20px;
+  background: #f1fbf5;
+}
+
+.ls-attendance-progress > div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5ac99b, #20a879);
+  transition: width .5s ease;
+}
+
+.ls-attendance-progress.staff-progress {
+  border-color: #d4e8f5;
+  background: #f0f8fd;
+}
+
+.ls-attendance-progress.staff-progress > div {
+  background: linear-gradient(90deg, #71b8e7, #398bd0);
+}
+
+/* =========================================================
+   BOTTOM GRID
+========================================================= */
+
+.ls-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 13px;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.ls-DashboardMaincard {
+  min-height: 400px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.ls-monthly-card,
+.ls-collection-card,
+.ls-holiday-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ls-monthly-chart {
+  width: 100%;
+  min-width: 0;
+  height: 315px;
+  margin-top: 15px;
+}
+
+.ls-chart-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 13px;
+  border: 1px solid #dce9f2;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(32, 64, 92, .12);
+}
+
+.ls-chart-tooltip span {
+  color: #758498;
+  font-size: 11px;
+}
+
+.ls-chart-tooltip strong {
+  color: #277ebd;
+  font-size: 13px;
+}
+
+/* =========================================================
+   DONUT CHART
+========================================================= */
+
+.ls-donut-wrapper {
+  position: relative;
+  width: 100%;
+  height: 165px;
+  flex-shrink: 0;
+  margin: 12px auto 0;
+}
+
+.ls-donut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  max-width: 90%;
+}
+
+.ls-donut-center strong {
+  color: #25374a;
+  font-size: 19px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.ls-donut-center span {
+  margin-top: 3px;
+  color: #8290a0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.ls-collection-caption {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #7a8796;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ls-payment-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+  padding: 11px;
+  border: 1px solid #edf0f4;
+  border-radius: 11px;
+  background: #f8fafc;
+}
+
+.ls-payment-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ls-payment-item > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ls-payment-item > div > span:last-child {
+  color: #657487;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.ls-payment-item strong {
+  color: #405268;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.ls-payment-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* =========================================================
+   HOLIDAYS
+========================================================= */
+
+.ls-holiday-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 270px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.ls-holiday-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 13px;
+  border-radius: 16px;
+  color: #9aaabc;
+  background: #f5f8fb;
+}
+
+.ls-holiday-empty strong {
+  color: #6f7e90;
+  font-size: 12px;
+}
+
+.ls-holiday-empty p {
+  margin: 6px 0 0;
+  color: #a0aab7;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ls-holiday-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.ls-holiday-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid #eaf0f5;
+  border-radius: 12px;
+  background: #fbfcfe;
+  min-width: 0;
+}
+
+.ls-holiday-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: #3986bd;
+  background: #edf6fc;
+}
+
+.ls-holiday-item > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ls-holiday-item strong {
+  color: #34465a;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.ls-holiday-item span {
+  color: #8794a3;
+  font-size: 10px;
+}
+
+.ls-holiday-day {
+  flex-shrink: 0;
+  font-weight: 800;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.ls-DashboardMainfooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 3px 5px;
+  color: #8b98a8;
+  font-size: 10px;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  .ls-DashboardMainheader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .ls-quick-actions {
+    width: 100%;
+    max-width: 580px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ls-top-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .ls-fee-content {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ls-fee-overview {
+    min-height: 285px;
+  }
+
+  .ls-bottom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ls-monthly-card {
+    grid-column: 1 / -1;
+  }
+
+  .ls-monthly-chart {
+    height: 300px;
+  }
+
+  .ls-DashboardMaincard {
+    min-height: 360px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .ls-dashboard {
+    padding: 11px;
+  }
+
+  .ls-DashboardMainheader {
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .ls-welcome h1 {
+    font-size: clamp(19px, 5vw, 22px);
+  }
+
+  .ls-welcome p {
+    font-size: 12px;
+  }
+
+  .ls-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 9px;
+  }
+
+  .ls-action-btn {
+    min-height: 44px;
+    padding: 0 10px;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .ls-action-arrow {
+    width: 12px;
+  }
+
+  .ls-top-grid,
+  .ls-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .ls-monthly-card {
+    grid-column: auto;
+  }
+
+  .ls-fee-overview {
+    min-height: auto;
+    padding: 17px 15px;
+    border-radius: 16px;
+  }
+
+  .ls-fee-heading {
+    align-items: flex-start;
+    margin-bottom: 17px;
+  }
+
+  .ls-fee-title h2 {
+    font-size: 14px;
+  }
+
+  .ls-show-details {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .ls-fee-content {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .ls-total-amount strong {
+    font-size: 24px;
+  }
+
+  .ls-fee-stat {
+    min-height: 67px;
+    padding: 10px;
+  }
+
+  .ls-fee-stat strong {
+    font-size: 12px;
+  }
+
+  .ls-attendance-card {
+    padding: 14px;
+    min-height: auto;
+  }
+
+  .ls-DashboardMaincard {
+    min-height: auto;
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .ls-monthly-chart {
+    height: 270px;
+    margin-top: 12px;
+  }
+
+  .ls-collection-card {
+    min-height: 365px;
+  }
+
+  .ls-donut-wrapper {
+    height: 175px;
+    max-width: 250px;
+  }
+
+  .ls-payment-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ls-holiday-card {
+    min-height: 270px;
+  }
+
+  .ls-holiday-empty {
+    min-height: 200px;
+  }
+
+  .ls-DashboardMainfooter {
+    padding-top: 14px;
+    font-size: 9px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .ls-dashboard {
+    padding: 9px;
+  }
+
+  .ls-current-date {
+    font-size: 9px;
+  }
+
+  .ls-welcome h1 {
+    font-size: 19px;
+  }
+
+  .ls-quick-actions {
+    gap: 7px;
+  }
+
+  .ls-action-btn {
+    min-height: 42px;
+    padding: 0 7px;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .ls-action-btn > svg:first-child {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ls-fee-heading {
+    gap: 7px;
+  }
+
+  .ls-fee-title {
+    gap: 7px;
+  }
+
+  .ls-icon-box {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ls-fee-title h2 {
+    font-size: 13px;
+  }
+
+  .ls-show-details {
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .ls-fee-stat-label {
+    font-size: 9px;
+  }
+
+  .ls-fee-stat strong {
+    font-size: 11px;
+  }
+
+  .ls-attendance-stats {
+    gap: 5px;
+  }
+
+  .ls-attendance-stat {
+    padding: 7px 6px;
+  }
+
+  .ls-attendance-stat span {
+    font-size: 8px;
+  }
+
+  .ls-attendance-stat strong {
+    font-size: 12px;
+  }
+
+  .ls-card-heading {
+    gap: 7px;
+  }
+
+  .ls-heading-icon {
+    width: 33px;
+    height: 33px;
+  }
+
+  .ls-card-heading h2 {
+    font-size: 12px;
+  }
+
+  .ls-card-heading p {
+    font-size: 10px;
+  }
+
+  .ls-card-value,
+  .ls-overall-badge {
+    min-height: 22px;
+    padding: 2px 6px;
+    font-size: 9px;
+  }
+
+  .ls-monthly-chart {
+    height: 245px;
+  }
+
+  .ls-payment-list {
+    padding: 9px;
+    gap: 9px 5px;
+  }
+
+  .ls-payment-item strong {
+    font-size: 9px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 340px) {
+  .ls-fee-heading {
+    flex-wrap: wrap;
+  }
+
+  .ls-fee-heading .ls-show-details {
+    margin-left: auto;
+  }
+
+  .ls-attendance-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ls-attendance-stat.staff {
+    grid-column: 1 / -1;
+  }
+
+  .ls-card-heading {
+    flex-wrap: wrap;
+  }
+
+  .ls-card-value {
+    margin-left: auto;
+  }
+
+  .ls-payment-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-progress-label {
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+  .ls-dashboard {
+    padding: 0;
+    background: white;
+  }
+
+  .ls-quick-actions,
+  .ls-show-details {
+    display: none !important;
+  }
+
+  .ls-DashboardMaincard,
+  .ls-attendance-card,
+  .ls-fee-overview {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

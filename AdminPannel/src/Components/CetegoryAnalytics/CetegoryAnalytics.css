@@ -1,0 +1,191 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* ------------------------------------------------------------------ */
+/*  Theme – is component ke saare colours yahin hain.                  */
+/*  Re-theme karne ke liye bas ye variables override karo.             */
+/* ------------------------------------------------------------------ */
+.category-analytics {
+  --ca-accent: #0ea5e9;
+  --ca-accent-dark: #0284c7;
+  --ca-sky-50: #f0f9ff;
+  --ca-sky-100: #e0f2fe;
+  --ca-sky-200: #bae6fd;
+  --ca-border: #7dd3fc;
+  --ca-ink: #0c2a43;
+  --ca-muted: #4b7391;
+  --ca-surface: #ffffff;
+
+  --ca-head-1: #0284c7;
+  --ca-head-2: #0ea5e9;
+  --ca-total-bg: #e0f2fe;
+  --ca-grand-bg: #f0f9ff;
+  --ca-highlight: #bae6fd;
+
+  --ca-radius: 12px;
+  --ca-row-h: 38px;
+  --ca-cell-x: 14px;
+  --ca-class-w: 120px;
+
+  /* --- width fix: parent (flex/grid/sidebar layout) ke andar kabhi bahar nahi niklega --- */
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+
+  font-family: "Manrope", system-ui, sans-serif;
+  color: var(--ca-ink);
+  background: var(--ca-surface);
+  padding: 20px 16px 24px;
+  container-type: inline-size;
+}
+.category-analytics *,
+.category-analytics *::before,
+.category-analytics *::after { box-sizing: border-box; }
+
+/* ---------- Tabs ---------- */
+.ca-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  background: var(--ca-sky-50);
+  border: 1.5px solid var(--ca-sky-200);
+  border-radius: var(--ca-radius);
+}
+.ca-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--ca-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ca-accent-dark);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.ca-tab svg { flex: none; }
+.ca-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ca-tab__short { display: none; }
+.ca-tab:hover { background: var(--ca-sky-100); }
+.ca-tab--active,
+.ca-tab--active:hover {
+  background: linear-gradient(135deg, #29b6f6, #0284c7);
+  border-color: var(--ca-accent-dark);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+}
+.ca-tab:focus-visible { outline: 3px solid rgba(14, 165, 233, 0.45); outline-offset: 2px; }
+
+/* ---------- Table card ---------- */
+.ca-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 16px;
+  background: #fff;
+  border: 1.5px solid var(--ca-border);
+  border-radius: var(--ca-radius);
+  overflow: hidden;
+}
+.ca-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ca-border) transparent;
+}
+.ca-scroll::-webkit-scrollbar { height: 8px; }
+.ca-scroll::-webkit-scrollbar-thumb { background: var(--ca-border); border-radius: 8px; }
+
+.ca-table {
+  width: 100%;
+  min-width: max-content;   /* zyada columns ho to scroll, warna full width */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+.ca-table--fluid { min-width: 100%; }
+
+/* ---------- Head ---------- */
+.ca-th {
+  height: var(--ca-row-h);
+  padding: 0 var(--ca-cell-x);
+  background: var(--ca-head-2);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-align: center;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+.ca-th:last-child { border-right: 0; }
+.ca-th--group { background: var(--ca-head-1); font-size: 13px; }
+.ca-th--sub { height: 32px; font-size: 11.5px; }
+.ca-th--class { background: var(--ca-head-1); text-align: left; min-width: var(--ca-class-w); }
+.ca-th--center { text-align: center; }
+
+/* ---------- Body ---------- */
+.ca-td {
+  height: var(--ca-row-h);
+  padding: 0 var(--ca-cell-x);
+  background: #fff;
+  text-align: center;
+  font-weight: 600;
+  color: var(--ca-ink);
+  white-space: nowrap;
+  border-right: 1px solid var(--ca-sky-100);
+  border-bottom: 1px solid var(--ca-sky-100);
+}
+.ca-td:last-child { border-right: 0; }
+.ca-td--class { text-align: left; font-weight: 800; min-width: var(--ca-class-w); }
+.ca-td--total { background: var(--ca-total-bg); font-weight: 800; }
+.ca-td--highlight { background: var(--ca-highlight); font-weight: 800; }
+
+.ca-grand .ca-td {
+  background: var(--ca-grand-bg);
+  font-weight: 800;
+  border-bottom: 0;
+  border-top: 1.5px solid var(--ca-border);
+}
+
+/* sticky CLASS column */
+.ca-sticky { position: sticky; left: 0; z-index: 2; }
+.ca-th.ca-sticky { z-index: 3; }
+.ca-td.ca-sticky { box-shadow: 1px 0 0 var(--ca-sky-200); }
+
+/* ---------- Responsive (component ki width ke hisaab se) ---------- */
+@container (max-width: 900px) {
+  .ca-tab { font-size: 13px; padding: 0 8px; gap: 6px; }
+}
+@container (max-width: 720px) {
+  .category-analytics { --ca-cell-x: 10px; --ca-class-w: 96px; }
+  .ca-tab__full { display: none; }
+  .ca-tab__short { display: inline; }
+  .ca-table { font-size: 12.5px; }
+  .ca-th { font-size: 11px; }
+}
+@container (max-width: 480px) {
+  .ca-tabs { gap: 6px; padding: 6px; }
+  .ca-tab { height: 38px; font-size: 12px; padding: 0 6px; }
+  .ca-tab svg { display: none; }
+  .ca-card { margin-top: 12px; }
+}
+@container (max-width: 360px) {
+  .ca-tabs { grid-template-columns: 1fr; }
+}

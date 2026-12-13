@@ -1,0 +1,970 @@
+
+/* =========================================================
+   BULK ENROLLMENT - TRANSPORT MANAGEMENT
+   Desktop | Laptop | Tablet | Mobile
+   Reference-matched Blue & White Theme
+========================================================= */
+
+.be-page,
+.be-page * {
+  box-sizing: border-box;
+}
+
+.be-page {
+  --be-blue: #3488ca;
+  --be-blue-dark: #286fae;
+  --be-blue-light: #eaf5fc;
+  --be-border: #d8dfe5;
+  --be-text: #354b60;
+  --be-muted: #6b7280;
+  --be-white: #ffffff;
+
+  width: 100%;
+  min-height: 550px;
+  padding: 22px 20px 24px;
+  background: #fff;
+  color: var(--be-text);
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================================================
+   STEPPER
+========================================================= */
+
+.be-stepper {
+  width: 100%;
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  padding: 18px 24px;
+  margin-bottom: 18px;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 7px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.10);
+}
+
+.be-step {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 22px;
+  min-width: 0;
+}
+
+.be-step-circle {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border: 2px solid #e4e8eb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  color: #3d454d;
+  background: #fff;
+  transition: all 0.25s ease;
+}
+
+.be-step--active .be-step-circle,
+.be-step--completed .be-step-circle {
+  background: var(--be-blue);
+  color: #fff;
+  border-color: var(--be-blue);
+}
+
+.be-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: max-content;
+}
+
+.be-step-content strong {
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #344e69;
+}
+
+.be-step-content span {
+  font-size: 15px;
+  line-height: 1.3;
+  color: #555d65;
+}
+
+.be-step-line {
+  height: 2px;
+  flex: 1;
+  min-width: 25px;
+  margin: 0 16px;
+  background: #dfe3e6;
+  transition: background 0.25s ease;
+}
+
+.be-step-line--active {
+  background: var(--be-blue);
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.be-content {
+  width: 100%;
+  min-height: 350px;
+}
+
+.be-step-panel {
+  width: 100%;
+  animation: bePanelIn 0.3s ease both;
+}
+
+@keyframes bePanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   FORM FIELDS
+========================================================= */
+
+.be-filter-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(180px, 1fr) 92px minmax(250px, 1.5fr);
+  align-items: end;
+  gap: 14px;
+  width: 100%;
+}
+
+.be-field {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.be-field label {
+  display: block;
+  margin: 0 0 7px 12px;
+  color: #4785b7;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.be-field label span {
+  color: #e64b4b;
+}
+
+.be-field select,
+.be-field input,
+.be-pagination-top select {
+  width: 100%;
+  height: 43px;
+  padding: 0 13px;
+  outline: none;
+  border: 1px solid #cfd5da;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #505c68;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.be-field select:focus,
+.be-field input:focus,
+.be-pagination-top select:focus {
+  border-color: var(--be-blue);
+  box-shadow: 0 0 0 2px rgba(52, 136, 202, 0.12);
+}
+
+.be-field select:disabled {
+  background: #f0f2f4;
+  cursor: not-allowed;
+  color: #a0a7ad;
+}
+
+.be-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.be-route-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.be-btn {
+  min-height: 40px;
+  min-width: 100px;
+  padding: 9px 19px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.be-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.be-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.be-btn-primary {
+  background: var(--be-blue);
+  color: #fff;
+  border: 1px solid var(--be-blue);
+}
+
+.be-btn-primary:hover:not(:disabled) {
+  background: var(--be-blue-dark);
+  border-color: var(--be-blue-dark);
+}
+
+.be-btn-outline {
+  background: #fff;
+  color: #3979aa;
+  border: 1px solid #3b80b5;
+}
+
+.be-btn-outline:hover:not(:disabled) {
+  background: #edf6fc;
+}
+
+.be-get-btn {
+  width: 92px;
+  min-width: 92px;
+  height: 43px;
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   TOP PAGINATION
+========================================================= */
+
+.be-pagination-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  min-width: 0;
+}
+
+.be-pagination-top select {
+  max-width: 170px;
+  height: 38px;
+  border-radius: 0;
+}
+
+.be-page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  color: #343b42;
+  font-size: 14px;
+}
+
+.be-page-controls button {
+  width: 27px;
+  height: 26px;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  background: var(--be-blue);
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.be-page-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   STUDENT TOOLBAR
+========================================================= */
+
+.be-student-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0 12px;
+}
+
+.be-selected-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--be-blue-dark);
+}
+
+.be-student-toolbar input {
+  height: 38px;
+  width: min(250px, 100%);
+  border: 1px solid var(--be-border);
+  border-radius: 5px;
+  padding: 0 12px;
+  outline: none;
+}
+
+/* =========================================================
+   STUDENT TABLE
+========================================================= */
+
+.be-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e3e8ed;
+  border-radius: 6px;
+}
+
+.be-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.be-table th {
+  padding: 14px 13px;
+  color: #405b73;
+  font-size: 13px;
+  font-weight: 600;
+  background: #eef6fc;
+  border-bottom: 1px solid #dce5ec;
+  white-space: nowrap;
+}
+
+.be-table td {
+  padding: 13px;
+  color: #505c68;
+  font-size: 14px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.be-table tr:last-child td {
+  border-bottom: none;
+}
+
+.be-table tbody tr:hover {
+  background: #f7fbfe;
+}
+
+.be-table input[type="checkbox"],
+.be-student-card input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--be-blue);
+  cursor: pointer;
+}
+
+.be-mobile-students,
+.be-mobile-pagination {
+  display: none;
+}
+
+/* =========================================================
+   EMPTY STATE - NO DOLL / NO ILLUSTRATION
+========================================================= */
+
+.be-empty {
+  width: 100%;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 35px 15px;
+}
+
+.be-empty h3 {
+  margin: 0;
+  color: #30343a;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.be-empty p {
+  margin: 0;
+  color: #68737c;
+  font-size: 14px;
+}
+
+.be-empty-icon {
+  width: 43px;
+  height: 43px;
+  border: 2px solid #d7e3ed;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.be-empty-icon span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #8ca9c0;
+}
+
+.be-loader {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #e2edf5;
+  border-top-color: var(--be-blue);
+  border-radius: 50%;
+  animation: beSpin 0.7s linear infinite;
+}
+
+@keyframes beSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   ROUTE SUMMARY
+========================================================= */
+
+.be-route-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+  padding: 20px;
+  background: #f6faff;
+  border: 1px solid #e0eaf2;
+  border-radius: 7px;
+}
+
+.be-route-summary div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.be-route-summary span {
+  color: #7a8792;
+  font-size: 13px;
+}
+
+.be-route-summary strong {
+  color: #385b78;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   FEE STEP
+========================================================= */
+
+.be-fee-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 25px;
+  align-items: start;
+  padding-top: 12px;
+}
+
+.be-fee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.be-fee-summary {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e0e7ed;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.be-fee-summary h3 {
+  margin: 0 0 20px;
+  font-size: 17px;
+  color: #385b78;
+}
+
+.be-fee-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.be-fee-summary span {
+  color: #6b7782;
+  font-size: 13px;
+}
+
+.be-fee-summary strong {
+  max-width: 60%;
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: #405b73;
+  font-size: 13px;
+}
+
+.be-fee-summary .be-total-fee {
+  margin-top: 8px;
+}
+
+.be-fee-summary .be-grand-total {
+  margin-top: 8px;
+  padding: 16px 12px;
+  background: #edf6fc;
+  border: none;
+  border-radius: 5px;
+}
+
+.be-grand-total span,
+.be-grand-total strong {
+  color: var(--be-blue-dark);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+.be-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 15px 0;
+  padding: 11px 14px;
+  color: #a33a3a;
+  background: #fff1f1;
+  border: 1px solid #f3d2d2;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.be-message-success {
+  color: #26764a;
+  background: #edf9f1;
+  border-color: #c9e8d3;
+}
+
+.be-message button {
+  border: none;
+  color: var(--be-blue-dark);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================================================
+   BOTTOM NAVIGATION
+========================================================= */
+
+.be-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 0;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+  .be-page {
+    padding: 18px 15px 22px;
+  }
+
+  .be-stepper {
+    padding: 17px;
+    gap: 0;
+  }
+
+  .be-step {
+    gap: 12px;
+  }
+
+  .be-step-content strong {
+    font-size: 16px;
+  }
+
+  .be-step-content span {
+    font-size: 13px;
+  }
+
+  .be-step-line {
+    margin: 0 10px;
+  }
+
+  .be-filter-row {
+    grid-template-columns: 1fr 1fr 85px;
+  }
+
+  .be-pagination-top {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 8px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .be-page {
+    min-height: 500px;
+    padding: 12px 10px 20px;
+  }
+
+  /* Stepper */
+  .be-stepper {
+    min-height: auto;
+    padding: 15px 8px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+    border-radius: 6px;
+  }
+
+  .be-step {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .be-step-circle {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 14px;
+  }
+
+  .be-step-content {
+    min-width: 0;
+    gap: 3px;
+    align-items: center;
+  }
+
+  .be-step-content strong {
+    font-size: 12px;
+  }
+
+  .be-step-content span {
+    max-width: 105px;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .be-step-line {
+    flex: 1;
+    min-width: 8px;
+    margin: 16px 5px 0;
+  }
+
+  /* Fields */
+  .be-filter-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .be-field label {
+    margin-left: 3px;
+    font-size: 12px;
+  }
+
+  .be-field select,
+  .be-field input {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .be-get-btn {
+    width: 100%;
+    height: 43px;
+  }
+
+  /* Pagination */
+  .be-pagination-top {
+    grid-column: auto;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 0;
+  }
+
+  .be-pagination-top select {
+    width: 115px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .be-page-controls {
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .be-page-controls button {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Student toolbar */
+  .be-student-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .be-student-toolbar input {
+    width: 100%;
+  }
+
+  /* Hide desktop table on mobile */
+  .be-table-wrap {
+    display: none;
+  }
+
+  .be-mobile-students {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .be-student-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid #e0e7ed;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .be-student-card > div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .be-student-card strong {
+    color: #405b73;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .be-student-card span {
+    color: #7b8791;
+    font-size: 11px;
+  }
+
+  .be-student-card .be-student-index {
+    color: var(--be-blue);
+    font-weight: 600;
+  }
+
+  .be-mobile-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+  }
+
+  .be-mobile-pagination button {
+    padding: 8px 11px;
+    border: 1px solid #cbd9e4;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--be-blue-dark);
+    font-size: 12px;
+  }
+
+  .be-mobile-pagination button:disabled {
+    opacity: 0.4;
+  }
+
+  .be-mobile-pagination span {
+    color: #6c7883;
+    font-size: 12px;
+  }
+
+  /* Empty state */
+  .be-empty {
+    min-height: 250px;
+    padding: 25px 10px;
+  }
+
+  .be-empty h3 {
+    font-size: 16px;
+  }
+
+  /* Route fields */
+  .be-route-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .be-route-summary {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 15px;
+  }
+
+  /* Fees */
+  .be-fee-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .be-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .be-fee-summary {
+    padding: 17px;
+  }
+
+  .be-fee-summary h3 {
+    font-size: 16px;
+  }
+
+  /* Footer */
+  .be-footer {
+    margin-top: 25px;
+    gap: 12px;
+  }
+
+  .be-btn {
+    min-width: 95px;
+    min-height: 41px;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .be-message {
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+  .be-page {
+    padding: 10px 8px 18px;
+  }
+
+  .be-stepper {
+    padding: 13px 5px;
+  }
+
+  .be-step {
+    gap: 6px;
+  }
+
+  .be-step-circle {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+  }
+
+  .be-step-content strong {
+    font-size: 11px;
+  }
+
+  .be-step-content span {
+    font-size: 9px;
+    max-width: 88px;
+  }
+
+  .be-step-line {
+    margin-left: 3px;
+    margin-right: 3px;
+  }
+
+  .be-pagination-top select {
+    width: 105px;
+  }
+
+  .be-page-controls {
+    gap: 4px;
+  }
+
+  .be-btn {
+    min-width: 85px;
+  }
+}
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1440px) {
+  .be-page {
+    padding: 24px 20px;
+  }
+
+  .be-content {
+    min-height: 390px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .be-step-panel,
+  .be-loader {
+    animation: none !important;
+  }
+
+  .be-btn,
+  .be-step-circle,
+  .be-step-line {
+    transition: none !important;
+  }
+}

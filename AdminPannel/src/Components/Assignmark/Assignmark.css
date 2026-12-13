@@ -1,0 +1,763 @@
+
+/* =========================================
+   ASSIGN MARK - MAIN
+========================================= */
+
+.am-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 0 0 35px;
+  background: #ffffff;
+  color: #263746;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.am-page *,
+.am-page *::before,
+.am-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   FILTER SECTION
+========================================= */
+
+.am-filter-section {
+  width: 100%;
+  padding: 28px 17px 12px;
+}
+
+.am-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.am-filter-field {
+  width: 272px;
+  max-width: 100%;
+}
+
+.am-filter-field select {
+  width: 100%;
+  height: 33px;
+  padding: 0 34px 0 12px;
+  border: 1px solid #d1d9df;
+  border-radius: 7px;
+  outline: none;
+  background-color: #f8fafb;
+  color: #38536b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.am-filter-field select:focus {
+  border-color: #439fdb;
+  box-shadow: 0 0 0 3px rgba(67, 159, 219, 0.12);
+}
+
+.am-get-btn {
+  height: 33px;
+  min-width: 36px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 6px;
+  background: #378fce;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.am-get-btn:hover {
+  background: #247ebd;
+  transform: translateY(-1px);
+}
+
+.am-get-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================================
+   DESKTOP TABLE
+========================================= */
+
+.am-table-wrapper {
+  width: calc(100% - 34px);
+  margin: 0 17px;
+  overflow-x: auto;
+  border: 1px solid #d8d8d8;
+}
+
+.am-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: #ffffff;
+}
+
+.am-table thead th {
+  height: 33px;
+  padding: 8px;
+  text-align: left;
+  background: #439fdb;
+  color: #ffffff;
+  border: 1px solid #d5e0e8;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.am-table tbody td {
+  height: 49px;
+  padding: 9px 8px;
+  background: #f8f9fa;
+  color: #20252b;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.am-table tbody tr:hover td {
+  background: #f0f7fc;
+}
+
+/* =========================================
+   MARK STRUCTURE LINK
+========================================= */
+
+.am-structure-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #28638d;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.am-structure-link:hover {
+  color: #168ccf;
+  text-decoration: underline;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.am-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.am-edit-btn,
+.am-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.am-edit-btn {
+  width: 23px;
+  height: 26px;
+  background: transparent;
+  color: #28658d;
+  border-radius: 4px;
+}
+
+.am-edit-btn:hover {
+  background: #e4f2fc;
+  color: #167fbd;
+  transform: translateY(-1px);
+}
+
+.am-delete-btn {
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  background: #e64044;
+  color: #ffffff;
+}
+
+.am-delete-btn:hover {
+  background: #c92f34;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.am-empty-cell {
+  height: 200px !important;
+  text-align: center;
+}
+
+.am-empty-state,
+.am-mobile-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #8b9ba8;
+  padding: 25px 12px;
+  text-align: center;
+}
+
+.am-empty-state h3,
+.am-mobile-empty h3 {
+  margin: 0;
+  color: #354b5c;
+  font-size: 16px;
+}
+
+.am-empty-state p,
+.am-mobile-empty p {
+  margin: 0;
+  color: #8b9ba8;
+  font-size: 13px;
+}
+
+/* =========================================
+   MOBILE CARDS
+========================================= */
+
+.am-mobile-list {
+  display: none;
+}
+
+.am-mobile-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #dce5eb;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 13px;
+  box-shadow: 0 2px 7px rgba(27, 67, 95, 0.04);
+  animation: amFadeIn 0.3s ease;
+}
+
+.am-mobile-card-top {
+  min-height: 43px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f3f8fc;
+  border-bottom: 1px solid #e1e9ef;
+}
+
+.am-mobile-number {
+  color: #28638d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.am-mobile-info {
+  padding: 13px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 12px;
+}
+
+.am-mobile-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.am-mobile-info span {
+  color: #81919e;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.am-mobile-info strong {
+  color: #263746;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.am-mobile-structure {
+  grid-column: 1 / -1;
+  padding-top: 11px;
+  border-top: 1px solid #edf0f2;
+}
+
+.am-mobile-structure .am-structure-link {
+  font-size: 13px;
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.am-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(24, 39, 54, 0.43);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: amOverlayIn 0.2s ease;
+}
+
+.am-modal,
+.am-structure-modal {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.18);
+  animation: amModalIn 0.25s ease;
+}
+
+.am-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 19px 21px;
+  border-bottom: 1px solid #e8edf1;
+}
+
+.am-modal-header h2 {
+  margin: 0;
+  color: #263c4d;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.am-modal-header p {
+  margin: 6px 0 0;
+  color: #81909c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.am-close-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f4f7;
+  color: #60717f;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.am-close-btn:hover {
+  background: #e3edf4;
+  color: #267db5;
+}
+
+/* =========================================
+   EDIT FORM
+========================================= */
+
+.am-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 21px;
+}
+
+.am-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.am-form-group label {
+  color: #364b5c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.am-form-group input,
+.am-form-group select {
+  width: 100%;
+  height: 41px;
+  padding: 0 11px;
+  border: 1px solid #d8e1e8;
+  border-radius: 5px;
+  background: #ffffff;
+  outline: none;
+  color: #263746;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.am-form-group input:focus,
+.am-form-group select:focus {
+  border-color: #439fdb;
+  box-shadow: 0 0 0 3px rgba(67, 159, 219, 0.12);
+}
+
+.am-form-error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 5px;
+  background: #fff1f1;
+  color: #d43c42;
+  font-size: 12px;
+}
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.am-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 21px;
+  background: #f8fafc;
+  border-top: 1px solid #e8edf1;
+}
+
+.am-cancel-btn,
+.am-save-btn,
+.am-confirm-delete-btn {
+  min-height: 37px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.am-cancel-btn {
+  color: #526575;
+  background: #ffffff;
+  border: 1px solid #d7e0e7;
+}
+
+.am-cancel-btn:hover {
+  background: #edf3f7;
+}
+
+.am-save-btn {
+  color: #ffffff;
+  background: #439fdb;
+  border: 1px solid #439fdb;
+}
+
+.am-save-btn:hover {
+  background: #247fbd;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   MARK STRUCTURE MODAL
+========================================= */
+
+.am-structure-modal {
+  max-width: 650px;
+}
+
+.am-structure-body {
+  padding: 18px 20px;
+}
+
+.am-structure-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.am-structure-table {
+  width: 100%;
+  min-width: 430px;
+  border-collapse: collapse;
+}
+
+.am-structure-table th {
+  padding: 10px;
+  background: #439fdb;
+  color: #ffffff;
+  text-align: left;
+  font-size: 11px;
+  border: 1px solid #d5e0e8;
+}
+
+.am-structure-table td {
+  padding: 11px 10px;
+  color: #354b5c;
+  font-size: 13px;
+  border: 1px solid #dce3e9;
+}
+
+.am-structure-note {
+  margin: 13px 0 0;
+  color: #8996a0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   DELETE MODAL
+========================================= */
+
+.am-delete-modal {
+  width: 100%;
+  max-width: 380px;
+  padding: 27px 23px 22px;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.18);
+  animation: amModalIn 0.25s ease;
+}
+
+.am-delete-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #e34449;
+}
+
+.am-delete-modal h2 {
+  margin: 0 0 10px;
+  color: #263c4d;
+  font-size: 19px;
+}
+
+.am-delete-modal p {
+  margin: 0;
+  color: #7b8994;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.am-delete-modal strong {
+  color: #394d5d;
+}
+
+.am-delete-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.am-confirm-delete-btn {
+  color: #ffffff;
+  background: #e34449;
+  border: 1px solid #e34449;
+}
+
+.am-confirm-delete-btn:hover {
+  background: #c92f34;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes amFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes amOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes amModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .am-filter-section {
+    padding-top: 20px;
+  }
+
+  .am-filter-field {
+    width: 240px;
+  }
+
+  .am-table-wrapper {
+    width: calc(100% - 24px);
+    margin: 0 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .am-filter-section {
+    padding: 16px 12px 14px;
+  }
+
+  .am-filter-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .am-filter-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .am-filter-field select {
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .am-get-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 39px;
+  }
+
+  .am-table-wrapper {
+    display: none;
+  }
+
+  .am-mobile-list {
+    display: block;
+    padding: 0 12px;
+  }
+
+  .am-mobile-card {
+    width: 100%;
+  }
+
+  .am-mobile-info {
+    gap: 15px 10px;
+  }
+
+  .am-modal-overlay {
+    padding: 12px;
+  }
+
+  .am-modal-header {
+    padding: 16px;
+  }
+
+  .am-modal-body {
+    padding: 16px;
+  }
+
+  .am-modal-footer {
+    padding: 13px 16px;
+  }
+
+  .am-structure-body {
+    padding: 14px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .am-filter-group {
+    grid-template-columns: 1fr;
+  }
+
+  .am-get-btn {
+    grid-column: auto;
+  }
+
+  .am-mobile-info {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .am-delete-actions {
+    flex-direction: column-reverse;
+  }
+
+  .am-delete-actions button {
+    width: 100%;
+  }
+
+  .am-modal-footer button {
+    flex: 1;
+    padding: 0 10px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .am-page *,
+  .am-page *::before,
+  .am-page *::after,
+  .am-modal-overlay *,
+  .am-modal-overlay *::before,
+  .am-modal-overlay *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

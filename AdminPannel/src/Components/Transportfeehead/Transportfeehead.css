@@ -1,0 +1,757 @@
+
+/* =========================================
+   TRANSPORT FEE HEAD
+   Responsive Table + Right Side Drawer
+========================================= */
+
+.tfh-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  padding: 7px 4px 85px;
+  background: #f8f9fc;
+  font-family: inherit;
+  position: relative;
+  box-sizing: border-box;
+  color: #252525;
+}
+
+.tfh-page *,
+.tfh-page *::before,
+.tfh-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   TABLE CARD
+========================================= */
+
+.tfh-table-card {
+  width: 100%;
+  padding: 24px 16px 15px;
+  background: #ffffff;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.035);
+}
+
+.tfh-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tfh-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.tfh-table th {
+  height: 33px;
+  padding: 7px 10px;
+  background: #459bdd;
+  color: #ffffff;
+  border: 1px solid #d0d0d0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+  text-transform: uppercase;
+}
+
+.tfh-table td {
+  height: 41px;
+  padding: 6px 10px;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  color: #222222;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  vertical-align: middle;
+  transition: background 0.2s ease;
+}
+
+.tfh-table tbody tr:hover td {
+  background: #f5faff;
+}
+
+.tfh-table .tfh-serial {
+  width: 100px;
+}
+
+.tfh-table th:nth-child(2) {
+  width: 46%;
+}
+
+.tfh-table th:nth-child(3) {
+  width: 27%;
+}
+
+.tfh-table .tfh-action-heading {
+  width: 20%;
+}
+
+.tfh-fee-name {
+  font-weight: 500 !important;
+}
+
+.tfh-actions {
+  text-align: center;
+}
+
+.tfh-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* =========================================
+   EDIT AND DELETE BUTTONS
+========================================= */
+
+.tfh-edit-btn,
+.tfh-delete-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 5px;
+  color: #ffffff;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.tfh-edit-btn {
+  background: #3689c9;
+}
+
+.tfh-delete-btn {
+  background: #e9444c;
+}
+
+.tfh-edit-btn svg,
+.tfh-delete-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tfh-edit-btn:hover {
+  background: #176fb2;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(54, 137, 201, 0.3);
+}
+
+.tfh-delete-btn:hover {
+  background: #cc3039;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(233, 68, 76, 0.3);
+}
+
+.tfh-edit-btn:active,
+.tfh-delete-btn:active {
+  transform: scale(0.94);
+}
+
+.tfh-empty {
+  padding: 30px !important;
+  color: #777 !important;
+}
+
+/* =========================================
+   FLOATING ADD BUTTON
+========================================= */
+
+.tfh-floating-add {
+  position: fixed;
+  right: 4.3%;
+  bottom: 13.5%;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: #328bcf;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 3px 9px rgba(44, 126, 190, 0.15);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tfh-floating-add svg {
+  width: 25px;
+  height: 25px;
+}
+
+.tfh-floating-add:hover {
+  background: #2077b9;
+  transform: rotate(90deg) scale(1.06);
+  box-shadow: 0 6px 15px rgba(44, 126, 190, 0.28);
+}
+
+/* =========================================
+   RIGHT DRAWER OVERLAY
+========================================= */
+
+.tfh-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+  backdrop-filter: blur(1px);
+}
+
+.tfh-overlay-show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* =========================================
+   RIGHT SIDE DRAWER
+========================================= */
+
+.tfh-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  max-width: 100%;
+  height: 100dvh;
+  background: #ffffff;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(105%);
+  visibility: hidden;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.42s ease;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tfh-drawer-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* =========================================
+   DRAWER HEADER
+========================================= */
+
+.tfh-drawer-header {
+  width: 100%;
+  min-height: 43px;
+  padding: 7px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.tfh-drawer-header h2 {
+  margin: 0;
+  color: #202020;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tfh-close-btn {
+  width: 29px;
+  height: 29px;
+  border: none;
+  background: transparent;
+  color: #292929;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.2s ease;
+}
+
+.tfh-close-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.tfh-close-btn:hover {
+  background: #f0f0f0;
+}
+
+/* =========================================
+   DRAWER FORM
+========================================= */
+
+.tfh-drawer-form {
+  width: 100%;
+  padding: 5px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.tfh-form-field {
+  position: relative;
+  width: 100%;
+  padding-top: 7px;
+}
+
+.tfh-form-field label {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  z-index: 1;
+  padding: 0 5px;
+  background: #ffffff;
+  color: #458bb7;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.tfh-form-field label span {
+  color: #e54848;
+  font-weight: 700;
+}
+
+.tfh-form-field input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #9dc5df;
+  border-radius: 7px;
+  outline: none;
+  background: #ffffff;
+  color: #263c4c;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.tfh-form-field input:focus {
+  border: 1.5px solid #357fae;
+  background: #f7fcff;
+  box-shadow: 0 0 0 3px rgba(53, 127, 174, 0.09);
+}
+
+.tfh-form-field input::placeholder {
+  color: #a0aab3;
+  font-weight: 400;
+}
+
+/* =========================================
+   DRAWER FOOTER
+========================================= */
+
+.tfh-drawer-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 14px 0 2px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.tfh-cancel-btn,
+.tfh-submit-btn {
+  min-width: 70px;
+  height: 33px;
+  padding: 0 13px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tfh-cancel-btn {
+  border: 1px solid #d34a4a;
+  color: #c94040;
+  background: #ffffff;
+}
+
+.tfh-cancel-btn:hover {
+  color: #ffffff;
+  background: #d34a4a;
+}
+
+.tfh-submit-btn {
+  border: 1px solid #348ac8;
+  background: #348ac8;
+  color: #ffffff;
+}
+
+.tfh-submit-btn:hover {
+  background: #2474ad;
+  border-color: #2474ad;
+  box-shadow: 0 3px 8px rgba(52, 138, 200, 0.2);
+}
+
+.tfh-cancel-btn:active,
+.tfh-submit-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================================
+   DELETE CONFIRMATION MODAL
+========================================= */
+
+.tfh-delete-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.48);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  animation: tfhFadeIn 0.2s ease;
+}
+
+.tfh-delete-modal {
+  width: 100%;
+  max-width: 390px;
+  padding: 27px 24px 22px;
+  background: #ffffff;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+  animation: tfhModalIn 0.3s ease;
+}
+
+.tfh-delete-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #e3444c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px;
+}
+
+.tfh-delete-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.tfh-delete-modal h3 {
+  margin: 0 0 9px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #252525;
+}
+
+.tfh-delete-modal p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #777777;
+}
+
+.tfh-delete-actions {
+  margin-top: 23px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tfh-modal-cancel,
+.tfh-modal-delete {
+  min-width: 105px;
+  height: 37px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tfh-modal-cancel {
+  color: #555;
+  border: 1px solid #d5d5d5;
+  background: #ffffff;
+}
+
+.tfh-modal-cancel:hover {
+  background: #f3f3f3;
+}
+
+.tfh-modal-delete {
+  color: #ffffff;
+  border: 1px solid #e3444c;
+  background: #e3444c;
+}
+
+.tfh-modal-delete:hover {
+  background: #c92e37;
+}
+
+/* =========================================
+   TOAST NOTIFICATION
+========================================= */
+
+.tfh-toast {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 1200;
+  max-width: calc(100% - 32px);
+  padding: 13px 19px;
+  background: #ffffff;
+  color: #303030;
+  border-radius: 8px;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.13);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  animation: tfhToastIn 0.3s ease;
+}
+
+.tfh-toast-check {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #e5f6eb;
+  color: #219653;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes tfhFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tfhModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tfhToastIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+  .tfh-page {
+    padding: 10px 8px 90px;
+  }
+
+  .tfh-table-card {
+    padding: 16px 10px 12px;
+  }
+
+  .tfh-table th {
+    font-size: 10px;
+  }
+
+  .tfh-table td {
+    font-size: 13px;
+  }
+
+  .tfh-floating-add {
+    right: 25px;
+    bottom: 35px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .tfh-page {
+    min-height: 100vh;
+    padding: 8px 7px 85px;
+  }
+
+  .tfh-table-card {
+    padding: 12px 8px;
+    border-radius: 7px;
+  }
+
+  .tfh-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .tfh-table {
+    min-width: 510px;
+  }
+
+  .tfh-table th {
+    height: 38px;
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
+  .tfh-table td {
+    height: 43px;
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+
+  .tfh-table .tfh-serial {
+    width: 60px;
+  }
+
+  .tfh-action-buttons {
+    gap: 10px;
+  }
+
+  .tfh-edit-btn,
+  .tfh-delete-btn {
+    width: 27px;
+    height: 27px;
+  }
+
+  .tfh-floating-add {
+    width: 48px;
+    height: 48px;
+    right: 19px;
+    bottom: 22px;
+  }
+
+  /* Full width drawer on mobile */
+  .tfh-drawer {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .tfh-drawer-header {
+    min-height: 52px;
+    padding: 9px 16px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .tfh-drawer-header h2 {
+    font-size: 18px;
+  }
+
+  .tfh-drawer-form {
+    padding: 16px 15px;
+    gap: 16px;
+    min-height: 190px;
+  }
+
+  .tfh-form-field input {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .tfh-drawer-footer {
+    padding-top: 15px;
+    gap: 10px;
+  }
+
+  .tfh-cancel-btn,
+  .tfh-submit-btn {
+    min-width: 78px;
+    height: 38px;
+  }
+
+  .tfh-toast {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .tfh-table {
+    min-width: 470px;
+  }
+
+  .tfh-drawer-header h2 {
+    font-size: 17px;
+  }
+
+  .tfh-delete-modal {
+    padding: 23px 16px 19px;
+  }
+
+  .tfh-delete-actions {
+    gap: 7px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .tfh-page *,
+  .tfh-page *::before,
+  .tfh-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

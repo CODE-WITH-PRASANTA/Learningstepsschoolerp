@@ -1,0 +1,615 @@
+
+/* =========================================
+   CREATE EXAM - MAIN PAGE
+========================================= */
+
+.ce-page {
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+  background: #ffffff;
+  color: #202b36;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 85px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   TABS
+========================================= */
+
+.ce-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 43px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e5e9ed;
+}
+
+.ce-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #34404b;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  min-height: 42px;
+  transition: background 0.25s ease, color 0.25s ease;
+  border-radius: 5px 5px 0 0;
+}
+
+.ce-tab:hover {
+  background: #eaf4fb;
+  color: #318fce;
+}
+
+.ce-tab.active {
+  background: #439fdb;
+  color: #ffffff;
+  border-color: #439fdb;
+}
+
+/* =========================================
+   TABLE CONTENT
+========================================= */
+
+.ce-content {
+  width: 100%;
+  padding: 23px 16px;
+  box-sizing: border-box;
+  animation: ceFadeIn 0.3s ease;
+}
+
+.ce-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d8d8d8;
+  background: #ffffff;
+}
+
+.ce-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  min-width: 680px;
+  background: #ffffff;
+}
+
+.ce-table thead {
+  background: #439fdb;
+  color: #ffffff;
+}
+
+.ce-table th {
+  background: #439fdb;
+  color: #ffffff;
+  text-align: left;
+  padding: 9px 8px;
+  height: 33px;
+  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #d5e0e8;
+  white-space: nowrap;
+}
+
+.ce-table td {
+  padding: 10px 8px;
+  height: 49px;
+  box-sizing: border-box;
+  font-size: 14px;
+  font-weight: 500;
+  color: #20252b;
+  border: 1px solid #d9d9d9;
+  background: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.ce-table tbody tr:hover td {
+  background: #f3f9fd;
+}
+
+.ce-sno-column {
+  width: 15%;
+}
+
+.ce-action-column {
+  width: 23%;
+}
+
+.ce-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ce-edit-btn,
+.ce-delete-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ce-edit-btn {
+  width: 22px;
+  height: 26px;
+  background: transparent;
+  color: #28658d;
+  border-radius: 4px;
+}
+
+.ce-edit-btn:hover {
+  background: #e6f3fc;
+  color: #167fbd;
+  transform: translateY(-1px);
+}
+
+.ce-delete-btn {
+  width: 25px;
+  height: 25px;
+  color: #ffffff;
+  background: #e63e42;
+  border-radius: 6px;
+}
+
+.ce-delete-btn:hover {
+  background: #c92f34;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   FLOATING ADD BUTTON
+========================================= */
+
+.ce-add-button {
+  position: fixed;
+  right: 53px;
+  bottom: 130px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: #378fce;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(36, 117, 178, 0.18);
+  transition: background 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ce-add-button:hover {
+  background: #247ebd;
+  transform: rotate(90deg) scale(1.06);
+  box-shadow: 0 7px 17px rgba(36, 117, 178, 0.28);
+}
+
+.ce-add-button:active {
+  transform: scale(0.94);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.ce-empty-cell {
+  height: 210px !important;
+  text-align: center;
+}
+
+.ce-empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #8a9aa8;
+  gap: 9px;
+  padding: 25px 10px;
+}
+
+.ce-empty-state h3 {
+  margin: 0;
+  color: #354b5c;
+  font-size: 17px;
+}
+
+.ce-empty-state p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.ce-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 39, 54, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 1000;
+  animation: ceOverlayIn 0.2s ease;
+}
+
+.ce-modal {
+  width: 100%;
+  max-width: 470px;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.18);
+  animation: ceModalIn 0.25s ease;
+}
+
+.ce-modal-header {
+  padding: 20px 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid #e9eef2;
+  gap: 12px;
+}
+
+.ce-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #263c4d;
+}
+
+.ce-modal-header p {
+  margin: 6px 0 0;
+  color: #82919d;
+  font-size: 13px;
+}
+
+.ce-modal-close {
+  border: none;
+  background: #f0f4f7;
+  color: #60717f;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ce-modal-close:hover {
+  background: #e4edf3;
+  color: #267db5;
+}
+
+.ce-modal-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.ce-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ce-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #364b5c;
+}
+
+.ce-form-group label span {
+  color: #e34848;
+}
+
+.ce-form-group input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d8e1e8;
+  border-radius: 5px;
+  background: #ffffff;
+  outline: none;
+  color: #263746;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ce-form-group input:focus {
+  border-color: #439fdb;
+  box-shadow: 0 0 0 3px rgba(67, 159, 219, 0.12);
+}
+
+.ce-form-group input::placeholder {
+  color: #a2adb6;
+}
+
+.ce-form-error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #d43c42;
+  background: #fff1f1;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.ce-modal-footer {
+  padding: 15px 22px;
+  background: #f8fafc;
+  border-top: 1px solid #e9eef2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ce-cancel-btn,
+.ce-save-btn,
+.ce-confirm-delete-btn {
+  min-height: 38px;
+  padding: 0 17px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.ce-cancel-btn {
+  color: #526575;
+  background: #ffffff;
+  border: 1px solid #d7e0e7;
+}
+
+.ce-cancel-btn:hover {
+  background: #edf3f7;
+}
+
+.ce-save-btn {
+  background: #439fdb;
+  color: #ffffff;
+  border: 1px solid #439fdb;
+}
+
+.ce-save-btn:hover {
+  background: #247fbd;
+  border-color: #247fbd;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   DELETE CONFIRMATION
+========================================= */
+
+.ce-delete-modal {
+  width: 100%;
+  max-width: 390px;
+  background: #ffffff;
+  border-radius: 11px;
+  padding: 28px 25px 22px;
+  text-align: center;
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.18);
+  animation: ceModalIn 0.25s ease;
+}
+
+.ce-delete-icon {
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0f0;
+  color: #e34449;
+}
+
+.ce-delete-modal h2 {
+  font-size: 20px;
+  color: #263c4d;
+  margin: 0 0 10px;
+}
+
+.ce-delete-modal p {
+  color: #7b8994;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ce-delete-modal p strong {
+  color: #394d5d;
+}
+
+.ce-delete-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.ce-confirm-delete-btn {
+  background: #e34449;
+  color: #ffffff;
+  border: 1px solid #e34449;
+}
+
+.ce-confirm-delete-btn:hover {
+  background: #c92f34;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes ceFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ceOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ceModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .ce-content {
+    padding: 18px 12px;
+  }
+
+  .ce-add-button {
+    right: 25px;
+    bottom: 35px;
+  }
+
+  .ce-table th {
+    font-size: 11px;
+  }
+
+  .ce-table td {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .ce-tabs {
+    min-height: 42px;
+  }
+
+  .ce-tab {
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  .ce-content {
+    padding: 13px 9px;
+  }
+
+  .ce-table {
+    min-width: 650px;
+  }
+
+  .ce-table th {
+    padding: 9px 7px;
+    font-size: 10px;
+  }
+
+  .ce-table td {
+    padding: 9px 7px;
+    height: 45px;
+    font-size: 12px;
+  }
+
+  .ce-action-buttons {
+    gap: 10px;
+  }
+
+  .ce-add-button {
+    width: 47px;
+    height: 47px;
+    right: 17px;
+    bottom: 22px;
+  }
+
+  .ce-modal-overlay {
+    padding: 13px;
+  }
+
+  .ce-modal-header {
+    padding: 17px;
+  }
+
+  .ce-modal-header h2 {
+    font-size: 18px;
+  }
+
+  .ce-modal-body {
+    padding: 17px;
+    gap: 14px;
+  }
+
+  .ce-modal-footer {
+    padding: 13px 17px;
+  }
+
+  .ce-delete-modal {
+    padding: 25px 18px 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ce-delete-actions {
+    flex-direction: column-reverse;
+  }
+
+  .ce-delete-actions button {
+    width: 100%;
+  }
+
+  .ce-modal-footer button {
+    flex: 1;
+    padding: 0 10px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .ce-page *,
+  .ce-page *::before,
+  .ce-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

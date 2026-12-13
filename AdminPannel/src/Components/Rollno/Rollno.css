@@ -1,0 +1,490 @@
+
+/* =========================================
+   ROLL NUMBER MANAGEMENT
+   Blue & White School Theme
+========================================= */
+
+.rollno-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 24px 20px;
+  background: #ffffff;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #26364e;
+  box-sizing: border-box;
+}
+
+.rollno-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* =========================================
+   FILTER ROW
+========================================= */
+
+.rollno-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 23px;
+}
+
+.rollno-select-wrap {
+  position: relative;
+  width: 205px;
+  height: 33px;
+  flex-shrink: 0;
+}
+
+.rollno-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 100%;
+  padding: 0 36px 0 12px;
+  border: 1px solid #cbd5df;
+  border-radius: 7px;
+  outline: none;
+  background-color: #edf2f7;
+  color: #34516f;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rollno-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #8798a8;
+  border-bottom: 2px solid #8798a8;
+  transform: rotate(45deg);
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.rollno-select-wrap select:hover {
+  border-color: #8bb8e7;
+  background-color: #f3f8ff;
+}
+
+.rollno-select-wrap select:focus {
+  border-color: #3156d9;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(49, 86, 217, 0.10);
+}
+
+.rollno-select-wrap select option {
+  background: #ffffff;
+  color: #26364e;
+  padding: 10px;
+}
+
+.rollno-sort-wrap {
+  width: 205px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.rollno-btn {
+  border: none;
+  outline: none;
+  border-radius: 7px;
+  background: #368acb;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.rollno-btn:hover:not(:disabled) {
+  background: #246db0;
+  box-shadow: 0 4px 12px rgba(49, 86, 217, 0.18);
+  transform: translateY(-1px);
+}
+
+.rollno-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.rollno-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.rollno-get-btn {
+  height: 33px;
+  min-width: 33px;
+  padding: 0 8px;
+}
+
+.rollno-reset-btn {
+  height: 33px;
+  padding: 0 13px;
+  border: 1px solid #d4e1ee;
+  border-radius: 7px;
+  background: #f1f6fc;
+  color: #3156a5;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rollno-reset-btn:hover {
+  background: #e5efff;
+  border-color: #8bb8e7;
+}
+
+/* =========================================
+   GENERATE ROW
+========================================= */
+
+.rollno-generate-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.rollno-generate-row input {
+  width: 251px;
+  height: 33px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #a9c9df;
+  border-radius: 0;
+  outline: none;
+  background: #ffffff;
+  color: #26364e;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.rollno-generate-row input::placeholder {
+  color: #59636e;
+  opacity: 1;
+}
+
+.rollno-generate-row input:focus {
+  border-color: #368acb;
+  box-shadow: 0 0 0 3px rgba(54, 138, 203, 0.10);
+}
+
+.rollno-generate-row input::-webkit-inner-spin-button,
+.rollno-generate-row input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.rollno-generate-row input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.rollno-generate-row input:invalid {
+  box-shadow: none;
+}
+
+.rollno-generate-row input:focus-visible {
+  outline: none;
+}
+
+.rollno-generate-btn {
+  height: 33px;
+  padding: 0 14px;
+}
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+.rollno-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 13px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  animation: rollnoMessageIn 0.25s ease;
+}
+
+.rollno-message.success {
+  background: #eaf8ef;
+  border: 1px solid #b8e6c6;
+  color: #21834a;
+}
+
+.rollno-message.error {
+  background: #fff0f0;
+  border: 1px solid #f2c4c4;
+  color: #c43b3b;
+}
+
+.rollno-message button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 19px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@keyframes rollnoMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.rollno-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid #d9dfe5;
+  background: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: #a8c5e4 #edf3f9;
+}
+
+.rollno-table-wrapper::-webkit-scrollbar {
+  height: 7px;
+}
+
+.rollno-table-wrapper::-webkit-scrollbar-track {
+  background: #edf3f9;
+}
+
+.rollno-table-wrapper::-webkit-scrollbar-thumb {
+  background: #a8c5e4;
+  border-radius: 10px;
+}
+
+.rollno-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  table-layout: auto;
+  background: #ffffff;
+}
+
+.rollno-table thead {
+  background: #4099d9;
+}
+
+.rollno-table th {
+  height: 32px;
+  padding: 7px 9px;
+  background: #4099d9;
+  color: #ffffff;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  text-align: left;
+  vertical-align: middle;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.rollno-table th:last-child {
+  border-right: none;
+}
+
+.rollno-table td {
+  height: 33px;
+  padding: 6px 9px;
+  border-right: 1px solid #d8dce0;
+  border-bottom: 1px solid #d8dce0;
+  color: #151b24;
+  font-size: 14px;
+  font-weight: 400;
+  vertical-align: middle;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.rollno-table td:last-child {
+  border-right: none;
+}
+
+.rollno-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rollno-table tbody tr:hover td {
+  background: #f0f7ff;
+}
+
+.rollno-number-cell {
+  font-weight: 600 !important;
+  color: #3156a5 !important;
+}
+
+.rollno-empty {
+  height: 60px !important;
+  text-align: center;
+  color: #8291a1 !important;
+  font-size: 13px !important;
+}
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.rollno-save-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.rollno-save-btn {
+  min-width: 56px;
+  height: 33px;
+  padding: 0 12px;
+  background: #368acb;
+}
+
+.rollno-save-btn:disabled {
+  background: #7eadd5;
+  opacity: 0.65;
+  color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .rollno-filter-row {
+    gap: 10px;
+  }
+
+  .rollno-select-wrap {
+    width: 175px;
+  }
+
+  .rollno-sort-wrap {
+    width: 185px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rollno-page {
+    padding: 18px 12px;
+  }
+
+  .rollno-filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .rollno-select-wrap,
+  .rollno-sort-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rollno-get-btn,
+  .rollno-reset-btn {
+    width: 100%;
+    height: 36px;
+  }
+
+  .rollno-generate-row {
+    gap: 10px;
+    margin-top: 5px;
+  }
+
+  .rollno-generate-row input {
+    width: min(251px, 65%);
+  }
+
+  .rollno-generate-btn {
+    min-width: 90px;
+  }
+
+  .rollno-table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rollno-page {
+    padding: 14px 9px;
+  }
+
+  .rollno-filter-row {
+    gap: 9px;
+  }
+
+  .rollno-select-wrap {
+    height: 36px;
+  }
+
+  .rollno-select-wrap select {
+    font-size: 12px;
+  }
+
+  .rollno-generate-row {
+    width: 100%;
+  }
+
+  .rollno-generate-row input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+  }
+
+  .rollno-generate-btn {
+    height: 35px;
+    padding: 0 12px;
+  }
+
+  .rollno-message {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .rollno-table th {
+    font-size: 10px;
+  }
+
+  .rollno-table td {
+    font-size: 12px;
+  }
+
+  .rollno-save-btn {
+    min-width: 65px;
+    height: 35px;
+  }
+}

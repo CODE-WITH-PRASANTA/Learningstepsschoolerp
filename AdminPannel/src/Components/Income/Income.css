@@ -1,0 +1,996 @@
+
+/* =====================================================
+   INCOME TYPE - SCHOOL ERP
+   Sky Blue Theme | Responsive | Smooth Animation
+===================================================== */
+
+.Income {
+  --income-blue: #429bd8;
+  --income-blue-dark: #3188c7;
+  --income-blue-light: #eaf5fd;
+  --income-border: #dcdcdc;
+  --income-text: #252a31;
+  --income-muted: #77818c;
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  color: var(--income-text);
+  box-sizing: border-box;
+  font-family: inherit;
+  animation: IncomeFadeIn 0.45s ease both;
+}
+
+.Income *,
+.Income *::before,
+.Income *::after {
+  box-sizing: border-box;
+}
+
+@keyframes IncomeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.Income-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.Income-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.Income-headingIcon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #e8f4fd;
+  color: var(--income-blue-dark);
+  font-size: 21px;
+}
+
+.Income-heading h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #252c35;
+}
+
+.Income-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: #7c8792;
+}
+
+.Income-headerActions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.Income-headerActions button {
+  min-height: 38px;
+  padding: 0 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.Income-headerActions button svg {
+  font-size: 15px;
+}
+
+.Income-headerActions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.13);
+}
+
+.Income-addBtn {
+  background: #429bd8;
+}
+
+.Income-addBtn:hover {
+  background: #3188c7;
+}
+
+.Income-printBtn {
+  background: #429bd8;
+}
+
+.Income-printBtn:hover {
+  background: #3188c7;
+}
+
+.Income-excelBtn {
+  background: #429bd8;
+}
+
+.Income-excelBtn:hover {
+  background: #3188c7;
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.Income-content {
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #edf0f3;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(30, 65, 95, 0.035);
+}
+
+/* =====================================================
+   TOOLBAR / SEARCH
+===================================================== */
+
+.Income-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.Income-search {
+  width: 300px;
+  max-width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid #a9c8dc;
+  border-radius: 2px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Income-search:focus-within {
+  border-color: var(--income-blue);
+  box-shadow: 0 0 0 3px rgba(66, 155, 216, 0.10);
+}
+
+.Income-search > svg {
+  display: none;
+  color: #7893a6;
+  font-size: 15px;
+}
+
+.Income-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333;
+  font-size: 13px;
+}
+
+.Income-search input::placeholder {
+  color: #777;
+}
+
+.Income-search button {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #78838d;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 3px;
+}
+
+.Income-recordCount {
+  font-size: 12px;
+  color: #7b8791;
+}
+
+.Income-recordCount strong {
+  color: var(--income-blue-dark);
+}
+
+/* =====================================================
+   DESKTOP TABLE
+===================================================== */
+
+.Income-tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d9d9d9;
+  scrollbar-width: thin;
+}
+
+.Income-table {
+  width: 100%;
+  min-width: 530px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+}
+
+.Income-table th {
+  height: 33px;
+  padding: 8px;
+  background: #429bd8;
+  border: 1px solid #d2d2d2;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  letter-spacing: 0.15px;
+}
+
+.Income-table th:nth-child(1) {
+  width: 25%;
+}
+
+.Income-table th:nth-child(2) {
+  width: 45%;
+}
+
+.Income-table th:nth-child(3) {
+  width: 30%;
+}
+
+.Income-table td {
+  height: 41px;
+  padding: 7px 9px;
+  border: 1px solid #dedede;
+  color: #272727;
+  font-size: 13px;
+  vertical-align: middle;
+  transition: background 0.2s ease;
+}
+
+.Income-table tbody tr:hover td {
+  background: #f4faff;
+}
+
+.Income-typeName {
+  font-weight: 500;
+  color: #282828;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.Income-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.Income-actions button {
+  width: 25px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.Income-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.Income-actions button svg {
+  font-size: 13px;
+}
+
+.Income-editBtn {
+  background: transparent;
+  color: #478eb8;
+}
+
+.Income-editBtn:hover {
+  background: #e6f4ff;
+}
+
+.Income-deleteBtn {
+  background: #e94747;
+  color: #fff;
+}
+
+.Income-deleteBtn:hover {
+  background: #cc3333;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.Income-emptyCell {
+  height: 145px !important;
+  text-align: center;
+  color: #8b969f !important;
+}
+
+.Income-emptyCell svg {
+  display: block;
+  margin: 0 auto 8px;
+  font-size: 24px;
+  color: #8db9d8;
+}
+
+.Income-emptyCell strong,
+.Income-emptyCell span {
+  display: block;
+}
+
+.Income-emptyCell span {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.Income-footer {
+  padding-top: 13px;
+  color: #89939d;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* =====================================================
+   MOBILE CARD LAYOUT
+===================================================== */
+
+.Income-mobileList {
+  display: none;
+}
+
+.Income-mobileCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e3e9ef;
+  border-radius: 7px;
+  background: #fff;
+  animation: IncomeCardIn 0.4s ease both;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.Income-mobileCard:hover {
+  border-color: #a6cee9;
+  box-shadow: 0 4px 13px rgba(55, 130, 185, 0.08);
+}
+
+@keyframes IncomeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.Income-mobileInfo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.Income-mobileIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  color: #348dc9;
+  background: #eaf5fd;
+  font-size: 18px;
+}
+
+.Income-mobileInfo > div:last-child {
+  min-width: 0;
+}
+
+.Income-mobileInfo span {
+  display: block;
+  margin-bottom: 4px;
+  color: #84919d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.Income-mobileInfo h3 {
+  margin: 0;
+  color: #2d343b;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.Income-mobileActions {
+  flex-shrink: 0;
+}
+
+.Income-mobileEmpty {
+  padding: 35px 12px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+  color: #8b969f;
+  text-align: center;
+}
+
+.Income-mobileEmpty svg {
+  font-size: 26px;
+  color: #8db9d8;
+}
+
+.Income-mobileEmpty strong {
+  color: #454f58;
+  font-size: 14px;
+}
+
+.Income-mobileEmpty span {
+  font-size: 12px;
+}
+
+/* =====================================================
+   MODAL OVERLAY
+===================================================== */
+
+.Income-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(21, 36, 51, 0.48);
+  backdrop-filter: blur(3px);
+  animation: IncomeOverlayIn 0.2s ease both;
+}
+
+@keyframes IncomeOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   ADD / EDIT MODAL
+===================================================== */
+
+.Income-modal,
+.Income-deleteModal {
+  width: 100%;
+  max-width: 440px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.17);
+  animation: IncomeModalIn 0.3s ease both;
+}
+
+@keyframes IncomeModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.Income-modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 21px;
+  background: #f5faff;
+  border-bottom: 1px solid #e2edf5;
+}
+
+.Income-modalHeader span {
+  display: block;
+  margin-bottom: 5px;
+  color: #5199c9;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.Income-modalHeader h3 {
+  margin: 0;
+  color: #29343e;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.Income-closeBtn {
+  width: 31px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dce6ee;
+  border-radius: 5px;
+  background: #fff;
+  color: #65727e;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.Income-closeBtn:hover {
+  background: #eaf4fc;
+  color: #3289c6;
+}
+
+.Income-formBody {
+  padding: 23px 21px;
+}
+
+.Income-formBody label {
+  display: block;
+  margin-bottom: 9px;
+  color: #39434d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.Income-formBody label span {
+  color: #e44747;
+}
+
+.Income-formBody input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  outline: none;
+  border: 1px solid #d4dfe8;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Income-formBody input:focus {
+  border-color: #429bd8;
+  box-shadow: 0 0 0 3px rgba(66, 155, 216, 0.10);
+}
+
+.Income-formBody small {
+  display: block;
+  margin-top: 8px;
+  color: #929ba4;
+  font-size: 11px;
+}
+
+.Income-modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 14px 21px;
+  border-top: 1px solid #edf0f3;
+  background: #fff;
+}
+
+.Income-modalFooter button {
+  min-height: 36px;
+  padding: 0 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.Income-cancelBtn {
+  border: 1px solid #d9e0e6;
+  background: #fff;
+  color: #5e6973;
+}
+
+.Income-cancelBtn:hover {
+  background: #f2f5f7;
+}
+
+.Income-saveBtn {
+  border: 1px solid #429bd8;
+  background: #429bd8;
+  color: #fff;
+}
+
+.Income-saveBtn:hover {
+  background: #3188c7;
+}
+
+.Income-saveBtn svg {
+  font-size: 14px;
+}
+
+/* =====================================================
+   DELETE MODAL
+===================================================== */
+
+.Income-deleteModal {
+  max-width: 390px;
+  padding-top: 25px;
+}
+
+.Income-deleteIcon {
+  width: 53px;
+  height: 53px;
+  margin: 0 auto 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #e34848;
+  font-size: 23px;
+}
+
+.Income-deleteModal h3 {
+  margin: 0;
+  text-align: center;
+  color: #2c343b;
+  font-size: 18px;
+}
+
+.Income-deleteModal p {
+  margin: 12px 20px 20px;
+  color: #75808a;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.Income-deleteModal p strong {
+  color: #323b44;
+}
+
+.Income-confirmDeleteBtn {
+  border: 1px solid #e34848;
+  background: #e34848;
+  color: #fff;
+}
+
+.Income-confirmDeleteBtn:hover {
+  background: #c93434;
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 1024px) {
+  .Income {
+    padding: 18px;
+  }
+
+  .Income-content {
+    padding: 14px;
+  }
+
+  .Income-header {
+    gap: 14px;
+  }
+
+  .Income-headerActions {
+    gap: 7px;
+  }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+  .Income {
+    padding: 12px;
+  }
+
+  .Income-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 16px;
+  }
+
+  .Income-heading {
+    gap: 10px;
+  }
+
+  .Income-headingIcon {
+    width: 39px;
+    height: 39px;
+    font-size: 18px;
+  }
+
+  .Income-heading h2 {
+    font-size: 18px;
+  }
+
+  .Income-heading p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .Income-headerActions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 7px;
+  }
+
+  .Income-headerActions button {
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 7px;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .Income-headerActions button svg {
+    font-size: 14px;
+  }
+
+  .Income-content {
+    padding: 12px;
+    border-radius: 5px;
+  }
+
+  .Income-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 15px;
+  }
+
+  .Income-search {
+    width: 100%;
+    height: 40px;
+  }
+
+  .Income-search > svg {
+    display: block;
+  }
+
+  .Income-recordCount {
+    align-self: flex-end;
+    font-size: 11px;
+  }
+
+  .Income-tableWrapper {
+    display: none;
+  }
+
+  .Income-mobileList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .Income-mobileCard {
+    min-width: 0;
+    padding: 12px 10px;
+    gap: 7px;
+  }
+
+  .Income-mobileIcon {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .Income-mobileInfo h3 {
+    font-size: 12px;
+  }
+
+  .Income-actions {
+    gap: 5px;
+  }
+
+  .Income-actions button {
+    width: 27px;
+    height: 27px;
+  }
+
+  .Income-actions button svg {
+    font-size: 13px;
+  }
+
+  .Income-footer {
+    padding-top: 13px;
+    font-size: 11px;
+  }
+
+  .Income-overlay {
+    padding: 14px;
+  }
+
+  .Income-modal {
+    max-width: 100%;
+  }
+
+  .Income-modalHeader {
+    padding: 16px;
+  }
+
+  .Income-formBody {
+    padding: 19px 16px;
+  }
+
+  .Income-modalFooter {
+    padding: 12px 16px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+  .Income {
+    padding: 9px;
+  }
+
+  .Income-content {
+    padding: 9px;
+  }
+
+  .Income-headerActions button {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+
+  .Income-mobileCard {
+    padding: 10px 8px;
+  }
+
+  .Income-mobileInfo {
+    gap: 7px;
+  }
+
+  .Income-mobileInfo h3 {
+    font-size: 11px;
+  }
+
+  .Income-mobileInfo span {
+    font-size: 8px;
+  }
+
+  .Income-actions {
+    gap: 3px;
+  }
+
+  .Income-actions button {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+/* =====================================================
+   PRINT
+===================================================== */
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .Income,
+  .Income * {
+    visibility: visible;
+  }
+
+  .Income {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    background: #fff;
+  }
+
+  .Income-headerActions,
+  .Income-toolbar,
+  .Income-actions,
+  .Income-mobileList,
+  .Income-footer,
+  .Income-overlay {
+    display: none !important;
+  }
+
+  .Income-content {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .Income-tableWrapper {
+    display: block !important;
+    overflow: visible;
+    border: 1px solid #ccc;
+  }
+
+  .Income-table {
+    min-width: 100%;
+  }
+
+  .Income-table th {
+    background: #429bd8 !important;
+    color: #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .Income-table tr {
+    break-inside: avoid;
+  }
+}

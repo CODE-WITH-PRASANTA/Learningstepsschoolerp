@@ -1,0 +1,1352 @@
+
+/* =========================================================
+   ROOM LIST - LEARNING STEPS SCHOOL ERP
+   Premium Sky Blue Theme
+   Desktop | Laptop | Tablet | Mobile
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+.Roomlist {
+  --rl-primary: #3998df;
+  --rl-primary-dark: #237fc5;
+  --rl-primary-light: #eaf5ff;
+  --rl-text: #26384c;
+  --rl-muted: #8795a5;
+  --rl-border: #e7edf4;
+  --rl-bg: #f5f8fc;
+  --rl-white: #ffffff;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 25px;
+  background: var(--rl-bg);
+  color: var(--rl-text);
+  font-family: "Inter", sans-serif;
+  box-sizing: border-box;
+}
+
+.Roomlist *,
+.Roomlist *::before,
+.Roomlist *::after {
+  box-sizing: border-box;
+}
+
+.Roomlist button,
+.Roomlist input,
+.Roomlist select {
+  font: inherit;
+}
+
+.Roomlist button {
+  cursor: pointer;
+}
+
+/* HEADER */
+
+.Roomlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.Roomlist-breadcrumb {
+  margin-bottom: 10px;
+  color: #8997a7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.Roomlist-breadcrumb span {
+  margin: 0 7px;
+  color: #b5c0cc;
+}
+
+.Roomlist-header h1 {
+  margin: 0;
+  color: #25364a;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.Roomlist-header p {
+  margin: 8px 0 0;
+  color: #8593a4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.Roomlist-addBtn {
+  min-height: 44px;
+  padding: 0 19px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(135deg, #4aa8ed, #318bd2);
+  box-shadow: 0 5px 14px rgba(57, 152, 223, 0.2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.25s ease;
+}
+
+.Roomlist-addBtn svg {
+  font-size: 17px;
+}
+
+.Roomlist-addBtn:hover {
+  background: #237fc5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(57, 152, 223, 0.3);
+}
+
+/* SUMMARY CARDS */
+
+.Roomlist-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 23px;
+}
+
+.Roomlist-statCard {
+  min-width: 0;
+  min-height: 98px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid var(--rl-border);
+  border-radius: 11px;
+  box-shadow: 0 3px 12px rgba(38, 73, 109, 0.035);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.Roomlist-statCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px rgba(38, 73, 109, 0.09);
+}
+
+.Roomlist-statIcon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.Roomlist-statIcon.blue {
+  color: #328fd6;
+  background: #e7f3ff;
+}
+
+.Roomlist-statIcon.sky {
+  color: #20a1d5;
+  background: #e5f7ff;
+}
+
+.Roomlist-statIcon.green {
+  color: #25a77a;
+  background: #e5f8ef;
+}
+
+.Roomlist-statIcon.purple {
+  color: #8066d5;
+  background: #f0ebff;
+}
+
+.Roomlist-statIcon.orange {
+  color: #db923b;
+  background: #fff4e5;
+}
+
+.Roomlist-statCard span {
+  display: block;
+  margin-bottom: 6px;
+  color: #8996a5;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.Roomlist-statCard h3 {
+  margin: 0;
+  color: #27394d;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+/* MAIN CONTAINER */
+
+.Roomlist-container {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--rl-border);
+  border-radius: 11px;
+  box-shadow: 0 3px 15px rgba(34, 66, 98, 0.035);
+}
+
+/* TOOLBAR */
+
+.Roomlist-toolbar {
+  min-height: 85px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--rl-border);
+}
+
+.Roomlist-toolbarInfo {
+  flex-shrink: 0;
+}
+
+.Roomlist-toolbarInfo h2 {
+  margin: 0 0 6px;
+  color: #293a4d;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.Roomlist-toolbarInfo span {
+  color: #96a2af;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.Roomlist-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.Roomlist-search {
+  width: 190px;
+  height: 39px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e5ebf2;
+  border-radius: 7px;
+  transition: 0.2s ease;
+}
+
+.Roomlist-search:focus-within {
+  border-color: #58a9e9;
+  box-shadow: 0 0 0 3px rgba(57, 152, 223, 0.1);
+}
+
+.Roomlist-search > svg {
+  flex-shrink: 0;
+  color: #8b9cad;
+  font-size: 15px;
+}
+
+.Roomlist-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #34465a;
+  font-size: 10px;
+}
+
+.Roomlist-search input::placeholder {
+  color: #a6b0bc;
+}
+
+.Roomlist-search button {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  color: #8c9aab;
+}
+
+.Roomlist-filter {
+  position: relative;
+  min-width: 115px;
+  max-width: 175px;
+  height: 39px;
+  padding: 0 24px 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e5ebf2;
+  border-radius: 7px;
+  background: white;
+  color: #8293a5;
+}
+
+.Roomlist-filter > svg:first-child {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.Roomlist-filter select {
+  width: 100%;
+  min-width: 0;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #526478;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.Roomlist-filterArrow {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+  font-size: 11px;
+}
+
+/* TABLE */
+
+.Roomlist-tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b9d8ef #f3f8fc;
+}
+
+.Roomlist-table {
+  width: 100%;
+  min-width: 1150px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.Roomlist-table thead {
+  background: #469cdb;
+}
+
+.Roomlist-table th {
+  height: 43px;
+  padding: 12px 10px;
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.Roomlist-table th:first-child {
+  padding-left: 17px;
+}
+
+.Roomlist-table td {
+  height: 65px;
+  padding: 12px 10px;
+  color: #58697c;
+  font-size: 10px;
+  font-weight: 500;
+  border-bottom: 1px solid #edf1f5;
+  vertical-align: middle;
+}
+
+.Roomlist-table td:first-child {
+  padding-left: 17px;
+  color: #8a98a8;
+  font-weight: 700;
+}
+
+.Roomlist-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.Roomlist-table tbody tr:hover {
+  background: #f5faff;
+}
+
+.Roomlist-roomCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 100px;
+}
+
+.Roomlist-miniIcon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #378fd2;
+  background: #eaf5ff;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.Roomlist-roomCell strong {
+  color: #34465b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.Roomlist-hostelName {
+  display: block;
+  max-width: 150px;
+  color: #43566b;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.Roomlist-roomType {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #eff6fd;
+  color: #438ac3;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.Roomlist-occupied,
+.Roomlist-available {
+  font-weight: 800;
+}
+
+.Roomlist-occupied {
+  color: #348ccf;
+}
+
+.Roomlist-available {
+  color: #25a77a;
+}
+
+/* STATUS */
+
+.Roomlist-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.Roomlist-status.available {
+  color: #208c68;
+  background: #e6f8ef;
+}
+
+.Roomlist-status.occupied {
+  color: #287fc0;
+  background: #e7f3ff;
+}
+
+.Roomlist-status.maintenance {
+  color: #bd8131;
+  background: #fff4df;
+}
+
+/* ACTIONS */
+
+.Roomlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.Roomlist-actions button {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.Roomlist-actions button.view {
+  color: #398fd0;
+  background: #eaf5ff;
+}
+
+.Roomlist-actions button.edit {
+  color: #d39231;
+  background: #fff6e7;
+}
+
+.Roomlist-actions button.delete {
+  color: #e26b75;
+  background: #fff0f0;
+}
+
+.Roomlist-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+/* EMPTY STATE */
+
+.Roomlist-empty {
+  min-height: 290px;
+  padding: 35px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.Roomlist-emptyIcon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  background: #eaf5ff;
+  color: #3998df;
+  font-size: 28px;
+}
+
+.Roomlist-empty h3 {
+  margin: 0;
+  color: #34465a;
+  font-size: 16px;
+}
+
+.Roomlist-empty p {
+  color: #8b98a7;
+  font-size: 12px;
+}
+
+.Roomlist-empty button,
+.Roomlist-mobileEmpty button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 7px;
+  background: #3998df;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+.Roomlist-footer {
+  padding: 15px 20px;
+  color: #8795a5;
+  font-size: 11px;
+  border-top: 1px solid #edf1f5;
+}
+
+.Roomlist-footer strong {
+  color: #3998df;
+}
+
+/* MOBILE LIST HIDDEN ON DESKTOP */
+
+.Roomlist-mobileList {
+  display: none;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.Roomlist-modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(24, 43, 64, 0.48);
+  backdrop-filter: blur(4px);
+  animation: RoomlistFade 0.2s ease;
+}
+
+.Roomlist-modal {
+  width: 100%;
+  max-width: 570px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 13px;
+  box-shadow: 0 20px 70px rgba(19, 42, 68, 0.22);
+  animation: RoomlistModalIn 0.3s ease;
+}
+
+.Roomlist-modalHeader {
+  padding: 21px 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eaf0f5;
+}
+
+.Roomlist-modalHeader span {
+  color: #3998df;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.Roomlist-modalHeader h2 {
+  margin: 6px 0 0;
+  color: #2b3d50;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.Roomlist-modalClose {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 7px;
+  background: #f0f5fa;
+  color: #718194;
+  font-size: 17px;
+  transition: 0.2s ease;
+}
+
+.Roomlist-modalClose:hover {
+  color: #e45f68;
+  background: #fff0f0;
+  transform: rotate(90deg);
+}
+
+/* FORM */
+
+.Roomlist-formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  padding: 23px;
+}
+
+.Roomlist-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.Roomlist-field.full {
+  grid-column: 1 / -1;
+}
+
+.Roomlist-field label {
+  color: #435469;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.Roomlist-field label span {
+  color: #e15c67;
+}
+
+.Roomlist-field input,
+.Roomlist-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e2eaf1;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  color: #34465a;
+  font-size: 12px;
+  transition: 0.2s ease;
+}
+
+.Roomlist-field input:focus,
+.Roomlist-field select:focus {
+  border-color: #3998df;
+  box-shadow: 0 0 0 3px rgba(57, 152, 223, 0.1);
+}
+
+.Roomlist-field input::placeholder {
+  color: #a5b0bd;
+}
+
+.Roomlist-field small {
+  color: #8997a7;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* MODAL FOOTER */
+
+.Roomlist-modalFooter {
+  padding: 16px 23px 21px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #eaf0f5;
+}
+
+.Roomlist-cancelBtn,
+.Roomlist-submitBtn {
+  min-height: 39px;
+  padding: 0 16px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.Roomlist-cancelBtn {
+  color: #69798b;
+  background: white;
+  border: 1px solid #dfe7ef;
+}
+
+.Roomlist-cancelBtn:hover {
+  background: #f5f8fb;
+}
+
+.Roomlist-submitBtn {
+  color: white;
+  background: #3998df;
+  border: 1px solid #3998df;
+}
+
+.Roomlist-submitBtn:hover {
+  background: #237fc5;
+  transform: translateY(-1px);
+}
+
+/* VIEW MODAL */
+
+.Roomlist-viewContent {
+  padding-top: 18px;
+}
+
+.Roomlist-viewHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 20px 24px;
+}
+
+.Roomlist-viewHero > div {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #eaf5ff;
+  color: #3998df;
+  font-size: 27px;
+}
+
+.Roomlist-viewHero h3 {
+  margin: 0 0 10px;
+  color: #34465a;
+  font-size: 19px;
+}
+
+.Roomlist-viewGrid {
+  padding: 0 23px 23px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.Roomlist-viewGrid > div {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #edf1f5;
+  border-radius: 8px;
+  background: #f6f9fc;
+}
+
+.Roomlist-viewGrid small {
+  display: block;
+  margin-bottom: 7px;
+  color: #8997a7;
+  font-size: 10px;
+}
+
+.Roomlist-viewGrid strong {
+  display: block;
+  color: #394c60;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes RoomlistFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes RoomlistModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+  .Roomlist-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .Roomlist-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .Roomlist-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .Roomlist-search {
+    flex: 1;
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 900px) {
+  .Roomlist {
+    padding: 20px;
+  }
+
+  .Roomlist-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .Roomlist-statCard {
+    padding: 13px;
+  }
+
+  .Roomlist-statIcon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .Roomlist-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .Roomlist-search {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+
+  .Roomlist-filter {
+    width: 100%;
+    max-width: none;
+  }
+
+  .Roomlist-table {
+    min-width: 1100px;
+  }
+}
+
+/* =========================================================
+   MOBILE - 600px
+========================================================= */
+
+@media (max-width: 600px) {
+  .Roomlist {
+    padding: 13px;
+  }
+
+  .Roomlist-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 19px;
+  }
+
+  .Roomlist-header h1 {
+    font-size: 22px;
+  }
+
+  .Roomlist-header p {
+    font-size: 11px;
+  }
+
+  .Roomlist-addBtn {
+    width: 100%;
+    min-height: 43px;
+  }
+
+  .Roomlist-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 15px;
+  }
+
+  .Roomlist-statCard {
+    min-height: 76px;
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .Roomlist-statCard:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .Roomlist-statIcon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+
+  .Roomlist-statCard span {
+    font-size: 9px;
+    margin-bottom: 4px;
+  }
+
+  .Roomlist-statCard h3 {
+    font-size: 19px;
+  }
+
+  .Roomlist-toolbar {
+    padding: 15px 12px;
+    gap: 13px;
+  }
+
+  .Roomlist-toolbarInfo h2 {
+    font-size: 15px;
+  }
+
+  .Roomlist-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .Roomlist-search {
+    grid-column: 1 / -1;
+    height: 40px;
+    padding: 0 8px;
+  }
+
+  .Roomlist-search input {
+    font-size: 10px;
+  }
+
+  .Roomlist-filter {
+    height: 39px;
+    min-width: 0;
+    padding: 0 20px 0 7px;
+    gap: 5px;
+  }
+
+  .Roomlist-filter select {
+    font-size: 9px;
+  }
+
+  .Roomlist-filterArrow {
+    right: 6px;
+  }
+
+  .Roomlist-tableWrap {
+    display: none;
+  }
+
+  .Roomlist-mobileList {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .Roomlist-mobileCard {
+    min-width: 0;
+    padding: 14px;
+    background: white;
+    border: 1px solid #e7edf4;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(35, 80, 120, 0.04);
+    animation: RoomlistFade 0.35s ease both;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .Roomlist-mobileCard:hover {
+    border-color: #b9ddf7;
+    box-shadow: 0 6px 18px rgba(35, 80, 120, 0.08);
+  }
+
+  .Roomlist-mobileTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #edf1f5;
+  }
+
+  .Roomlist-mobileIdentity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .Roomlist-mobileIcon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #eaf5ff;
+    color: #3998df;
+    font-size: 18px;
+  }
+
+  .Roomlist-mobileIdentity > div:last-child {
+    min-width: 0;
+  }
+
+  .Roomlist-mobileNumber {
+    display: block;
+    margin-bottom: 4px;
+    color: #91a0af;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+
+  .Roomlist-mobileIdentity h3 {
+    margin: 0;
+    color: #304358;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .Roomlist-mobileTop .Roomlist-status {
+    min-width: 0;
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+
+  .Roomlist-mobileHostel {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 12px 0;
+    color: #60768a;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .Roomlist-mobileHostel svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #3998df;
+    font-size: 14px;
+  }
+
+  .Roomlist-mobileDetails {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 10px;
+    padding: 12px 0;
+    border-top: 1px solid #f0f3f7;
+  }
+
+  .Roomlist-mobileDetails > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .Roomlist-mobileDetails > div > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #419cdd;
+    font-size: 14px;
+  }
+
+  .Roomlist-mobileDetails span {
+    display: block;
+    min-width: 0;
+  }
+
+  .Roomlist-mobileDetails small {
+    display: block;
+    margin-bottom: 5px;
+    color: #98a4b1;
+    font-size: 9px;
+  }
+
+  .Roomlist-mobileDetails strong {
+    display: block;
+    color: #536579;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* BED PROGRESS */
+
+  .Roomlist-bedProgress {
+    padding: 12px 0;
+    border-top: 1px solid #f0f3f7;
+  }
+
+  .Roomlist-progressInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .Roomlist-progressInfo span {
+    color: #8594a5;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .Roomlist-progressInfo strong {
+    color: #398fd0;
+    font-size: 10px;
+  }
+
+  .Roomlist-progressTrack {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf2f7;
+  }
+
+  .Roomlist-progressFill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #65b7ed, #318bd2);
+    transition: width 0.4s ease;
+  }
+
+  .Roomlist-availableText {
+    display: block;
+    margin-top: 7px;
+    color: #24a078;
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  /* MOBILE ACTIONS */
+
+  .Roomlist-mobileActions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    padding-top: 12px;
+    border-top: 1px solid #edf1f5;
+  }
+
+  .Roomlist-mobileActions button {
+    min-width: 0;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    transition: 0.2s ease;
+  }
+
+  .Roomlist-mobileActions button.view {
+    color: #318bd0;
+    background: #eaf5ff;
+  }
+
+  .Roomlist-mobileActions button.edit {
+    color: #c88a2c;
+    background: #fff5e5;
+  }
+
+  .Roomlist-mobileActions button.delete {
+    color: #df626d;
+    background: #fff0f0;
+  }
+
+  .Roomlist-mobileActions button:hover {
+    transform: translateY(-2px);
+  }
+
+  .Roomlist-footer {
+    padding: 13px;
+    font-size: 10px;
+  }
+
+  /* MODAL MOBILE */
+
+  .Roomlist-modalOverlay {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .Roomlist-modal {
+    max-height: 92vh;
+    border-radius: 11px;
+  }
+
+  .Roomlist-modalHeader {
+    padding: 17px;
+  }
+
+  .Roomlist-modalHeader h2 {
+    font-size: 16px;
+  }
+
+  .Roomlist-formGrid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 17px;
+  }
+
+  .Roomlist-field.full {
+    grid-column: auto;
+  }
+
+  .Roomlist-modalFooter {
+    padding: 14px 17px 17px;
+  }
+
+  .Roomlist-viewGrid {
+    grid-template-columns: 1fr;
+    padding: 0 17px 18px;
+  }
+
+  .Roomlist-viewHero h3 {
+    font-size: 17px;
+  }
+
+  .Roomlist-empty {
+    min-height: 230px;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .Roomlist {
+    padding: 9px;
+  }
+
+  .Roomlist-mobileList {
+    padding: 9px;
+  }
+
+  .Roomlist-mobileCard {
+    padding: 11px;
+  }
+
+  .Roomlist-statCard {
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .Roomlist-statIcon {
+    width: 31px;
+    height: 31px;
+    font-size: 14px;
+  }
+
+  .Roomlist-statCard span {
+    font-size: 8px;
+  }
+
+  .Roomlist-statCard h3 {
+    font-size: 17px;
+  }
+
+  .Roomlist-mobileDetails {
+    gap: 13px 7px;
+  }
+
+  .Roomlist-mobileActions button {
+    font-size: 9px;
+    gap: 3px;
+  }
+
+  .Roomlist-filter select {
+    font-size: 8px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .Roomlist *,
+  .Roomlist *::before,
+  .Roomlist *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

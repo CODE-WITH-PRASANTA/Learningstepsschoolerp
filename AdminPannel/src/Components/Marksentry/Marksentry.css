@@ -1,0 +1,796 @@
+
+/* =========================================
+   MARKS ENTRY - BLUE THEME
+========================================= */
+
+.marks-page {
+  width: 100%;
+  min-height: 500px;
+  padding: 20px;
+  background: #ffffff;
+  color: #26364e;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+.marks-page *,
+.marks-page *::before,
+.marks-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   FILTER SECTION
+========================================= */
+
+.marks-filter-section {
+  width: 100%;
+  position: relative;
+  z-index: 5;
+}
+
+.marks-filter-grid {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* =========================================
+   SELECT DROPDOWNS
+========================================= */
+
+.marks-select-box {
+  position: relative;
+  height: 41px;
+  flex: 1 1 135px;
+  min-width: 0;
+  max-width: 190px;
+
+  display: flex;
+  align-items: center;
+
+  border: 1px solid #d2dbe3;
+  border-radius: 8px;
+  background: #f4f6f8;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.marks-select-box:hover {
+  border-color: #8abbe0;
+  background: #ffffff;
+}
+
+.marks-select-box:focus-within {
+  border-color: #378dcc;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(55, 141, 204, 0.10);
+}
+
+.marks-select-box select {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 38px 0 13px;
+
+  border: none;
+  outline: none;
+  border-radius: 8px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: transparent;
+  color: #38516e;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.marks-select-box select option {
+  color: #26364e;
+  background: #ffffff;
+  padding: 10px;
+}
+
+.marks-select-box > svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+
+  transform: translateY(-50%);
+
+  color: #8795a5;
+  pointer-events: none;
+}
+
+/* =========================================
+   GET BUTTON
+========================================= */
+
+.marks-get-btn {
+  min-width: 43px;
+  height: 41px;
+  padding: 0 13px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #378dcc;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition: all 0.25s ease;
+}
+
+.marks-get-btn:hover:not(:disabled) {
+  background: #216eae;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(55, 141, 204, 0.20);
+}
+
+.marks-get-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.marks-get-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.marks-filter-spacer {
+  flex: 1 1 10px;
+  min-width: 0;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.marks-template-btn,
+.marks-upload-btn {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0 16px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.marks-template-btn {
+  background: #a9cce7;
+  color: #ffffff;
+}
+
+.marks-template-btn:hover {
+  background: #378dcc;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(55, 141, 204, 0.18);
+}
+
+.marks-upload-btn {
+  background: #a8d9c2;
+  color: #ffffff;
+}
+
+.marks-upload-btn:hover {
+  background: #39a77a;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(57, 167, 122, 0.18);
+}
+
+.marks-template-btn:active,
+.marks-upload-btn:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   FEEDBACK
+========================================= */
+
+.marks-feedback {
+  display: flex;
+  align-items: center;
+
+  margin-top: 13px;
+  padding: 11px 14px;
+
+  border: 1px solid #d7e8f5;
+  border-radius: 8px;
+
+  background: #f0f8ff;
+  color: #367cae;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  animation: marksFadeIn 0.3s ease;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.marks-empty-state {
+  width: 100%;
+  min-height: 420px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 15px;
+  text-align: center;
+
+  animation: marksFadeIn 0.35s ease;
+}
+
+.marks-empty-state h3 {
+  margin: 0;
+
+  color: #64748b;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* =========================================
+   TABLE SECTION
+========================================= */
+
+.marks-table-section {
+  width: 100%;
+  margin-top: 24px;
+  animation: marksFadeIn 0.35s ease;
+}
+
+/* Table Heading */
+
+.marks-table-heading {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.marks-heading-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marks-heading-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+  background: #eaf4ff;
+  color: #378dcc;
+}
+
+.marks-heading-left h3 {
+  margin: 0 0 4px;
+  color: #26364e;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.marks-heading-left p {
+  margin: 0;
+  color: #8996a5;
+  font-size: 12px;
+}
+
+.marks-student-count {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 13px;
+
+  border-radius: 20px;
+  background: #eaf4ff;
+  color: #378dcc;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.marks-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 13px;
+}
+
+.marks-search-box {
+  width: 280px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 12px;
+
+  border: 1px solid #dce5ed;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #8b99a8;
+
+  transition: 0.25s ease;
+}
+
+.marks-search-box:focus-within {
+  border-color: #378dcc;
+  box-shadow: 0 0 0 3px rgba(55, 141, 204, 0.08);
+}
+
+.marks-search-box input {
+  width: 100%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #354b62;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.marks-search-box input::placeholder {
+  color: #a1adba;
+}
+
+/* =========================================
+   RESPONSIVE TABLE
+========================================= */
+
+.marks-table-responsive {
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  border: 1px solid #e3eaf0;
+  border-radius: 8px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #a8cce8 #f1f5f9;
+}
+
+.marks-table-responsive::-webkit-scrollbar {
+  height: 7px;
+}
+
+.marks-table-responsive::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.marks-table-responsive::-webkit-scrollbar-thumb {
+  background: #a8cce8;
+  border-radius: 10px;
+}
+
+.marks-table {
+  width: 100%;
+  min-width: 1050px;
+
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.marks-table thead {
+  background: #429bd8;
+  color: #ffffff;
+}
+
+.marks-table th {
+  height: 45px;
+  padding: 12px 14px;
+
+  border: 1px solid #c6d9e8;
+
+  text-align: left;
+  font-size: 12px;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+.marks-table td {
+  height: 52px;
+  padding: 10px 14px;
+
+  border: 1px solid #e6edf3;
+
+  color: #354b62;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.marks-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.marks-table tbody tr:hover {
+  background: #f4faff;
+}
+
+/* =========================================
+   MARKS INPUT
+========================================= */
+
+.marks-entry-input {
+  width: 115px;
+  height: 35px;
+  padding: 0 9px;
+
+  border: 1px solid #dce5ed;
+  border-radius: 6px;
+
+  outline: none;
+  background: #ffffff;
+  color: #354b62;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition: 0.2s ease;
+}
+
+.marks-entry-input:focus {
+  border-color: #378dcc;
+  box-shadow: 0 0 0 3px rgba(55, 141, 204, 0.08);
+}
+
+.marks-entry-input::placeholder {
+  color: #a1adba;
+}
+
+.marks-remarks-input {
+  width: 145px;
+}
+
+/* =========================================
+   NO RESULT FOUND
+========================================= */
+
+.marks-no-records {
+  min-height: 150px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =========================================
+   TABLE FOOTER
+========================================= */
+
+.marks-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  padding: 13px 4px;
+
+  color: #8996a5;
+  font-size: 12px;
+}
+
+.marks-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #36a77a;
+  font-weight: 700;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes marksFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+  .marks-filter-grid {
+    gap: 12px;
+  }
+
+  .marks-select-box {
+    flex: 1 1 calc(30% - 12px);
+    max-width: none;
+  }
+
+  .marks-filter-spacer {
+    display: none;
+  }
+
+  .marks-template-btn,
+  .marks-upload-btn {
+    flex: 1 1 180px;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .marks-page {
+    padding: 15px;
+  }
+
+  .marks-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .marks-select-box {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 43px;
+  }
+
+  .marks-get-btn {
+    width: 100%;
+    height: 43px;
+  }
+
+  .marks-template-btn,
+  .marks-upload-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .marks-empty-state {
+    min-height: 320px;
+  }
+
+  .marks-table-section {
+    margin-top: 20px;
+  }
+
+  .marks-table {
+    min-width: 1000px;
+  }
+
+  .marks-search-box {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .marks-page {
+    padding: 12px;
+  }
+
+  .marks-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .marks-select-box {
+    height: 44px;
+  }
+
+  .marks-select-box select {
+    font-size: 13px;
+  }
+
+  .marks-get-btn,
+  .marks-template-btn,
+  .marks-upload-btn {
+    width: 100%;
+    height: 44px;
+    font-size: 13px;
+  }
+
+  .marks-empty-state {
+    min-height: 260px;
+  }
+
+  .marks-empty-state h3 {
+    font-size: 16px;
+  }
+
+  .marks-table-heading {
+    align-items: flex-start;
+  }
+
+  .marks-heading-left h3 {
+    font-size: 15px;
+  }
+
+  .marks-student-count {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .marks-table-toolbar {
+    width: 100%;
+  }
+
+  .marks-search-box {
+    width: 100%;
+    max-width: none;
+  }
+
+  .marks-table {
+    min-width: 950px;
+  }
+
+  .marks-table-footer {
+    font-size: 11px;
+  }
+
+  .marks-feedback {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 350px) {
+  .marks-page {
+    padding: 9px;
+  }
+
+  .marks-empty-state h3 {
+    font-size: 15px;
+  }
+
+  .marks-heading-left {
+    gap: 8px;
+  }
+
+  .marks-heading-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .marks-heading-left h3 {
+    font-size: 14px;
+  }
+
+  .marks-student-count {
+    font-size: 10px;
+  }
+
+  .marks-template-btn,
+  .marks-upload-btn {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .marks-page *,
+  .marks-page *::before,
+  .marks-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   PRINT
+========================================= */
+
+@media print {
+  .marks-filter-section,
+  .marks-table-toolbar,
+  .marks-table-footer {
+    display: none !important;
+  }
+
+  .marks-page {
+    padding: 0;
+    min-height: auto;
+  }
+
+  .marks-table-responsive {
+    overflow: visible;
+  }
+
+  .marks-table {
+    min-width: 100%;
+  }
+
+  .marks-entry-input {
+    border: none;
+    box-shadow: none;
+  }
+}

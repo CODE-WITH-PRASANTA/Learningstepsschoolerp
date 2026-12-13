@@ -1,0 +1,1075 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap");
+
+.cashbook-page {
+  --cb-blue: #429bd8;
+  --cb-blue-dark: #3188c7;
+  --cb-light-blue: #eaf5fd;
+  --cb-border: #c6dfef;
+  --cb-text: #303943;
+  --cb-muted: #84909b;
+
+  width: 100%;
+  min-width: 0;
+  padding: 15px 17px 24px;
+  color: var(--cb-text);
+  font-family: "DM Sans", sans-serif;
+  animation: cbPageEnter 0.35s ease both;
+  box-sizing: border-box;
+}
+
+.cashbook-page *,
+.cashbook-page *::before,
+.cashbook-page *::after {
+  box-sizing: border-box;
+}
+
+@keyframes cbPageEnter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADER */
+
+.cashbook-header {
+  min-height: 47px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 0 2px 10px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid #e6edf2;
+}
+
+.cashbook-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cashbook-back {
+  width: 30px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #303943;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cashbook-back:hover {
+  color: var(--cb-blue-dark);
+  background: var(--cb-light-blue);
+}
+
+.cashbook-heading h2 {
+  margin: 0;
+  color: #252a31;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cashbook-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+  color: #397eaa;
+  font-size: 11px;
+}
+
+.cashbook-breadcrumb svg {
+  color: #96a3ad;
+}
+
+.cashbook-breadcrumb strong {
+  color: #397eaa;
+  font-weight: 600;
+}
+
+.cashbook-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cashbook-icon-btn {
+  min-width: 44px;
+  height: 34px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid #397fb5;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.cashbook-icon-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cashbook-print-btn {
+  color: #347eae;
+  background: #fff;
+}
+
+.cashbook-print-btn:hover {
+  background: #edf7fd;
+}
+
+.cashbook-excel-btn {
+  color: #fff;
+  background: #398bc9;
+  border-color: #398bc9;
+}
+
+.cashbook-excel-btn:hover {
+  background: #287bb8;
+}
+
+/* DATE FILTER */
+
+.cashbook-filter {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(190px, 380px) minmax(190px, 380px) auto;
+  align-items: end;
+  gap: 16px;
+  min-height: 86px;
+  padding: 13px 21px 22px;
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid #a9cfe7;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(45, 107, 148, 0.035);
+}
+
+.cashbook-date-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cashbook-date-field label {
+  color: #56616b;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.cashbook-date-field label span {
+  color: #dc5a5a;
+}
+
+.cashbook-date-input {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  background: #edf3f8;
+  border: 1px solid #a9cfe7;
+  border-radius: 2px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cashbook-date-input:focus-within {
+  border-color: var(--cb-blue);
+  box-shadow: 0 0 0 3px rgba(66, 155, 216, 0.1);
+}
+
+.cashbook-date-input svg {
+  position: absolute;
+  right: 10px;
+  color: #718395;
+  pointer-events: none;
+}
+
+.cashbook-date-input input {
+  width: 100%;
+  height: 100%;
+  padding: 0 35px 0 12px;
+  color: #344252;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cashbook-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 1px;
+}
+
+.cashbook-fetch-btn {
+  min-width: 120px;
+  height: 34px;
+  padding: 0 17px;
+  color: #fff;
+  background: #398bc9;
+  border: 1px solid #398bc9;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cashbook-fetch-btn:hover {
+  background: #287bb8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 9px rgba(57, 139, 201, 0.18);
+}
+
+.cashbook-reset-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #397eaa;
+  background: #edf7fd;
+  border: 1px solid #c9e2f2;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cashbook-reset-btn:hover {
+  background: #dceffc;
+  transform: rotate(-20deg);
+}
+
+.cashbook-date-error {
+  position: absolute;
+  left: 21px;
+  bottom: 2px;
+  margin: 0;
+  color: #d64f4f;
+  font-size: 10px;
+}
+
+/* SUMMARY */
+
+.cashbook-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.cashbook-summary-strip > div {
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 13px;
+  background: #fff;
+  border: 1px solid #e0eaf0;
+  border-radius: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cashbook-summary-strip > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(44, 92, 125, 0.06);
+}
+
+.cashbook-summary-strip span {
+  color: #82909a;
+  font-size: 10px;
+}
+
+.cashbook-summary-strip strong {
+  color: #303943;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.cashbook-summary-strip strong.positive {
+  color: #269363;
+}
+
+.cashbook-summary-strip strong.negative {
+  color: #d65c5c;
+}
+
+/* PANELS */
+
+.cashbook-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 5px;
+}
+
+.cashbook-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 17px 0;
+  background: #fff;
+  border: 1px solid #a9cfe7;
+  border-radius: 10px;
+  box-shadow: 0 4px 13px rgba(43, 100, 137, 0.045);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.cashbook-panel:hover {
+  box-shadow: 0 6px 17px rgba(43, 100, 137, 0.075);
+}
+
+.cashbook-panel-heading {
+  min-height: 43px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.cashbook-panel-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cashbook-panel-title h3 {
+  margin: 0;
+  color: #303943;
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.cashbook-income-icon {
+  flex-shrink: 0;
+  color: #39a17b;
+  stroke-width: 3;
+}
+
+.cashbook-expense-icon {
+  flex-shrink: 0;
+  color: #dc555e;
+  stroke-width: 3;
+}
+
+.cashbook-total {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  margin-left: 3px;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.income-total {
+  color: #26744e;
+  background: #d9f5e5;
+}
+
+.expense-total {
+  color: #9c4247;
+  background: #ffe1e1;
+}
+
+.cashbook-panel-search {
+  width: 155px;
+  max-width: 100%;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  color: #8a98a3;
+  background: #fff;
+  border: 1px solid #d6e4ed;
+  border-radius: 4px;
+}
+
+.cashbook-panel-search:focus-within {
+  border-color: var(--cb-blue);
+  box-shadow: 0 0 0 2px rgba(66, 155, 216, 0.08);
+}
+
+.cashbook-panel-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: #344252;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.cashbook-panel-search input::placeholder {
+  color: #9aa5ad;
+}
+
+/* TABLES */
+
+.cashbook-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d8dfe4;
+  scrollbar-width: thin;
+  scrollbar-color: #c4dce9 #f5f8fa;
+}
+
+.cashbook-table {
+  width: 100%;
+  min-width: 690px;
+  border-collapse: collapse;
+  table-layout: auto;
+  text-align: center;
+}
+
+.cashbook-table th {
+  height: 48px;
+  padding: 8px 6px;
+  color: #fff;
+  background: #429bd8;
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid #d5e0e8;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.cashbook-table th:last-child {
+  border-right: 0;
+}
+
+.cashbook-table td {
+  height: 43px;
+  padding: 8px 7px;
+  color: #3c4650;
+  background: #fff;
+  border-right: 1px solid #e0e5e9;
+  border-bottom: 1px solid #e0e5e9;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cashbook-table td:last-child {
+  border-right: 0;
+}
+
+.cashbook-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cashbook-table tbody tr:hover td {
+  background: #f4faff;
+}
+
+.cashbook-ledger {
+  color: #347eae !important;
+  font-weight: 700 !important;
+}
+
+.cashbook-money {
+  color: #268c61 !important;
+  font-weight: 800 !important;
+}
+
+.cashbook-money.expense-money {
+  color: #cf555d !important;
+}
+
+.cashbook-narration {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* EMPTY STATE - NO ILLUSTRATIONS */
+
+.cashbook-empty {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 22px 12px;
+  text-align: center;
+  border: 1px solid #e2e9ee;
+  border-top: 0;
+  background: #fff;
+}
+
+.cashbook-empty-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 3px;
+  color: #389a76;
+  background: #eaf8f0;
+  border-radius: 50%;
+}
+
+.expense-empty-mark {
+  color: #d75a63;
+  background: #fff0f0;
+}
+
+.cashbook-empty strong {
+  color: #3b4650;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cashbook-empty span {
+  color: #929da6;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* MOBILE TRANSACTION CARDS */
+
+.cashbook-mobile-list {
+  display: none;
+}
+
+.cashbook-mobile-card {
+  min-width: 0;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e1eaf0;
+  border-radius: 7px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cashbook-mobile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(43, 100, 137, 0.07);
+}
+
+.cashbook-mobile-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edf1f4;
+}
+
+.cashbook-mobile-label {
+  color: #32966f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+}
+
+.cashbook-mobile-card h4 {
+  margin: 4px 0;
+  color: #303943;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cashbook-mobile-date {
+  color: #89949d;
+  font-size: 10px;
+}
+
+.cashbook-mobile-amount {
+  color: #278b60;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.expense-mobile-label {
+  color: #d35b62;
+}
+
+.expense-mobile-amount {
+  color: #cf555d;
+}
+
+.cashbook-mobile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 13px;
+  padding-top: 11px;
+}
+
+.cashbook-mobile-details > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cashbook-mobile-details > div.full {
+  grid-column: 1 / -1;
+}
+
+.cashbook-mobile-details span {
+  color: #89949d;
+  font-size: 9px;
+}
+
+.cashbook-mobile-details strong {
+  color: #39454e;
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* PANEL TOTAL FOOTER */
+
+.cashbook-panel-footer {
+  min-height: 34px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-top: auto;
+  border: 1px solid #d8dfe4;
+  border-top: 0;
+  font-size: 11px;
+}
+
+.cashbook-panel-footer span {
+  padding: 8px 10px;
+  text-align: right;
+  color: #303943;
+}
+
+.cashbook-panel-footer strong {
+  min-width: 78px;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 7px 10px;
+  border-left: 1px solid #d8dfe4;
+  color: #303943;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.income-footer {
+  background: #eaf6fd;
+}
+
+.expense-footer {
+  background: #eaf6fd;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .cashbook-page {
+    padding: 13px;
+  }
+
+  .cashbook-panels {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cashbook-panel {
+    padding: 15px 14px 0;
+  }
+
+  .cashbook-table {
+    min-width: 740px;
+  }
+
+  .cashbook-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cashbook-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cashbook-filter-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .cashbook-page {
+    padding: 10px;
+  }
+
+  .cashbook-header {
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .cashbook-heading {
+    gap: 6px;
+  }
+
+  .cashbook-heading h2 {
+    font-size: 18px;
+  }
+
+  .cashbook-breadcrumb {
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .cashbook-header-actions {
+    gap: 5px;
+  }
+
+  .cashbook-icon-btn {
+    min-width: 36px;
+    width: 36px;
+    height: 34px;
+    padding: 0;
+  }
+
+  .cashbook-icon-btn span {
+    display: none;
+  }
+
+  .cashbook-filter {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    min-height: auto;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+
+  .cashbook-date-field label {
+    font-size: 10px;
+  }
+
+  .cashbook-date-input {
+    height: 39px;
+  }
+
+  .cashbook-date-input input {
+    font-size: 12px;
+  }
+
+  .cashbook-filter-actions {
+    grid-column: auto;
+    display: grid;
+    grid-template-columns: 1fr 39px;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .cashbook-fetch-btn {
+    width: 100%;
+    height: 39px;
+  }
+
+  .cashbook-reset-btn {
+    width: 39px;
+    height: 39px;
+  }
+
+  .cashbook-date-error {
+    position: static;
+    grid-column: auto;
+    margin-top: -5px;
+  }
+
+  .cashbook-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .cashbook-summary-strip > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .cashbook-summary-strip span {
+    font-size: 9px;
+  }
+
+  .cashbook-summary-strip strong {
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .cashbook-panels {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .cashbook-panel {
+    padding: 12px 11px 0;
+    border-radius: 8px;
+  }
+
+  .cashbook-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+
+  .cashbook-panel-title {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .cashbook-panel-title h3 {
+    font-size: 17px;
+  }
+
+  .cashbook-panel-title svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .cashbook-total {
+    margin-left: auto;
+    font-size: 9px;
+  }
+
+  .cashbook-panel-search {
+    width: 100%;
+    height: 35px;
+  }
+
+  .cashbook-panel-search input {
+    font-size: 11px;
+  }
+
+  .cashbook-table-wrap {
+    display: none;
+  }
+
+  .cashbook-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .cashbook-empty {
+    min-height: 145px;
+    border-top: 1px solid #e2e9ee;
+    border-radius: 5px;
+  }
+
+  .cashbook-panel-footer {
+    min-height: 37px;
+    margin-top: 10px;
+    margin-left: -11px;
+    margin-right: -11px;
+    font-size: 10px;
+  }
+
+  .cashbook-panel-footer strong {
+    min-width: 95px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .cashbook-page {
+    padding: 8px;
+  }
+
+  .cashbook-heading h2 {
+    font-size: 16px;
+  }
+
+  .cashbook-breadcrumb {
+    font-size: 8px;
+  }
+
+  .cashbook-header-actions {
+    gap: 4px;
+  }
+
+  .cashbook-icon-btn {
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .cashbook-icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cashbook-panel {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .cashbook-panel-title {
+    gap: 5px;
+  }
+
+  .cashbook-panel-title h3 {
+    font-size: 15px;
+  }
+
+  .cashbook-total {
+    padding: 3px 4px;
+    font-size: 8px;
+  }
+
+  .cashbook-mobile-card {
+    padding: 10px;
+  }
+
+  .cashbook-mobile-amount {
+    font-size: 11px;
+  }
+
+  .cashbook-mobile-card h4 {
+    font-size: 12px;
+  }
+
+  .cashbook-panel-footer {
+    margin-left: -9px;
+    margin-right: -9px;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .cashbook-page,
+  .cashbook-page .cashbook-page *,
+  .cashbook-page .cashbook-header,
+  .cashbook-page .cashbook-heading,
+  .cashbook-page .cashbook-heading *,
+  .cashbook-page .cashbook-summary-strip,
+  .cashbook-page .cashbook-summary-strip *,
+  .cashbook-page .cashbook-panels,
+  .cashbook-page .cashbook-panel,
+  .cashbook-page .cashbook-panel *,
+  .cashbook-page .cashbook-table-wrap,
+  .cashbook-page .cashbook-table-wrap * {
+    visibility: visible !important;
+  }
+
+  .cashbook-page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    background: #fff;
+  }
+
+  .cashbook-header {
+    border: 0;
+  }
+
+  .cashbook-header-actions,
+  .cashbook-filter,
+  .cashbook-panel-search,
+  .cashbook-mobile-list {
+    display: none !important;
+  }
+
+  .cashbook-summary-strip {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cashbook-panels {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .cashbook-panel {
+    padding: 10px 8px 0;
+    border: 1px solid #aaa;
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .cashbook-panel-heading {
+    display: flex;
+  }
+
+  .cashbook-table-wrap {
+    display: block !important;
+    overflow: visible;
+  }
+
+  .cashbook-table {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  .cashbook-table th {
+    color: #fff !important;
+    background: #429bd8 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 7px;
+    padding: 5px 3px;
+  }
+
+  .cashbook-table td {
+    font-size: 7px;
+    padding: 5px 3px;
+  }
+
+  .cashbook-panel-footer {
+    display: grid !important;
+  }
+}

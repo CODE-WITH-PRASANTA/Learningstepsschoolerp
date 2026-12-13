@@ -1,0 +1,360 @@
+
+/* ==========================================
+   STUDENT DASHBOARD
+   Fully Responsive Dashboard Design
+========================================== */
+
+.sdb-dashboard {
+  width: 100%;
+  min-width: 0;
+  padding: 20px 16px 30px;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #343943;
+}
+
+/* ==========================================
+   STATISTICS GRID
+========================================== */
+
+.sdb-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 24px;
+  margin-bottom: 28px;
+}
+
+.sdb-stat-card {
+  min-width: 0;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  background: #ffffff;
+  border-radius: 17px;
+  border-left: 6px solid var(--card-color);
+  box-shadow: 0 5px 13px rgba(35, 49, 60, 0.09);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  box-sizing: border-box;
+  animation: sdbFadeUp 0.65s ease both;
+}
+
+.sdb-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(35, 49, 60, 0.13);
+}
+
+.sdb-stat-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--card-light);
+  color: var(--card-color);
+}
+
+.sdb-stat-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.sdb-stat-content {
+  min-width: 0;
+}
+
+.sdb-stat-content h3 {
+  font-size: 16px;
+  font-weight: 650;
+  color: #555B66;
+  margin: 0 0 3px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sdb-stat-content p {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 750;
+  margin: 0;
+  color: var(--card-color);
+}
+
+/* ==========================================
+   CHARTS GRID
+========================================== */
+
+.sdb-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+.sdb-chart-card {
+  min-width: 0;
+  min-height: 395px;
+  padding: 17px 19px 15px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 3px 13px rgba(35, 49, 60, 0.045);
+  box-sizing: border-box;
+  transition: box-shadow 0.3s ease;
+}
+
+.sdb-chart-card:hover {
+  box-shadow: 0 7px 20px rgba(35, 49, 60, 0.08);
+}
+
+.sdb-chart-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.attendance-title {
+  color: #356B56;
+}
+
+.strength-title {
+  color: #3B587A;
+}
+
+.sdb-chart-container {
+  width: 100%;
+  height: 315px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.sdb-strength-container {
+  width: 100%;
+  height: 315px;
+  margin-top: 10px;
+  position: relative;
+  min-width: 0;
+}
+
+.sdb-strength-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #343943;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   TOOLTIP
+========================================== */
+
+.sdb-tooltip {
+  background: #ffffff;
+  padding: 11px 15px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  border: 1px solid #edf0f2;
+}
+
+.sdb-tooltip strong {
+  display: block;
+  font-size: 13px;
+  color: #344054;
+  margin-bottom: 5px;
+}
+
+.sdb-tooltip p {
+  margin: 0;
+  font-size: 12px;
+  color: #31966B;
+  font-weight: 600;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes sdbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   LAPTOP RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+  .sdb-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .sdb-charts-grid {
+    gap: 20px;
+  }
+
+  .sdb-chart-card {
+    min-height: 370px;
+  }
+
+  .sdb-chart-container,
+  .sdb-strength-container {
+    height: 290px;
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .sdb-dashboard {
+    padding: 16px 12px 25px;
+  }
+
+  .sdb-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .sdb-stat-card {
+    min-height: 82px;
+    padding: 13px;
+    gap: 11px;
+    border-left-width: 5px;
+    border-radius: 13px;
+  }
+
+  .sdb-stat-icon {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+  }
+
+  .sdb-stat-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sdb-stat-content h3 {
+    font-size: 13px;
+  }
+
+  .sdb-stat-content p {
+    font-size: 24px;
+  }
+
+  .sdb-charts-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sdb-chart-card {
+    min-height: 355px;
+    padding: 17px 15px;
+  }
+
+  .sdb-chart-title {
+    font-size: 18px;
+  }
+
+  .sdb-chart-container,
+  .sdb-strength-container {
+    height: 280px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .sdb-dashboard {
+    padding: 12px 8px 20px;
+  }
+
+  .sdb-stats-grid {
+    gap: 11px;
+  }
+
+  .sdb-stat-card {
+    min-height: 76px;
+    padding: 10px 8px;
+    gap: 8px;
+    border-radius: 11px;
+  }
+
+  .sdb-stat-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .sdb-stat-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .sdb-stat-content h3 {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .sdb-stat-content p {
+    font-size: 22px;
+    margin-top: 3px;
+  }
+
+  .sdb-chart-card {
+    min-height: 330px;
+    padding: 15px 10px;
+    border-radius: 13px;
+  }
+
+  .sdb-chart-title {
+    font-size: 17px;
+  }
+
+  .sdb-chart-container,
+  .sdb-strength-container {
+    height: 265px;
+  }
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 350px) {
+  .sdb-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sdb-stat-card {
+    min-height: 72px;
+    padding: 12px 15px;
+  }
+
+  .sdb-stat-content h3 {
+    font-size: 13px;
+  }
+
+  .sdb-stat-content p {
+    font-size: 23px;
+  }
+}

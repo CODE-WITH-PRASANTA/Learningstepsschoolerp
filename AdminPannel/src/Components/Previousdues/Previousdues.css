@@ -1,0 +1,521 @@
+
+.previous-dues-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #252a32;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.previous-dues-page * {
+  box-sizing: border-box;
+}
+
+/* TOOLBAR */
+
+.previous-dues-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.previous-dues-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.previous-dues-filters select {
+  width: 220px;
+  height: 41px;
+  padding: 0 13px;
+  border: 1px solid #d2d8de;
+  border-radius: 7px;
+  background: #fff;
+  color: #45515e;
+  font-size: 14px;
+  outline: none;
+}
+
+.previous-dues-filters select:first-child {
+  background: #edf2f7;
+  color: #315e85;
+  font-weight: 600;
+}
+
+.previous-dues-filters select:focus,
+.previous-dues-pagination select:focus {
+  border-color: #3994d1;
+  box-shadow: 0 0 0 2px rgba(57, 148, 209, .12);
+}
+
+.previous-dues-get-btn {
+  height: 41px;
+  min-width: 43px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 7px;
+  background: #3289ca;
+  color: white;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.previous-dues-get-btn:hover {
+  background: #246fa9;
+}
+
+.previous-dues-reset-btn {
+  height: 39px;
+  padding: 0 14px;
+  border: 1px solid #d5dce3;
+  border-radius: 6px;
+  background: #fff;
+  color: #52677b;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.previous-dues-reset-btn:hover {
+  background: #edf5fc;
+}
+
+/* EXPORT BUTTONS */
+
+.previous-dues-export {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.previous-dues-export button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 90px;
+  height: 39px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background: #3289ca;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.previous-dues-export button:hover {
+  background: #246fa9;
+}
+
+.previous-dues-export button span:first-child {
+  font-size: 19px;
+}
+
+/* PAGINATION */
+
+.previous-dues-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  margin-bottom: 10px;
+}
+
+.previous-dues-pagination select {
+  width: 215px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dce0e4;
+  border-radius: 5px;
+  background: white;
+  color: #39434d;
+  font-size: 14px;
+  outline: none;
+  margin-right: 10px;
+}
+
+.previous-dues-pagination button {
+  width: 31px;
+  height: 31px;
+  border: none;
+  border-radius: 7px;
+  background: #3289ca;
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.previous-dues-pagination button:disabled {
+  background: #a9cde5;
+  cursor: not-allowed;
+}
+
+.previous-dues-pagination span {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* EMPTY STATE */
+
+.previous-dues-empty {
+  width: 100%;
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.previous-dues-empty-image {
+  display: block;
+  width: 190px;
+  height: 250px;
+  max-width: 75%;
+  margin-bottom: 5px;
+}
+
+.previous-dues-empty h3 {
+  margin: 0;
+  color: #252a32;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+/* RESULTS SUMMARY */
+
+.previous-dues-results {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.previous-dues-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 15px;
+  border: 1px solid #e0e5ea;
+  border-radius: 6px;
+  background: #f8fbfe;
+}
+
+.previous-dues-summary h3 {
+  margin: 0 0 5px;
+  color: #315e85;
+  font-size: 17px;
+}
+
+.previous-dues-summary p {
+  margin: 0;
+  color: #778493;
+  font-size: 12px;
+}
+
+.previous-dues-total {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.previous-dues-total span {
+  color: #637487;
+  font-size: 12px;
+}
+
+.previous-dues-total strong {
+  color: #bd3838;
+  font-size: 20px;
+}
+
+/* TABLE */
+
+.previous-dues-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #d8dfe5;
+  border-radius: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #a6c5dd #eef2f6;
+}
+
+.previous-dues-table {
+  width: 100%;
+  min-width: 1300px;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.previous-dues-table thead th {
+  padding: 11px 9px;
+  background: #4298d5;
+  border: 1px solid #d3e0e9;
+  color: white;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.previous-dues-table tbody td,
+.previous-dues-table tfoot td {
+  padding: 11px 9px;
+  border: 1px solid #dedede;
+  color: #252a32;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.previous-dues-table tbody tr:hover td {
+  background: #f4f9fd;
+}
+
+.previous-dues-student-name {
+  font-weight: 650;
+}
+
+.previous-dues-amount {
+  color: #bd3838 !important;
+  font-weight: 700;
+}
+
+.previous-dues-table tfoot td {
+  background: #edf2f7;
+  font-weight: 700;
+}
+
+.previous-dues-total-label {
+  text-align: right;
+}
+
+/* FOOTER */
+
+.previous-dues-footer {
+  padding: 12px 4px;
+  color: #788594;
+  font-size: 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .previous-dues-toolbar {
+    align-items: flex-start;
+  }
+
+  .previous-dues-filters {
+    gap: 9px;
+  }
+
+  .previous-dues-filters select {
+    width: 180px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .previous-dues-page {
+    padding: 9px;
+  }
+
+  .previous-dues-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .previous-dues-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 9px;
+  }
+
+  .previous-dues-filters select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .previous-dues-get-btn,
+  .previous-dues-reset-btn {
+    width: 100%;
+    height: 39px;
+  }
+
+  .previous-dues-export {
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .previous-dues-export button {
+    flex: 1;
+    max-width: 120px;
+    height: 38px;
+  }
+
+  .previous-dues-pagination {
+    width: 100%;
+    gap: 7px;
+    margin-top: 13px;
+  }
+
+  .previous-dues-pagination select {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: 38px;
+    margin-right: auto;
+    font-size: 12px;
+  }
+
+  .previous-dues-pagination button {
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+  }
+
+  .previous-dues-pagination span {
+    font-size: 12px;
+  }
+
+  .previous-dues-empty {
+    min-height: 450px;
+    padding: 20px 10px;
+  }
+
+  .previous-dues-empty-image {
+    width: 165px;
+    height: 215px;
+  }
+
+  .previous-dues-empty h3 {
+    font-size: 19px;
+  }
+
+  .previous-dues-summary {
+    padding: 11px;
+  }
+
+  .previous-dues-summary h3 {
+    font-size: 15px;
+  }
+
+  .previous-dues-total strong {
+    font-size: 18px;
+  }
+
+  .previous-dues-table {
+    min-width: 1300px;
+  }
+
+  .previous-dues-table thead th {
+    padding: 9px 7px;
+    font-size: 10px;
+  }
+
+  .previous-dues-table tbody td,
+  .previous-dues-table tfoot td {
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .previous-dues-filters {
+    gap: 7px;
+  }
+
+  .previous-dues-filters select {
+    font-size: 11px;
+  }
+
+  .previous-dues-export button {
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .previous-dues-pagination {
+    gap: 5px;
+  }
+
+  .previous-dues-empty {
+    min-height: 400px;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 8mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .previous-dues-results,
+  .previous-dues-results * {
+    visibility: visible;
+  }
+
+  .previous-dues-results {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+  }
+
+  .previous-dues-toolbar,
+  .previous-dues-pagination {
+    display: none !important;
+  }
+
+  .previous-dues-table-wrapper {
+    overflow: visible;
+  }
+
+  .previous-dues-table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .previous-dues-table th,
+  .previous-dues-table td {
+    padding: 5px 3px;
+    font-size: 8px;
+    white-space: normal;
+  }
+
+  .previous-dues-table thead th {
+    background: #4298d5 !important;
+    color: white !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

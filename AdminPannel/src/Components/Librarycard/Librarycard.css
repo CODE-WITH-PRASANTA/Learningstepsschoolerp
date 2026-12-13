@@ -1,0 +1,1231 @@
+
+/* =========================================================
+   LIBRARY CARD - PREMIUM RESPONSIVE DESIGN
+   Clean White / Sky Blue Theme
+========================================================= */
+
+.librarycard-page {
+  --lc-primary: #3286c8;
+  --lc-primary-dark: #236ba8;
+  --lc-primary-light: #eaf5ff;
+  --lc-text: #243449;
+  --lc-muted: #8391a2;
+  --lc-border: #e6ebf1;
+  --lc-bg: #f5f7fb;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 15px;
+  color: var(--lc-text);
+  background: var(--lc-bg);
+  box-sizing: border-box;
+  font-family: inherit;
+  overflow-x: clip;
+}
+
+.librarycard-page *,
+.librarycard-page *::before,
+.librarycard-page *::after {
+  box-sizing: border-box;
+}
+
+/* ================= HEADER ================= */
+
+.librarycard-header {
+  width: 100%;
+  min-height: 66px;
+  padding: 13px 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #fff;
+  border: 1px solid #e9edf2;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(28, 50, 80, 0.035);
+}
+
+.librarycard-back {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #edf6fd;
+  color: var(--lc-primary-dark);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.librarycard-back:hover {
+  background: var(--lc-primary);
+  color: #fff;
+  transform: translateX(-2px);
+}
+
+.librarycard-heading {
+  min-width: 0;
+}
+
+.librarycard-heading h1 {
+  margin: 0 0 3px;
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.25;
+  color: #253448;
+}
+
+.librarycard-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: #8995a4;
+  font-size: 11.5px;
+}
+
+.librarycard-breadcrumb strong {
+  color: #3579b4;
+  font-weight: 650;
+}
+
+.librarycard-breadcrumb-separator {
+  color: #b7c0cb;
+  font-size: 16px;
+}
+
+/* ================= MAIN PANEL ================= */
+
+.librarycard-main {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 105px);
+  margin-top: 13px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #edf0f4;
+  border-radius: 15px;
+  box-shadow: 0 2px 9px rgba(28, 50, 80, 0.025);
+}
+
+/* ================= FILTERS ================= */
+
+.librarycard-filter-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+}
+
+.librarycard-filter-fields {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.librarycard-field {
+  position: relative;
+  width: 190px;
+  min-width: 0;
+}
+
+.librarycard-field:first-child {
+  width: 275px;
+}
+
+.librarycard-group-field {
+  width: 275px;
+}
+
+.librarycard-field label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.librarycard-field select {
+  width: 100%;
+  height: 39px;
+  padding: 0 36px 0 13px;
+  appearance: none;
+  outline: none;
+  border: 1px solid #d3dce6;
+  border-radius: 7px;
+  color: #354f6e;
+  background-color: #f0f5f9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237b8998' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.librarycard-field select:focus {
+  border-color: var(--lc-primary);
+  box-shadow: 0 0 0 3px rgba(50, 134, 200, 0.12);
+  background-color: #fff;
+}
+
+.librarycard-get-btn {
+  flex-shrink: 0;
+  height: 39px;
+  min-width: 36px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 9px;
+  background: var(--lc-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.librarycard-get-btn:hover {
+  background: var(--lc-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(50, 134, 200, 0.2);
+}
+
+.librarycard-reset-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 39px;
+  padding: 0 12px;
+  border: 1px solid var(--lc-border);
+  border-radius: 8px;
+  color: #52677c;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.librarycard-print-btn {
+  flex-shrink: 0;
+  min-width: 83px;
+  height: 35px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  border-radius: 10px;
+  background: #b4d5ee;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.librarycard-print-btn:not(:disabled) {
+  background: var(--lc-primary);
+}
+
+.librarycard-print-btn:not(:disabled):hover {
+  background: var(--lc-primary-dark);
+  transform: translateY(-1px);
+}
+
+.librarycard-print-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* ================= INITIAL STATE ================= */
+
+.librarycard-initial-state {
+  min-height: 490px;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: lcFadeIn 0.45s ease both;
+}
+
+.librarycard-empty-icon {
+  width: 67px;
+  height: 67px;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: #eef7ff;
+  color: var(--lc-primary);
+  margin-bottom: 17px;
+}
+
+.librarycard-initial-state h2 {
+  margin: 0 0 9px;
+  font-size: 19px;
+  font-weight: 750;
+  color: #34475c;
+}
+
+.librarycard-initial-state > p {
+  max-width: 450px;
+  margin: 0;
+  color: #8b97a5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.librarycard-initial-state > p strong {
+  color: var(--lc-primary);
+}
+
+.librarycard-initial-hint {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #7d8b9a;
+  font-size: 11px;
+}
+
+.librarycard-initial-hint > span:first-child {
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f6ed;
+  color: #27985b;
+}
+
+.librarycard-hint-dot {
+  color: #c2cbd4;
+}
+
+/* ================= RESULTS ================= */
+
+.librarycard-results {
+  width: 100%;
+  margin-top: 34px;
+  animation: lcFadeIn 0.35s ease both;
+}
+
+.librarycard-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.librarycard-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--lc-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.librarycard-results-heading h2 {
+  margin: 0;
+  color: #2d3e52;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.librarycard-results-heading p {
+  margin: 6px 0 0;
+  color: #8895a4;
+  font-size: 12px;
+}
+
+.librarycard-count {
+  min-width: 95px;
+  padding: 10px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #e2eef8;
+  border-radius: 11px;
+  background: #f3f9ff;
+}
+
+.librarycard-count strong {
+  color: var(--lc-primary);
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.librarycard-count span {
+  margin-top: 3px;
+  color: #8191a1;
+  font-size: 10px;
+}
+
+/* ================= SEARCH ================= */
+
+.librarycard-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.librarycard-search {
+  width: min(100%, 390px);
+  min-height: 39px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #e1e8ef;
+  border-radius: 8px;
+  color: #8998a8;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.librarycard-search:focus-within {
+  border-color: var(--lc-primary);
+}
+
+.librarycard-search input {
+  width: 100%;
+  min-width: 0;
+  height: 37px;
+  border: none;
+  outline: none;
+  color: #34465b;
+  background: transparent;
+  font-size: 12px;
+}
+
+.librarycard-search input::placeholder {
+  color: #a0aab5;
+}
+
+.librarycard-search > button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #8b98a6;
+  cursor: pointer;
+}
+
+.librarycard-search-hint {
+  color: #8a97a5;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* ================= LIBRARY CARD GRID ================= */
+
+.librarycard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.librarycard-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e4eaf1;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(34, 61, 91, 0.055);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  break-inside: avoid;
+}
+
+.librarycard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(34, 61, 91, 0.11);
+}
+
+/* Card Top */
+
+.librarycard-card-top {
+  min-height: 69px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  background: #3286c8;
+}
+
+.librarycard-card-top.blue {
+  background: linear-gradient(120deg, #2878b9, #4b9cda);
+}
+
+.librarycard-card-top.pink {
+  background: linear-gradient(120deg, #bd638b, #e493b0);
+}
+
+.librarycard-card-top.green {
+  background: linear-gradient(120deg, #268d75, #4eaf96);
+}
+
+.librarycard-card-top.purple {
+  background: linear-gradient(120deg, #7064b6, #9489d9);
+}
+
+.librarycard-card-top.orange {
+  background: linear-gradient(120deg, #d17b32, #eda45e);
+}
+
+.librarycard-school-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.19);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.librarycard-school-name {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.librarycard-school-name strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.librarycard-school-name span {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.librarycard-card-tag {
+  flex-shrink: 0;
+  padding: 5px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 5px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+/* Card Body */
+
+.librarycard-card-body {
+  padding: 15px;
+}
+
+.librarycard-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding-bottom: 11px;
+  border-bottom: 1px dashed #e5eaf0;
+}
+
+.librarycard-card-title > span:first-child {
+  color: #6e7d8e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.librarycard-active {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #25945a;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.librarycard-active i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #32b875;
+  box-shadow: 0 0 0 3px #e6f7ed;
+}
+
+.librarycard-student-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.librarycard-avatar {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.librarycard-avatar.blue {
+  color: #2878b9;
+  background: #e8f3ff;
+}
+
+.librarycard-avatar.pink {
+  color: #bc638b;
+  background: #fff0f6;
+}
+
+.librarycard-avatar.green {
+  color: #268d75;
+  background: #e8f8f2;
+}
+
+.librarycard-avatar.purple {
+  color: #7064b6;
+  background: #f0eeff;
+}
+
+.librarycard-avatar.orange {
+  color: #d17b32;
+  background: #fff3e7;
+}
+
+.librarycard-student-name {
+  min-width: 0;
+}
+
+.librarycard-student-name h3 {
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+  color: #2b3c51;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.librarycard-student-name span {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #8492a1;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Details */
+
+.librarycard-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 13px 12px;
+  padding: 13px 0;
+  border-top: 1px solid #edf0f4;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.librarycard-details > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.librarycard-details span {
+  color: #98a3af;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.librarycard-details strong {
+  overflow-wrap: anywhere;
+  color: #3c4e62;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.librarycard-contact {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 0;
+  color: #728398;
+  font-size: 10px;
+}
+
+.librarycard-contact svg {
+  color: var(--lc-primary);
+}
+
+/* Dates */
+
+.librarycard-dates {
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-radius: 8px;
+  background: #f5f9fd;
+}
+
+.librarycard-dates > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.librarycard-dates span {
+  color: #8b9aaa;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+}
+
+.librarycard-dates strong {
+  overflow-wrap: anywhere;
+  color: #40566c;
+  font-size: 10px;
+}
+
+/* Barcode */
+
+.librarycard-barcode {
+  margin-top: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.librarycard-barcode-lines {
+  width: 135px;
+  max-width: 100%;
+  height: 29px;
+  background: repeating-linear-gradient(
+    90deg,
+    #243649 0px,
+    #243649 2px,
+    transparent 2px,
+    transparent 4px,
+    #243649 4px,
+    #243649 5px,
+    transparent 5px,
+    transparent 8px,
+    #243649 8px,
+    #243649 11px,
+    transparent 11px,
+    transparent 13px
+  );
+}
+
+.librarycard-barcode > span {
+  color: #7e8c9b;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+/* Card Footer */
+
+.librarycard-card-footer {
+  min-height: 30px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #f7f9fb;
+  border-top: 1px solid #edf0f4;
+}
+
+.librarycard-card-footer span {
+  color: #8593a2;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+/* ================= EMPTY STATE ================= */
+
+.librarycard-empty {
+  min-height: 280px;
+  padding: 35px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed #dce5ee;
+  border-radius: 13px;
+  background: #fbfdff;
+}
+
+.librarycard-empty h3 {
+  margin: 0 0 7px;
+  color: #34475c;
+  font-size: 16px;
+}
+
+.librarycard-empty p {
+  margin: 0;
+  color: #8b97a5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.librarycard-empty button {
+  margin-top: 17px;
+  padding: 9px 17px;
+  border: none;
+  border-radius: 7px;
+  background: var(--lc-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= TOAST ================= */
+
+.librarycard-toast {
+  position: fixed;
+  z-index: 9999;
+  right: 25px;
+  bottom: 25px;
+  max-width: calc(100vw - 30px);
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #d7f0e0;
+  border-radius: 10px;
+  background: #f0fbf4;
+  color: #23834d;
+  box-shadow: 0 8px 25px rgba(25, 60, 40, 0.1);
+  font-size: 12px;
+  font-weight: 650;
+  animation: lcToastIn 0.3s ease both;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes lcFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lcToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1100px) {
+  .librarycard-main {
+    padding: 17px;
+  }
+
+  .librarycard-field:first-child,
+  .librarycard-group-field {
+    width: 190px;
+  }
+
+  .librarycard-field {
+    width: 170px;
+  }
+
+  .librarycard-filter-fields {
+    gap: 9px;
+  }
+
+  .librarycard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ================= MOBILE LANDSCAPE / SMALL LAPTOP ================= */
+
+@media (max-width: 768px) {
+  .librarycard-page {
+    padding: 10px;
+  }
+
+  .librarycard-header {
+    min-height: 62px;
+    padding: 11px 12px;
+    border-radius: 12px;
+  }
+
+  .librarycard-heading h1 {
+    font-size: 17px;
+  }
+
+  .librarycard-main {
+    min-height: calc(100vh - 95px);
+    margin-top: 10px;
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .librarycard-filter-panel {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .librarycard-filter-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .librarycard-field,
+  .librarycard-field:first-child,
+  .librarycard-group-field {
+    width: 100%;
+  }
+
+  .librarycard-field select {
+    height: 42px;
+    font-size: 12px;
+  }
+
+  .librarycard-get-btn {
+    height: 42px;
+    width: 100%;
+  }
+
+  .librarycard-reset-btn {
+    display: flex;
+    height: 42px;
+    width: 100%;
+  }
+
+  .librarycard-print-btn {
+    width: 100%;
+    height: 41px;
+  }
+
+  .librarycard-initial-state {
+    min-height: 350px;
+    padding: 40px 10px;
+  }
+
+  .librarycard-results {
+    margin-top: 27px;
+  }
+
+  .librarycard-grid {
+    gap: 13px;
+  }
+
+  .librarycard-card-body {
+    padding: 12px;
+  }
+
+  .librarycard-card-top {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .librarycard-school-name strong {
+    font-size: 10px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+  .librarycard-page {
+    padding: 8px;
+  }
+
+  .librarycard-header {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .librarycard-back {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+  }
+
+  .librarycard-heading h1 {
+    font-size: 16px;
+  }
+
+  .librarycard-breadcrumb {
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .librarycard-main {
+    padding: 12px 10px;
+  }
+
+  .librarycard-filter-fields {
+    gap: 9px;
+  }
+
+  .librarycard-field select {
+    padding-left: 10px;
+    padding-right: 26px;
+    background-position: right 8px center;
+    font-size: 11px;
+  }
+
+  .librarycard-results-heading {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .librarycard-results-heading h2 {
+    font-size: 16px;
+  }
+
+  .librarycard-results-heading p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .librarycard-count {
+    min-width: 70px;
+    padding: 8px;
+  }
+
+  .librarycard-count strong {
+    font-size: 18px;
+  }
+
+  .librarycard-count span {
+    font-size: 9px;
+  }
+
+  .librarycard-search-row {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .librarycard-search {
+    width: 100%;
+  }
+
+  .librarycard-search-hint {
+    text-align: right;
+  }
+
+  .librarycard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .librarycard-card {
+    max-width: 100%;
+  }
+
+  .librarycard-card-top {
+    min-height: 67px;
+    padding: 11px 13px;
+  }
+
+  .librarycard-school-name strong {
+    font-size: 12px;
+  }
+
+  .librarycard-school-name span {
+    font-size: 9px;
+  }
+
+  .librarycard-card-body {
+    padding: 14px;
+  }
+
+  .librarycard-student-name h3 {
+    font-size: 15px;
+  }
+
+  .librarycard-details {
+    gap: 13px 10px;
+  }
+
+  .librarycard-details strong {
+    font-size: 11px;
+  }
+
+  .librarycard-dates strong {
+    font-size: 10px;
+  }
+
+  .librarycard-initial-state {
+    min-height: 320px;
+  }
+
+  .librarycard-initial-state h2 {
+    font-size: 17px;
+  }
+
+  .librarycard-initial-state > p {
+    font-size: 12px;
+  }
+
+  .librarycard-toast {
+    right: 12px;
+    bottom: 15px;
+    left: 12px;
+    max-width: none;
+    justify-content: center;
+    padding: 12px;
+    font-size: 11px;
+  }
+}
+
+/* ================= VERY SMALL MOBILE ================= */
+
+@media (max-width: 350px) {
+  .librarycard-main {
+    padding: 10px 8px;
+  }
+
+  .librarycard-field select {
+    font-size: 10px;
+  }
+
+  .librarycard-card-tag {
+    display: none;
+  }
+
+  .librarycard-results-heading h2 {
+    font-size: 14px;
+  }
+
+  .librarycard-card-footer span {
+    font-size: 7px;
+  }
+}
+
+/* ================= PRINT ================= */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .librarycard-results,
+  .librarycard-results * {
+    visibility: visible !important;
+  }
+
+  .librarycard-page,
+  .librarycard-main,
+  .librarycard-results {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .librarycard-results {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+  }
+
+  .librarycard-header,
+  .librarycard-filter-panel,
+  .librarycard-results-heading,
+  .librarycard-search-row,
+  .librarycard-toast,
+  .librarycard-empty {
+    display: none !important;
+  }
+
+  .librarycard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .librarycard-card {
+    width: 100% !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    border: 1px solid #cbd5df !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .librarycard-card-top,
+  .librarycard-avatar,
+  .librarycard-dates,
+  .librarycard-card-footer {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .librarycard-card-body {
+    padding: 12px !important;
+  }
+
+  .librarycard-card:hover {
+    transform: none !important;
+  }
+}

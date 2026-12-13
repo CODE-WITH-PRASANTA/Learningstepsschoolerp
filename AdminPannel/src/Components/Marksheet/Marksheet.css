@@ -1,0 +1,1035 @@
+
+/* =====================================================
+   MARKSHEET PAGE
+===================================================== */
+
+.marksheet-page {
+  --ms-blue: #368dcc;
+  --ms-blue-dark: #287bb9;
+  --ms-light: #edf7fd;
+  --ms-border: #d8e1e9;
+  --ms-text: #34475a;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 15px;
+  background: #fff;
+  color: var(--ms-text);
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.marksheet-page *,
+.marksheet-page *::before,
+.marksheet-page *::after {
+  box-sizing: border-box;
+}
+
+/* FILTER BAR */
+
+.ms-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.ms-filter-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ms-filter-field label {
+  position: relative;
+  margin: 0 0 5px 5px;
+  color: #5b91b7;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ms-filter-field label span {
+  color: #df555b;
+}
+
+.ms-filter-field select {
+  width: 100%;
+  height: 33px;
+  padding: 0 12px;
+  border: 1px solid #d7dfe6;
+  border-radius: 6px;
+  outline: none;
+  background-color: #fff;
+  color: #526171;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ms-filter-field select:focus {
+  border-color: var(--ms-blue);
+  box-shadow: 0 0 0 2px rgba(54, 141, 204, .10);
+}
+
+.ms-class-field {
+  width: 185px;
+}
+
+.ms-stream-field {
+  width: 185px;
+}
+
+.ms-section-field {
+  width: 185px;
+}
+
+.ms-group-field {
+  flex: 1;
+  min-width: 200px;
+  max-width: 410px;
+}
+
+.ms-get-button,
+.ms-layout-button,
+.ms-print-button {
+  height: 33px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 6px;
+  background: var(--ms-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.ms-get-button:hover,
+.ms-layout-button:hover,
+.ms-layout-done:hover {
+  background: var(--ms-blue-dark);
+  transform: translateY(-1px);
+}
+
+.ms-layout-button {
+  padding: 0 14px;
+}
+
+.ms-print-button {
+  margin-left: auto;
+  background: #368dcc;
+}
+
+.ms-print-button:disabled {
+  background: #b0cde1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* MAIN CONTENT */
+
+.ms-main-content {
+  width: 100%;
+  min-height: 550px;
+  padding-top: 40px;
+}
+
+.ms-empty-message {
+  width: 100%;
+  padding: 0 10px;
+  text-align: center;
+  color: #202b35;
+  font-size: 16px;
+}
+
+.ms-message {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 15px;
+  padding: 9px 15px;
+  border: 1px solid #b7d8ed;
+  border-radius: 6px;
+  background: #edf8ff;
+  color: #307baa;
+  font-size: 13px;
+}
+
+.ms-loaded-content {
+  width: 100%;
+  padding: 15px;
+}
+
+.ms-loaded-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.ms-loaded-heading h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.ms-loaded-heading p {
+  margin: 0;
+  color: #82909d;
+  font-size: 12px;
+}
+
+.ms-selected-layout {
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: #edf7fd;
+  color: #368dcc;
+  font-size: 12px;
+}
+
+.ms-demo-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ms-demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.ms-demo-table th {
+  padding: 12px;
+  background: #3b91d0;
+  color: white;
+  text-align: left;
+  font-size: 12px;
+}
+
+.ms-demo-table td {
+  padding: 12px;
+  border: 1px solid #e0e5ea;
+  font-size: 13px;
+}
+
+.ms-demo-note {
+  color: #8996a2;
+  font-size: 12px;
+}
+
+/* =====================================================
+   MODAL OVERLAY
+===================================================== */
+
+.ms-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: rgba(0, 0, 0, .48);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity .32s ease,
+    visibility .32s ease;
+}
+
+.ms-modal-overlay.ms-modal-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* MODAL */
+
+.ms-layout-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 1350px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  min-height: 0;
+
+  overflow: hidden;
+
+  border-radius: 11px;
+  background: #f4f8fc;
+  box-shadow: 0 18px 65px rgba(0, 0, 0, .24);
+
+  transform: translateY(25px) scale(.985);
+  opacity: 0;
+
+  transition:
+    transform .4s cubic-bezier(.22, 1, .36, 1),
+    opacity .3s ease;
+}
+
+.ms-modal-visible .ms-layout-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* MODAL HEADER */
+
+.ms-modal-header {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 66px;
+  padding: 12px 55px;
+
+  background: #f4f8fc;
+}
+
+.ms-modal-header h2 {
+  margin: 0;
+  color: #273d52;
+  font-size: 19px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ms-modal-close {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  transform: translateY(-50%);
+
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #172737;
+
+  font-size: 29px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: background .2s ease, transform .2s ease;
+}
+
+.ms-modal-close:hover {
+  background: #e4edf4;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* MODAL BODY */
+
+.ms-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 28px 23px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c4d6e5 transparent;
+}
+
+/* LAYOUT GRID */
+
+.ms-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-content: center;
+  gap: 22px 18px;
+  max-width: 1190px;
+  margin: 0 auto;
+}
+
+.ms-layout-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  padding: 5px 5px 9px;
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+
+  cursor: pointer;
+  transition:
+    transform .25s ease,
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.ms-layout-card:hover {
+  background: #fff;
+  border-color: #c8dfef;
+  box-shadow: 0 5px 18px rgba(44, 108, 153, .10);
+  transform: translateY(-3px);
+}
+
+.ms-layout-selected {
+  border-color: #8fc7eb;
+  background: #e7f4fd;
+  box-shadow: 0 0 0 4px rgba(54, 141, 204, .12);
+}
+
+.ms-preview-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 0.78;
+
+  padding: 6px;
+
+  overflow: hidden;
+
+  border: 1px solid #cbd4dd;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.ms-layout-card:hover .ms-preview-container {
+  border-color: #9ac9e6;
+}
+
+/* LAYOUT NAME */
+
+.ms-layout-name {
+  position: relative;
+  z-index: 2;
+
+  display: block;
+  width: 100%;
+  max-width: 100%;
+
+  margin-top: -25px;
+  padding: 5px 7px;
+
+  overflow: hidden;
+  border-radius: 6px;
+
+  background: #505681;
+  color: #fff;
+
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-new-label {
+  position: absolute;
+  z-index: 5;
+  top: 9px;
+  left: 9px;
+
+  padding: 7px 12px;
+  border-radius: 17px;
+
+  background: #43bc82;
+  color: #fff;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ms-selected-check {
+  position: absolute;
+  z-index: 6;
+  top: 8px;
+  right: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+
+  background: #388dcc;
+  color: #fff;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .18);
+}
+
+.ms-selected-check svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* =====================================================
+   CSS DOCUMENT PREVIEWS
+===================================================== */
+
+.ms-paper {
+  --paper-accent: #303a87;
+  --paper-light: #e8ddfa;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  padding: 7px 6px;
+
+  overflow: hidden;
+
+  background: white;
+  border: 1px solid #d4d4d4;
+  color: #252525;
+
+  font-family: Arial, sans-serif;
+}
+
+.ms-purple {
+  --paper-accent: #51409c;
+  --paper-light: #eadcfb;
+}
+
+.ms-navy {
+  --paper-accent: #173c68;
+  --paper-light: #e0edf6;
+}
+
+.ms-orange {
+  --paper-accent: #bd602c;
+  --paper-light: #f9e7c6;
+}
+
+.ms-teal {
+  --paper-accent: #278d91;
+  --paper-light: #d7eeee;
+}
+
+.ms-pink {
+  --paper-accent: #9d337b;
+  --paper-light: #f4e0ee;
+}
+
+.ms-green {
+  --paper-accent: #347a32;
+  --paper-light: #e3f0df;
+}
+
+.ms-paper-header {
+  display: grid;
+  grid-template-columns: 22px 1fr 20px;
+  align-items: center;
+  gap: 3px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #bfc5ca;
+}
+
+.ms-school-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border: 2px solid #4c8e9d;
+  border-radius: 50%;
+  color: #3c617a;
+  font-size: 7px;
+  font-weight: bold;
+}
+
+.ms-school-info {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.ms-school-info strong {
+  font-size: 5px;
+  white-space: nowrap;
+}
+
+.ms-school-info span {
+  font-size: 5px;
+  font-weight: bold;
+}
+
+.ms-school-info small {
+  font-size: 4px;
+}
+
+.ms-student-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 22px;
+  border: 1px solid #b5bdc4;
+  color: #87919b;
+  font-size: 4px;
+}
+
+.ms-report-title {
+  margin: 5px 0;
+  padding: 4px 2px;
+  background: var(--paper-accent);
+  color: #fff;
+  font-size: 5px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.ms-student-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 5px 3px;
+  background: var(--paper-light);
+  font-size: 4.5px;
+}
+
+.ms-student-info b {
+  font-weight: bold;
+}
+
+.ms-marks-table {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #bfc7ce;
+}
+
+.ms-marks-head,
+.ms-marks-row {
+  display: grid;
+  grid-template-columns: 1.6fr .65fr .65fr .65fr;
+}
+
+.ms-marks-head {
+  background: var(--paper-accent);
+  color: white;
+}
+
+.ms-marks-head span,
+.ms-marks-row span {
+  min-width: 0;
+  padding: 4px 2px;
+  overflow: hidden;
+  border-right: 1px solid #cbd0d4;
+  border-bottom: 1px solid #d7dce0;
+  font-size: 4px;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.ms-marks-row:nth-child(even) {
+  background: var(--paper-light);
+}
+
+.ms-grade-box {
+  margin-top: 7px;
+  border: 1px solid #c4cbd1;
+}
+
+.ms-grade-box > div:first-child {
+  padding: 5px;
+  background: var(--paper-accent);
+  color: #fff;
+  font-size: 5px;
+  text-align: center;
+}
+
+.ms-grade-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 4px;
+  border-bottom: 1px solid #dce0e4;
+  font-size: 5px;
+}
+
+.ms-extra-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 5px;
+  background: var(--paper-light);
+  font-size: 4.5px;
+}
+
+.ms-paper-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid #cbd0d4;
+  font-size: 4px;
+}
+
+/* LANDSCAPE VARIANTS */
+
+.ms-landscape {
+  transform: scale(.94);
+}
+
+.ms-landscape .ms-marks-head,
+.ms-landscape .ms-marks-row {
+  grid-template-columns: 1.8fr .6fr .6fr .6fr;
+}
+
+.ms-landscape .ms-paper-header {
+  grid-template-columns: 23px 1fr 22px;
+}
+
+/* ANNUAL VARIANT */
+
+.ms-annual .ms-report-title {
+  background: #c46c29;
+}
+
+/* FULL PAGE VARIANT */
+
+.ms-full .ms-marks-table {
+  margin-top: 10px;
+}
+
+.ms-full .ms-marks-row span {
+  padding: 6px 2px;
+}
+
+/* PROGRESS VARIANT */
+
+.ms-progress .ms-report-title {
+  background: #245c83;
+}
+
+.ms-progress .ms-student-info {
+  background: #e9f1f7;
+}
+
+/* =====================================================
+   MODAL FOOTER
+===================================================== */
+
+.ms-modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-height: 56px;
+  padding: 10px 25px;
+
+  border-top: 1px solid #dfe7ed;
+  background: #f7fafd;
+}
+
+.ms-modal-footer > span {
+  min-width: 0;
+  overflow: hidden;
+  color: #687b8c;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-layout-done {
+  flex-shrink: 0;
+  min-width: 80px;
+  height: 34px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 6px;
+  background: var(--ms-blue);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+/* =====================================================
+   LARGE LAPTOP
+===================================================== */
+
+@media (min-width: 1500px) {
+  .ms-layout-grid {
+    gap: 24px 20px;
+  }
+
+  .ms-layout-modal {
+    max-width: 1450px;
+  }
+
+  .ms-modal-body {
+    padding: 18px 35px 25px;
+  }
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1050px) {
+  .ms-layout-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 15px;
+  }
+
+  .ms-modal-overlay {
+    padding: 18px;
+  }
+
+  .ms-layout-modal {
+    max-height: 93vh;
+    max-height: 93dvh;
+  }
+
+  .ms-modal-body {
+    padding: 14px 20px 20px;
+  }
+
+  .ms-class-field,
+  .ms-stream-field,
+  .ms-section-field {
+    width: calc(25% - 12px);
+    flex: 1 1 145px;
+  }
+
+  .ms-group-field {
+    flex: 1 1 240px;
+  }
+
+  .ms-print-button {
+    margin-left: 0;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+  .marksheet-page {
+    padding: 12px 10px;
+  }
+
+  .ms-filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 9px;
+  }
+
+  .ms-filter-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ms-filter-field label {
+    font-size: 11px;
+  }
+
+  .ms-filter-field select {
+    height: 38px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+
+  .ms-group-field {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .ms-get-button,
+  .ms-layout-button,
+  .ms-print-button {
+    width: 100%;
+    height: 38px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .ms-print-button {
+    grid-column: 1 / -1;
+  }
+
+  .ms-main-content {
+    min-height: 400px;
+    padding-top: 35px;
+  }
+
+  .ms-empty-message {
+    font-size: 14px;
+  }
+
+  .ms-loaded-content {
+    padding: 8px 0;
+  }
+
+  .ms-loaded-heading h3 {
+    font-size: 15px;
+  }
+
+  /* FULL SCREEN MOBILE MODAL */
+
+  .ms-modal-overlay {
+    align-items: center;
+    padding: 8px;
+  }
+
+  .ms-layout-modal {
+    width: 100%;
+    max-height: 94vh;
+    max-height: 94dvh;
+    border-radius: 9px;
+  }
+
+  .ms-modal-header {
+    min-height: 55px;
+    padding: 10px 45px;
+  }
+
+  .ms-modal-header h2 {
+    font-size: 16px;
+  }
+
+  .ms-modal-close {
+    right: 9px;
+    width: 30px;
+    height: 30px;
+    font-size: 26px;
+  }
+
+  .ms-modal-body {
+    padding: 12px 10px 18px;
+  }
+
+  .ms-layout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 10px;
+  }
+
+  .ms-layout-card {
+    padding: 4px;
+  }
+
+  .ms-preview-container {
+    aspect-ratio: .78;
+    padding: 5px;
+    border-radius: 9px;
+  }
+
+  .ms-layout-name {
+    margin-top: -22px;
+    padding: 5px 4px;
+    font-size: 10px;
+  }
+
+  .ms-new-label {
+    top: 7px;
+    left: 7px;
+    padding: 5px 8px;
+    font-size: 9px;
+  }
+
+  .ms-selected-check {
+    top: 6px;
+    right: 6px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .ms-selected-check svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ms-modal-footer {
+    min-height: 52px;
+    padding: 9px 12px;
+  }
+
+  .ms-modal-footer > span {
+    font-size: 10px;
+  }
+
+  .ms-layout-done {
+    min-width: 65px;
+    height: 33px;
+    font-size: 12px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 350px) {
+  .ms-layout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 7px;
+  }
+
+  .ms-modal-body {
+    padding: 9px 7px 14px;
+  }
+
+  .ms-layout-name {
+    font-size: 9px;
+  }
+
+  .ms-filter-bar {
+    gap: 9px 7px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-modal-overlay,
+  .ms-layout-modal,
+  .ms-layout-card,
+  .ms-modal-close {
+    transition: none;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  .ms-filter-bar,
+  .ms-modal-overlay,
+  .ms-message {
+    display: none !important;
+  }
+
+  .marksheet-page {
+    padding: 0;
+  }
+}

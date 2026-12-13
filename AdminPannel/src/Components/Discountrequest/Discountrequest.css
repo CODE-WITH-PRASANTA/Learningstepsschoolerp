@@ -1,0 +1,613 @@
+
+.discount-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #252a32;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.discount-page * {
+  box-sizing: border-box;
+}
+
+/* SUMMARY CARDS */
+
+.discount-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.discount-card {
+  min-width: 0;
+  min-height: 113px;
+  padding: 20px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .16);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.discount-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .2);
+}
+
+.discount-card.active {
+  border-color: rgba(255, 255, 255, .95);
+  box-shadow: 0 0 0 3px rgba(65, 142, 207, .2);
+}
+
+.discount-card.blue {
+  background: linear-gradient(120deg, #315b87, #193b65);
+}
+
+.discount-card.green {
+  background: linear-gradient(120deg, #286e52, #164737);
+}
+
+.discount-card.red {
+  background: linear-gradient(120deg, #a12b2b, #741c25);
+}
+
+.discount-card.orange {
+  background: linear-gradient(120deg, #a65e0e, #70400c);
+}
+
+.discount-card-title {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.discount-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.discount-card-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, .85);
+  border-radius: 50%;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.discount-card-bottom strong {
+  font-size: 29px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* FILTER TOOLBAR */
+
+.discount-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.discount-filters select,
+.discount-filters input {
+  height: 41px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #d7dce2;
+  border-radius: 5px;
+  background: #fff;
+  color: #424b56;
+  font-size: 14px;
+  outline: none;
+}
+
+.discount-filters select:focus,
+.discount-filters input:focus {
+  border-color: #398fcd;
+  box-shadow: 0 0 0 2px rgba(57, 143, 205, .1);
+}
+
+.discount-filters select:first-child {
+  width: 165px;
+}
+
+.discount-filters select:nth-child(2) {
+  width: 180px;
+}
+
+.discount-filters input {
+  width: 250px;
+  flex: 1 1 180px;
+}
+
+.discount-filters .discount-per-page {
+  width: 155px;
+}
+
+.discount-get-btn {
+  height: 40px;
+  min-width: 60px;
+  border: none;
+  border-radius: 6px;
+  background: #3288c9;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.discount-get-btn:hover {
+  background: #246fa9;
+}
+
+/* PAGINATION */
+
+.discount-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.discount-pagination button {
+  width: 31px;
+  height: 31px;
+  border: none;
+  border-radius: 6px;
+  background: #398fcd;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.discount-pagination button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* EXPORT BUTTONS */
+
+.discount-export-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.discount-export-actions button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: #3288c9;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.discount-export-actions button:hover {
+  background: #246fa9;
+}
+
+/* TABLE BOX */
+
+.discount-table-box {
+  width: 100%;
+  border: 1px solid #d8dde3;
+  border-radius: 3px;
+  overflow: hidden;
+  background: white;
+}
+
+.discount-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #9ebbd2 #f0f3f6;
+}
+
+/* TABLE */
+
+.discount-table {
+  width: 100%;
+  min-width: 1450px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.discount-table thead th {
+  padding: 11px 9px;
+  background: #4298d5;
+  border: 1px solid #d3e0e9;
+  color: white;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.discount-table tbody td {
+  padding: 12px 10px;
+  border: 1px solid #dedede;
+  background: #fff;
+  color: #252a32;
+  font-size: 14px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.discount-table tbody tr:hover td {
+  background: #f5faff;
+}
+
+.discount-student-name {
+  font-weight: 600;
+}
+
+.discount-amount {
+  font-weight: 650;
+  text-align: center;
+}
+
+/* STATUS */
+
+.discount-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.discount-status.pending {
+  background: #fff0d3;
+  color: #a56b09;
+}
+
+.discount-status.approved {
+  background: #d6f4e6;
+  color: #16834e;
+}
+
+.discount-status.rejected {
+  background: #ffe0e0;
+  color: #c33232;
+}
+
+/* ROW ACTIONS */
+
+.discount-row-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.discount-row-actions button {
+  width: 27px;
+  height: 27px;
+  border: none;
+  border-radius: 4px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.approve-action {
+  background: #d8f3e3;
+  color: #14824b;
+}
+
+.reject-action {
+  background: #ffe1e1;
+  color: #c42c2c;
+}
+
+.discount-no-action {
+  color: #999;
+}
+
+/* TOTAL ROW */
+
+.discount-table .discount-total-row td {
+  background: #f4f7fa;
+  font-weight: 700;
+}
+
+.discount-table .discount-total-row .total-label {
+  text-align: right;
+  color: #333;
+}
+
+/* EMPTY RESULT */
+
+.discount-no-results {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #8995a2;
+  white-space: normal;
+}
+
+.discount-no-results span {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf5fc;
+  color: #4298d5;
+  font-size: 25px;
+}
+
+.discount-no-results strong {
+  color: #405c77;
+  font-size: 15px;
+}
+
+.discount-no-results p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* BOTTOM INFO */
+
+.discount-bottom-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 4px;
+  color: #718096;
+  font-size: 12px;
+}
+
+.discount-bottom-info strong {
+  color: #315e85;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .discount-cards {
+    gap: 12px;
+  }
+
+  .discount-card {
+    padding: 15px;
+  }
+
+  .discount-card-title {
+    font-size: 13px;
+  }
+
+  .discount-filters {
+    gap: 8px;
+  }
+
+  .discount-filters input {
+    flex: 1 1 200px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .discount-page {
+    padding: 9px;
+  }
+
+  .discount-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .discount-card {
+    min-height: 100px;
+    padding: 12px;
+    border-radius: 10px;
+    gap: 10px;
+  }
+
+  .discount-card-title {
+    font-size: 11px;
+  }
+
+  .discount-card-bottom {
+    gap: 10px;
+  }
+
+  .discount-card-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 17px;
+  }
+
+  .discount-card-bottom strong {
+    font-size: 24px;
+  }
+
+  /* Filters in mobile */
+  .discount-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .discount-filters select,
+  .discount-filters select:first-child,
+  .discount-filters select:nth-child(2),
+  .discount-filters .discount-per-page,
+  .discount-filters input {
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+    font-size: 12px;
+  }
+
+  .discount-filters input {
+    grid-column: 1 / -1;
+  }
+
+  .discount-get-btn {
+    width: 100%;
+    height: 39px;
+  }
+
+  .discount-pagination {
+    justify-content: flex-end;
+    font-size: 12px;
+  }
+
+  .discount-export-actions {
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  .discount-export-actions button {
+    width: 35px;
+    height: 35px;
+  }
+
+  /* Keep original table layout and scroll */
+  .discount-table {
+    min-width: 1450px;
+  }
+
+  .discount-table thead th {
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+
+  .discount-table tbody td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .discount-bottom-info {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .discount-card {
+    padding: 9px;
+    min-height: 90px;
+  }
+
+  .discount-card-title {
+    font-size: 10px;
+  }
+
+  .discount-card-bottom strong {
+    font-size: 21px;
+  }
+
+  .discount-filters {
+    gap: 7px;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 8mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .discount-page,
+  .discount-page * {
+    visibility: visible;
+  }
+
+  .discount-page {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+  }
+
+  .discount-filters,
+  .discount-export-actions,
+  .discount-actions,
+  .discount-row-actions {
+    display: none !important;
+  }
+
+  .discount-cards {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .discount-card {
+    min-height: 75px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .discount-table-box,
+  .discount-table-scroll {
+    overflow: visible;
+  }
+
+  .discount-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: auto;
+  }
+
+  .discount-table thead th {
+    background: #4298d5 !important;
+    color: white !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    font-size: 8px;
+    padding: 5px 3px;
+  }
+
+  .discount-table tbody td {
+    font-size: 8px;
+    padding: 5px 3px;
+    white-space: normal;
+  }
+
+  .discount-status {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,513 @@
+
+/* =====================================
+   RESULT STRUCTURE
+===================================== */
+
+.rs-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 0 0 35px;
+  background: #ffffff;
+  color: #303b46;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.rs-page *,
+.rs-page *::before,
+.rs-page *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   RADIO SELECTOR
+===================================== */
+
+.rs-mode-selector {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 17px 14px;
+}
+
+.rs-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #252d35;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rs-radio-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rs-custom-radio {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #c7d0d8;
+  border-radius: 50%;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.rs-radio-option input:checked + .rs-custom-radio {
+  border-color: #378fce;
+}
+
+.rs-radio-option input:checked + .rs-custom-radio::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: #378fce;
+}
+
+.rs-radio-option:focus-within .rs-custom-radio {
+  box-shadow: 0 0 0 3px rgba(55, 143, 206, 0.14);
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.rs-table-wrapper {
+  width: calc(100% - 34px);
+  margin: 0 17px;
+  overflow-x: auto;
+  border: 1px solid #d9d9d9;
+}
+
+.rs-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: #ffffff;
+  table-layout: auto;
+}
+
+.rs-table thead th {
+  height: 33px;
+  padding: 8px;
+  background: #439fdb;
+  color: #ffffff;
+  border: 1px solid #d4dce3;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rs-table tbody td {
+  height: 57px;
+  padding: 6px 8px;
+  border: 1px solid #dedede;
+  background: #ffffff;
+  vertical-align: middle;
+}
+
+.rs-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.rs-table tbody tr:hover td {
+  background: #f8fbfd;
+}
+
+.rs-action-heading {
+  width: 120px;
+}
+
+.rs-action-cell {
+  width: 120px;
+  text-align: center;
+}
+
+/* =====================================
+   FLOATING LABEL INPUTS
+===================================== */
+
+.rs-input-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.rs-floating-label {
+  position: absolute;
+  z-index: 1;
+  top: -5px;
+  left: 10px;
+  padding: 0 4px;
+  background: #ffffff;
+  color: #535d66;
+  font-size: 10px;
+  line-height: 12px;
+  pointer-events: none;
+}
+
+.rs-input-wrap input {
+  width: 100%;
+  height: 41px;
+  padding: 11px 12px 7px;
+  border: 1px solid #d8d8d8;
+  border-radius: 7px;
+  outline: none;
+  background: #ffffff;
+  color: #252d35;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.rs-input-wrap input::placeholder {
+  color: #515b64;
+  opacity: 1;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.rs-input-wrap input:focus {
+  border-color: #439fdb;
+  box-shadow: 0 0 0 2px rgba(67, 159, 219, 0.11);
+}
+
+.rs-input-wrap input:hover {
+  border-color: #aebdca;
+}
+
+.rs-input-wrap input.rs-input-error {
+  border-color: #dc5151;
+}
+
+.rs-error-message {
+  display: block;
+  margin: 4px 2px 0;
+  color: #d63d3d;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+/* =====================================
+   DELETE BUTTON
+===================================== */
+
+.rs-delete-btn {
+  width: 29px;
+  height: 31px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #b72e36;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.rs-delete-btn:hover {
+  background: #fff0f0;
+  color: #e03740;
+  transform: translateY(-1px);
+}
+
+.rs-delete-btn:active {
+  transform: scale(0.92);
+}
+
+/* =====================================
+   ADD MORE
+===================================== */
+
+.rs-table tfoot td {
+  height: 48px;
+  border: 1px solid #dedede;
+  background: #ffffff;
+  text-align: center;
+}
+
+.rs-add-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #3675a9;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.rs-add-more-btn:hover {
+  color: #168ccf;
+  transform: translateY(-1px);
+}
+
+.rs-plus-icon {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+/* =====================================
+   SAVE BUTTON
+===================================== */
+
+.rs-save-section {
+  width: 100%;
+  padding: 20px 17px 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.rs-save-btn {
+  min-width: 69px;
+  height: 41px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 6px;
+  background: #378fce;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.rs-save-btn:hover {
+  background: #247fbd;
+  box-shadow: 0 4px 10px rgba(55, 143, 206, 0.18);
+  transform: translateY(-1px);
+}
+
+.rs-save-btn:active {
+  transform: scale(0.97);
+}
+
+/* =====================================
+   SAVE MESSAGE
+===================================== */
+
+.rs-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 5px;
+  background: #fff2f0;
+  color: #bd4242;
+  font-size: 12px;
+  animation: rsFadeIn 0.25s ease;
+}
+
+.rs-toast-success {
+  background: #edf8f1;
+  color: #287a49;
+}
+
+.rs-toast button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* =====================================
+   MOBILE LAYOUT
+===================================== */
+
+.rs-mobile-list {
+  display: none;
+}
+
+@keyframes rsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .rs-mode-selector {
+    padding: 16px 13px;
+    gap: 19px;
+  }
+
+  .rs-radio-option {
+    font-size: 14px;
+  }
+
+  .rs-table-wrapper {
+    display: none;
+  }
+
+  .rs-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 13px;
+  }
+
+  .rs-mobile-card {
+    width: 100%;
+    padding: 0;
+    border: 1px solid #d9e3eb;
+    border-radius: 7px;
+    background: #ffffff;
+    overflow: hidden;
+    animation: rsFadeIn 0.25s ease;
+  }
+
+  .rs-mobile-card-header {
+    min-height: 42px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #439fdb;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .rs-mobile-card-header .rs-delete-btn {
+    color: #ffffff;
+  }
+
+  .rs-mobile-card-header .rs-delete-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .rs-mobile-fields {
+    padding: 18px 12px 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 11px;
+  }
+
+  .rs-mobile-fields > div {
+    min-width: 0;
+  }
+
+  .rs-mobile-fields > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .rs-mobile-fields .rs-input-wrap input {
+    height: 43px;
+    font-size: 13px;
+  }
+
+  .rs-mobile-add {
+    align-self: center;
+    margin: 2px auto 0;
+    padding: 10px 16px;
+    border: 1px solid #dce8f0;
+    border-radius: 6px;
+    background: #f8fbfd;
+  }
+
+  .rs-save-section {
+    padding: 20px 13px 25px;
+    gap: 10px;
+  }
+
+  .rs-save-btn {
+    width: 100%;
+    height: 43px;
+  }
+
+  .rs-toast {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .rs-mobile-fields {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .rs-mobile-fields > div:first-child {
+    grid-column: auto;
+  }
+
+  .rs-mode-selector {
+    gap: 14px;
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (min-width: 651px) and (max-width: 900px) {
+  .rs-table-wrapper {
+    width: calc(100% - 24px);
+    margin: 0 12px;
+  }
+
+  .rs-table {
+    min-width: 620px;
+  }
+
+  .rs-table tbody td {
+    padding: 6px;
+  }
+
+  .rs-input-wrap input {
+    font-size: 12px;
+  }
+
+  .rs-save-section {
+    padding-right: 12px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-page *,
+  .rs-page *::before,
+  .rs-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

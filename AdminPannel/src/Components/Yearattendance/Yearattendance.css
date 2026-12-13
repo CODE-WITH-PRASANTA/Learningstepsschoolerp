@@ -1,0 +1,499 @@
+
+/* ==========================================
+   YEAR ATTENDANCE
+   Clean White + Light Grey + Blue Theme
+========================================== */
+
+.ya-page {
+  width: 100%;
+  min-height: 450px;
+  padding: 10px 12px 25px;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #30343b;
+  box-sizing: border-box;
+}
+
+.ya-page * {
+  box-sizing: border-box;
+}
+
+/* FILTER SECTION */
+
+.ya-filter-area {
+  width: 100%;
+}
+
+.ya-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* SELECT BOXES */
+
+.ya-filter-item {
+  position: relative;
+  height: 34px;
+}
+
+.ya-filter-item select {
+  width: 100%;
+  height: 34px;
+  padding: 0 32px 0 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #525c68;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ya-filter-item select:hover {
+  border-color: #9bb6d1;
+}
+
+.ya-filter-item select:focus {
+  border-color: #3985c7;
+  box-shadow: 0 0 0 2px rgba(57, 133, 199, 0.12);
+}
+
+/* CLASS */
+
+.ya-class-filter {
+  width: 278px;
+}
+
+.ya-class-filter select {
+  background-color: #eef2f5;
+  color: #345477;
+  font-weight: 600;
+}
+
+/* CATEGORY */
+
+.ya-category-filter {
+  width: 280px;
+}
+
+.ya-category-filter select {
+  border-color: #3784c5;
+}
+
+/* SECTION */
+
+.ya-section-filter {
+  width: 279px;
+}
+
+.ya-section-filter select {
+  padding-left: 17px;
+}
+
+.ya-section-filter option {
+  color: #333333;
+}
+
+/* GET BUTTON */
+
+.ya-get-btn {
+  height: 34px;
+  min-width: 33px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 6px;
+  background: #3989ca;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ya-get-btn:hover {
+  background: #2875b4;
+}
+
+.ya-get-btn:active {
+  transform: scale(0.96);
+}
+
+/* ERROR */
+
+.ya-error {
+  margin-top: 12px;
+  color: #dc4545;
+  font-size: 13px;
+}
+
+/* EMPTY STATE */
+
+.ya-empty-state {
+  width: 100%;
+  padding: 42px 10px 20px;
+  text-align: center;
+  color: #252525;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* ==========================================
+   ATTENDANCE RESULT
+========================================== */
+
+.ya-result-section {
+  width: 100%;
+  margin-top: 30px;
+  animation: yaFadeIn 0.35s ease both;
+}
+
+@keyframes yaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ya-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.ya-result-header h3 {
+  margin: 0 0 6px;
+  color: #303b49;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.ya-result-header p {
+  margin: 0;
+  color: #77818d;
+  font-size: 13px;
+}
+
+.ya-reset-btn {
+  padding: 9px 15px;
+  background: #ffffff;
+  border: 1px solid #d7dce2;
+  border-radius: 5px;
+  color: #4d5967;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ya-reset-btn:hover {
+  color: #ffffff;
+  background: #3989ca;
+  border-color: #3989ca;
+}
+
+/* TABLE TOOLBAR */
+
+.ya-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ya-student-count {
+  color: #687482;
+  font-size: 13px;
+}
+
+.ya-student-count strong {
+  color: #3989ca;
+}
+
+.ya-table-toolbar input {
+  width: 230px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d6dce3;
+  border-radius: 5px;
+  outline: none;
+  font-size: 13px;
+  color: #414b57;
+  transition: 0.2s ease;
+}
+
+.ya-table-toolbar input:focus {
+  border-color: #3989ca;
+  box-shadow: 0 0 0 2px rgba(57, 137, 202, 0.1);
+}
+
+/* TABLE */
+
+.ya-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e1e5e9;
+  border-radius: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ya-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+.ya-table th {
+  padding: 13px 12px;
+  background: #f0f4f7;
+  color: #46586b;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid #dce2e8;
+}
+
+.ya-table td {
+  padding: 13px 12px;
+  color: #596574;
+  background: #ffffff;
+  white-space: nowrap;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.ya-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ya-table tbody tr:hover td {
+  background: #f6faff;
+}
+
+.ya-table .ya-student-name {
+  text-align: left;
+  min-width: 155px;
+}
+
+.ya-table .ya-average-heading {
+  background: #e7f1fa;
+  color: #2878b9;
+}
+
+.ya-average-cell {
+  color: #2878b9 !important;
+  font-weight: 700;
+  background: #f5faff !important;
+}
+
+/* PERCENTAGE */
+
+.ya-percentage {
+  display: inline-block;
+  min-width: 43px;
+  padding: 5px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ya-high {
+  color: #218653;
+  background: #e9f7ef;
+}
+
+.ya-medium {
+  color: #bd8120;
+  background: #fff5df;
+}
+
+.ya-low {
+  color: #d34c4c;
+  background: #fff0f0;
+}
+
+.ya-no-data {
+  padding: 30px !important;
+  text-align: center;
+  color: #858e99 !important;
+}
+
+/* LEGEND */
+
+.ya-table-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 15px;
+  color: #687482;
+  font-size: 12px;
+}
+
+.ya-table-note span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ya-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.ya-green-dot {
+  background: #218653;
+}
+
+.ya-orange-dot {
+  background: #d99b32;
+}
+
+.ya-red-dot {
+  background: #d34c4c;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+  .ya-filter-row {
+    gap: 12px;
+  }
+
+  .ya-class-filter,
+  .ya-category-filter,
+  .ya-section-filter {
+    flex: 1 1 200px;
+    width: auto;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .ya-page {
+    padding: 10px 8px 25px;
+  }
+
+  .ya-filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 9px;
+    width: 100%;
+  }
+
+  .ya-filter-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ya-filter-item select {
+    width: 100%;
+    font-size: 13px;
+    padding-left: 10px;
+  }
+
+  .ya-class-filter,
+  .ya-category-filter,
+  .ya-section-filter {
+    width: 100%;
+    flex: none;
+  }
+
+  .ya-section-filter {
+    grid-column: 1 / 2;
+  }
+
+  .ya-get-btn {
+    width: 100%;
+    height: 36px;
+    grid-column: 2 / 3;
+    align-self: center;
+  }
+
+  .ya-empty-state {
+    padding-top: 42px;
+    font-size: 15px;
+  }
+
+  .ya-result-section {
+    margin-top: 25px;
+  }
+
+  .ya-result-header {
+    align-items: flex-start;
+  }
+
+  .ya-result-header h3 {
+    font-size: 17px;
+  }
+
+  .ya-reset-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .ya-table-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ya-table-toolbar input {
+    width: 100%;
+  }
+
+  .ya-table {
+    min-width: 1050px;
+  }
+
+  .ya-table th,
+  .ya-table td {
+    padding: 11px 10px;
+  }
+
+  .ya-table-note {
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .ya-filter-row {
+    gap: 9px 7px;
+  }
+
+  .ya-filter-item select {
+    font-size: 12px;
+  }
+
+  .ya-get-btn {
+    font-size: 13px;
+  }
+
+  .ya-result-header {
+    flex-direction: column;
+  }
+}

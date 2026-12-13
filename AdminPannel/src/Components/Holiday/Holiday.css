@@ -1,0 +1,604 @@
+
+.holiday-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #f4f5fc;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263445;
+}
+
+.holiday-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e2e5eb;
+  border-radius: 12px;
+}
+
+.holiday-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  font-size: 13px;
+}
+
+.holiday-table th {
+  padding: 11px 9px;
+  background: #2d70ae;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+}
+
+.holiday-table th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.holiday-table th:last-child {
+  border-top-right-radius: 10px;
+  border-right: none;
+}
+
+.holiday-table td {
+  height: 43px;
+  padding: 8px 9px;
+  border-bottom: 1px solid #e8e8e8;
+  border-right: 1px solid #ededed;
+  color: #27313d;
+  white-space: nowrap;
+}
+
+.holiday-table td:last-child {
+  border-right: none;
+}
+
+.holiday-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.holiday-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.holiday-empty {
+  height: 75px !important;
+  text-align: center;
+  color: #7b8794 !important;
+}
+
+/* Table actions */
+
+.holiday-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.holiday-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s ease;
+}
+
+.holiday-edit-btn {
+  width: 25px;
+  height: 27px;
+  background: transparent;
+  color: #3975a8;
+}
+
+.holiday-edit-btn:hover {
+  color: #15558f;
+  transform: scale(1.08);
+}
+
+.holiday-delete-btn {
+  width: 25px;
+  height: 27px;
+  border-radius: 8px !important;
+  background: #e84b4b;
+  color: #fff;
+}
+
+.holiday-delete-btn:hover {
+  background: #c92e2e;
+}
+
+/* Floating Add button */
+
+.holiday-floating-add {
+  position: fixed;
+  right: 52px;
+  top: 58%;
+  z-index: 50;
+  width: 51px;
+  height: 51px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #3287c9;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(38, 111, 172, 0.18);
+  transition: 0.2s ease;
+}
+
+.holiday-floating-add:hover {
+  background: #206da9;
+  transform: scale(1.06);
+}
+
+/* Common popup overlay */
+
+.holiday-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(12, 23, 39, 0.48);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-sizing: border-box;
+  animation: holidayFadeIn 0.18s ease;
+}
+
+@keyframes holidayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Add / Edit modal */
+
+.holiday-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: min(90vh, 760px);
+  max-height: min(90dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.22);
+  animation: holidayModalIn 0.2s ease;
+}
+
+@keyframes holidayModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.holiday-modal-header {
+  flex-shrink: 0;
+  min-height: 62px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e9edf2;
+  background: #fff;
+}
+
+.holiday-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #2d70ae;
+}
+
+.holiday-modal-heading h2 {
+  margin: 0;
+  color: #25364a;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.holiday-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.holiday-close-btn {
+  width: 35px;
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #394452;
+  cursor: pointer;
+}
+
+.holiday-close-btn:hover {
+  background: #f0f2f5;
+}
+
+.holiday-header-submit {
+  display: none;
+  height: 35px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 7px;
+  background: #2d7fbd;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.holiday-header-submit:hover {
+  background: #21689e;
+}
+
+/* Form */
+
+.holiday-form {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.holiday-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.holiday-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.holiday-field label {
+  color: #354357;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.holiday-field label span {
+  color: #e04444;
+}
+
+.holiday-field input,
+.holiday-field select {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #d7dfe8;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #28384a;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.holiday-field input:focus,
+.holiday-field select:focus {
+  border-color: #398ac5;
+  box-shadow: 0 0 0 3px rgba(57, 138, 197, 0.12);
+}
+
+.holiday-form-error {
+  margin: 0 0 12px;
+  color: #d93636;
+  font-size: 13px;
+}
+
+.holiday-modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid #e9edf2;
+  background: #fff;
+}
+
+.holiday-cancel-btn,
+.holiday-submit-btn,
+.holiday-confirm-delete {
+  min-height: 38px;
+  padding: 0 17px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.holiday-cancel-btn {
+  border: 1px solid #d65a5a;
+  background: #fff;
+  color: #c43c3c;
+}
+
+.holiday-cancel-btn:hover {
+  background: #fff1f1;
+}
+
+.holiday-submit-btn {
+  border: 1px solid #2d7fbd;
+  background: #2d7fbd;
+  color: #fff;
+}
+
+.holiday-submit-btn:hover {
+  background: #21689e;
+}
+
+/* Delete popup */
+
+.holiday-delete-overlay {
+  display: block;
+}
+
+.holiday-delete-modal {
+  position: fixed;
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.25);
+  animation: holidayFadeIn 0.16s ease;
+}
+
+.holiday-delete-header {
+  flex-shrink: 0;
+  min-height: 53px;
+  padding: 9px 13px 9px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.holiday-delete-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #263648;
+}
+
+.holiday-delete-content {
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.holiday-delete-content svg {
+  color: #e1a12c;
+}
+
+.holiday-delete-content p {
+  margin: 10px 0 5px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.holiday-delete-content span {
+  color: #87919d;
+  font-size: 12px;
+}
+
+.holiday-delete-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 12px 15px;
+  border-top: 1px solid #edf0f3;
+}
+
+.holiday-confirm-delete {
+  border: 1px solid #e24747;
+  background: #e24747;
+  color: #fff;
+}
+
+.holiday-confirm-delete:hover {
+  background: #c92f2f;
+}
+
+/* Laptop */
+
+@media (max-width: 1366px) {
+  .holiday-floating-add {
+    right: 32px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  .holiday-page {
+    padding: 10px;
+  }
+
+  .holiday-floating-add {
+    right: 24px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .holiday-page {
+    padding: 8px;
+    overflow-x: hidden;
+  }
+
+  .holiday-table-wrapper {
+    border-radius: 9px;
+  }
+
+  .holiday-table {
+    min-width: 700px;
+    font-size: 12px;
+  }
+
+  .holiday-table th {
+    padding: 11px 8px;
+  }
+
+  .holiday-table td {
+    height: 44px;
+    padding: 8px;
+  }
+
+  .holiday-actions {
+    gap: 10px;
+  }
+
+  .holiday-floating-add {
+    right: 18px;
+    bottom: 25px;
+    top: auto;
+    width: 52px;
+    height: 52px;
+  }
+
+  .holiday-overlay {
+    padding: 10px;
+  }
+
+  .holiday-modal {
+    width: 100%;
+    max-width: none;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 11px;
+  }
+
+  .holiday-modal-header {
+    min-height: 60px;
+    padding: 11px 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .holiday-modal-heading {
+    gap: 7px;
+  }
+
+  .holiday-modal-heading h2 {
+    font-size: 16px;
+  }
+
+  /* Mobile order: Add/Update -> X */
+  .holiday-header-actions {
+    gap: 5px;
+  }
+
+  .holiday-header-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 13px;
+  }
+
+  .holiday-close-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .holiday-modal-body {
+    padding: 16px 14px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .holiday-field {
+    margin-bottom: 16px;
+  }
+
+  .holiday-field input,
+  .holiday-field select {
+    height: 45px;
+    font-size: 14px;
+  }
+
+  /* Desktop footer actions hidden on mobile.
+     Header submit button remains visible. */
+  .holiday-modal-footer {
+    display: none;
+  }
+
+  .holiday-delete-modal {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .holiday-delete-header {
+    min-height: 52px;
+  }
+
+  .holiday-delete-content {
+    padding: 17px 12px;
+  }
+
+  .holiday-delete-footer {
+    padding: 12px;
+  }
+
+  .holiday-cancel-btn,
+  .holiday-confirm-delete {
+    min-height: 42px;
+    min-width: 90px;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+  .holiday-modal-heading h2 {
+    font-size: 14px;
+  }
+
+  .holiday-header-submit {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .holiday-modal-header {
+    padding: 9px;
+  }
+}

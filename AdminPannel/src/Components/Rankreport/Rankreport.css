@@ -1,0 +1,439 @@
+
+/* =========================================
+   RANK REPORT - PROFESSIONAL SLIM UI
+========================================= */
+
+.rankReport {
+  width: 100%;
+  min-height: 100%;
+  padding: 16px 20px;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #344054;
+}
+
+/* FILTER BAR */
+
+.rankReport__filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+/* ALL DROPDOWNS */
+
+.rankReport__field {
+  position: relative;
+  height: 40px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  background: #fff;
+  border: 1px solid #d9e0e7;
+  border-radius: 5px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rankReport__field:hover {
+  border-color: #9cb6cc;
+}
+
+.rankReport__field:focus-within {
+  border-color: #388bc9;
+  box-shadow: 0 0 0 2px rgba(56, 139, 201, 0.09);
+}
+
+.rankReport__field select,
+.rankReport__field input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 30px 0 11px;
+  border: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #475467;
+  box-sizing: border-box;
+}
+
+.rankReport__field select {
+  cursor: pointer;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rankReport__field select option {
+  background: #fff;
+  color: #344054;
+  padding: 8px;
+}
+
+.rankReport__field select:disabled {
+  cursor: not-allowed;
+  color: #a0aab5;
+  opacity: 0.7;
+}
+
+/* CLEAN DROPDOWN ARROW */
+
+.rankReport__field::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 14px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.7px solid #8996a5;
+  border-bottom: 1.7px solid #8996a5;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.rankReport__field:has(input)::after {
+  display: none;
+}
+
+/* CLASS */
+
+.rankReport__class {
+  flex: 0.8;
+  min-width: 85px;
+  max-width: 150px;
+  background: #f5f8fa;
+}
+
+.rankReport__class select {
+  font-weight: 600;
+  color: #385a78;
+}
+
+/* STREAM */
+
+.rankReport__stream {
+  flex: 1.1;
+  min-width: 125px;
+}
+
+.rankReport__stream select {
+  padding-right: 38px;
+}
+
+.rankReport__required {
+  position: absolute;
+  right: 28px;
+  top: 10px;
+  font-size: 13px;
+  color: #df6259;
+  pointer-events: none;
+}
+
+/* SECTION */
+
+.rankReport__section {
+  flex: 1;
+  min-width: 115px;
+}
+
+/* EXAM */
+
+.rankReport__exam {
+  flex: 1.15;
+  min-width: 130px;
+}
+
+/* SUBJECT */
+
+.rankReport__subject {
+  flex: 1.1;
+  min-width: 125px;
+}
+
+/* NAME */
+
+.rankReport__name {
+  flex: 1;
+  min-width: 110px;
+  background: #f5f8fa;
+}
+
+.rankReport__name input {
+  padding-right: 30px;
+  font-weight: 600;
+  color: #385a78;
+}
+
+.rankReport__name input::placeholder {
+  color: #385a78;
+  opacity: 1;
+}
+
+.rankReport__clear {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-size: 19px;
+  line-height: 1;
+  color: #9aa5b1;
+  cursor: pointer;
+}
+
+.rankReport__clear:hover {
+  color: #d9534f;
+}
+
+/* GET BUTTON */
+
+.rankReport__getBtn {
+  flex: 0 0 auto;
+  height: 40px;
+  min-width: 54px;
+  padding: 0 15px;
+  border: 1px solid #368bd0;
+  border-radius: 5px;
+  background: #368bd0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rankReport__getBtn:hover {
+  background: #2879bb;
+  border-color: #2879bb;
+}
+
+.rankReport__getBtn:active {
+  transform: scale(0.97);
+}
+
+/* ERROR */
+
+.rankReport__error {
+  margin-bottom: 12px;
+  padding: 10px 13px;
+  border: 1px solid #f1d0cb;
+  border-radius: 5px;
+  background: #fff5f3;
+  color: #c84d43;
+  font-size: 12px;
+}
+
+/* TABLE */
+
+.rankReport__tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #c4d0da #f5f7f9;
+}
+
+.rankReport__table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.rankReport__table thead th {
+  height: 41px;
+  padding: 10px 10px;
+  background: #419cdb;
+  border: 1px solid #d2e0ea;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rankReport__table tbody td {
+  padding: 12px 10px;
+  border: 1px solid #e9edf1;
+  color: #526071;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.rankReport__table tbody tr:not(.rankReport__initialRow):hover {
+  background: #f5faff;
+}
+
+.rankReport__initialRow td {
+  height: 42px;
+  border: none;
+}
+
+.rankReport__studentName {
+  color: #344e68 !important;
+  font-weight: 600;
+}
+
+.rankReport__percentage {
+  color: #259a75;
+  font-weight: 600;
+}
+
+/* RANK */
+
+.rankReport__rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #eef2f6;
+  color: #536477;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rankReport__rank--first {
+  background: #fff3d6;
+  color: #b17a12;
+}
+
+.rankReport__rank--second {
+  background: #edf0f4;
+  color: #68778a;
+}
+
+.rankReport__rank--third {
+  background: #f9e9df;
+  color: #ae7043;
+}
+
+/* EMPTY STATE */
+
+.rankReport__empty {
+  height: 150px;
+  text-align: center !important;
+  vertical-align: middle;
+}
+
+.rankReport__empty strong {
+  display: block;
+  color: #526071;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.rankReport__empty span {
+  display: block;
+  color: #98a2b0;
+  font-size: 12px;
+}
+
+/* FOOTER */
+
+.rankReport__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 2px;
+  color: #8793a1;
+  font-size: 12px;
+}
+
+.rankReport__footer strong {
+  color: #43576b;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1150px) {
+  .rankReport__filters {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .rankReport__class {
+    flex: 0 0 90px;
+  }
+
+  .rankReport__stream,
+  .rankReport__section,
+  .rankReport__exam,
+  .rankReport__subject,
+  .rankReport__name {
+    flex: 1 1 145px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rankReport {
+    padding: 14px;
+  }
+
+  .rankReport__filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .rankReport__field {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+  }
+
+  .rankReport__class,
+  .rankReport__stream,
+  .rankReport__section,
+  .rankReport__exam,
+  .rankReport__subject,
+  .rankReport__name {
+    max-width: none;
+    flex: initial;
+  }
+
+  .rankReport__getBtn {
+    width: 100%;
+    height: 40px;
+  }
+
+  .rankReport__table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 380px) {
+  .rankReport {
+    padding: 10px;
+  }
+
+  .rankReport__filters {
+    gap: 8px;
+  }
+
+  .rankReport__field select,
+  .rankReport__field input {
+    font-size: 12px;
+    padding-left: 8px;
+  }
+
+  .rankReport__required {
+    right: 25px;
+  }
+}

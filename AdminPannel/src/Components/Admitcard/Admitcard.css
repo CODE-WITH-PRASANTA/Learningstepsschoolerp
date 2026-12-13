@@ -1,0 +1,847 @@
+
+/* =========================================
+   ADMIT CARD MANAGEMENT
+   Premium Blue Theme
+========================================= */
+
+.admit-page {
+  width: 100%;
+  min-height: 500px;
+  padding: 20px;
+  background: #ffffff;
+  color: #26364e;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.admit-page *,
+.admit-page *::before,
+.admit-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PRINT ORIENTATION
+========================================= */
+
+.admit-orientation {
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.admit-orientation-title {
+  display: block;
+  margin-bottom: 8px;
+  color: #26364e;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admit-radio-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.admit-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #343b46;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.admit-radio:hover {
+  color: #378dcc;
+}
+
+.admit-radio input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #378dcc;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   FILTER WRAPPER
+========================================= */
+
+.admit-filter-wrapper {
+  width: 100%;
+  position: relative;
+  z-index: 5;
+}
+
+.admit-filter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* =========================================
+   SELECT BOX
+========================================= */
+
+.admit-select-box {
+  position: relative;
+  height: 41px;
+
+  flex: 1 1 135px;
+  min-width: 0;
+  max-width: 190px;
+
+  display: flex;
+  align-items: center;
+
+  background: #f4f6f8;
+  border: 1px solid #d2dbe3;
+  border-radius: 8px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.admit-select-box:hover {
+  border-color: #8abbe0;
+  background: #ffffff;
+}
+
+.admit-select-box:focus-within {
+  border-color: #378dcc;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(55, 141, 204, 0.10);
+}
+
+/* Dropdown */
+
+.admit-select-box select {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  padding: 0 38px 0 14px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  outline: none;
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #38516e;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dropdown Arrow */
+
+.admit-select-box > svg {
+  position: absolute;
+
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 18px;
+  height: 18px;
+
+  color: #8795a5;
+
+  pointer-events: none;
+  z-index: 2;
+
+  flex-shrink: 0;
+}
+
+/* Sort Select */
+
+.admit-sort-box {
+  border-color: #378dcc;
+  background: #ffffff;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.admit-get-btn,
+.admit-date-btn,
+.admit-print-btn {
+  min-height: 41px;
+
+  border: none;
+  border-radius: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+  padding: 0 17px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  flex-shrink: 0;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.admit-get-btn {
+  min-width: 48px;
+  background: #378dcc;
+  color: #ffffff;
+}
+
+.admit-get-btn:hover {
+  background: #216eae;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(55, 141, 204, 0.2);
+}
+
+.admit-get-btn:active,
+.admit-date-btn:active,
+.admit-print-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.admit-filter-spacer {
+  flex: 1 1 10px;
+  min-width: 0;
+}
+
+.admit-date-btn {
+  background: #378dcc;
+  color: #ffffff;
+  padding: 0 20px;
+}
+
+.admit-date-btn:hover {
+  background: #216eae;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(55, 141, 204, 0.2);
+}
+
+.admit-print-btn {
+  background: #378dcc;
+  color: #ffffff;
+  padding: 0 19px;
+}
+
+.admit-print-btn:disabled {
+  background: #a8cce8;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.admit-print-btn:not(:disabled):hover {
+  background: #216eae;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(55, 141, 204, 0.2);
+}
+
+.admit-get-btn:focus-visible,
+.admit-date-btn:focus-visible,
+.admit-print-btn:focus-visible,
+.admit-cancel-btn:focus-visible,
+.admit-save-btn:focus-visible {
+  outline: 3px solid rgba(55, 141, 204, 0.25);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   STUDENT TABLE
+========================================= */
+
+.admit-table-section {
+  width: 100%;
+  margin-top: 15px;
+  animation: admitFade 0.35s ease;
+}
+
+.admit-table-responsive {
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  border-radius: 5px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #a8cce8 #f1f5f9;
+}
+
+.admit-table-responsive::-webkit-scrollbar {
+  height: 7px;
+}
+
+.admit-table-responsive::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.admit-table-responsive::-webkit-scrollbar-thumb {
+  background: #a8cce8;
+  border-radius: 10px;
+}
+
+.admit-table {
+  width: 100%;
+  min-width: 850px;
+
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.admit-table thead {
+  background: #429bd8;
+  color: #ffffff;
+}
+
+.admit-table th {
+  height: 43px;
+  padding: 11px 13px;
+
+  border: 1px solid #c6d9e8;
+
+  text-align: left;
+  font-size: 13px;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+.admit-table td {
+  padding: 12px;
+
+  border: 1px solid #e3eaf0;
+
+  font-size: 14px;
+  color: #354b62;
+}
+
+.admit-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.admit-table tbody tr:hover {
+  background: #f4faff;
+}
+
+.admit-checkbox-column {
+  width: 55px;
+  text-align: center !important;
+}
+
+.admit-table input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+
+  margin: 0;
+
+  accent-color: #378dcc;
+  cursor: pointer;
+}
+
+.admit-table thead input[type="checkbox"] {
+  accent-color: #ffffff;
+}
+
+.admit-empty-row td {
+  height: 5px;
+  padding: 0;
+  border-top: none;
+  border-bottom: none;
+}
+
+.admit-empty-message {
+  padding: 14px 10px;
+
+  text-align: center;
+
+  color: #8997a7;
+  font-size: 13px;
+}
+
+/* =========================================
+   EXAM DATE TIME MODAL
+========================================= */
+
+.admit-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px;
+
+  background: rgba(20, 35, 55, 0.45);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  animation: admitFade 0.25s ease;
+}
+
+.admit-modal {
+  width: 100%;
+  max-width: 440px;
+
+  background: #ffffff;
+
+  border-radius: 14px;
+  overflow: hidden;
+
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.20);
+
+  animation: admitModalIn 0.3s ease;
+}
+
+.admit-modal-header {
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+.admit-modal-header h3 {
+  margin: 0 0 5px;
+
+  color: #26364e;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admit-modal-header p {
+  margin: 0;
+
+  color: #8b98a7;
+  font-size: 13px;
+}
+
+.admit-modal-close {
+  width: 35px;
+  height: 35px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #f1f5f9;
+  color: #596a7c;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.admit-modal-close:hover {
+  background: #ffe9eb;
+  color: #dc414b;
+  transform: rotate(90deg);
+}
+
+.admit-modal-body {
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admit-modal-body label {
+  margin-top: 6px;
+
+  color: #46566b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admit-modal-body > input,
+.admit-time-input {
+  width: 100%;
+  height: 43px;
+
+  padding: 0 12px;
+
+  border: 1px solid #dce4ec;
+  border-radius: 8px;
+
+  outline: none;
+  background: #ffffff;
+
+  transition: 0.2s ease;
+}
+
+.admit-modal-body > input:focus,
+.admit-time-input:focus-within {
+  border-color: #378dcc;
+  box-shadow: 0 0 0 3px rgba(55, 141, 204, 0.09);
+}
+
+.admit-time-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #8191a3;
+}
+
+.admit-time-input input {
+  width: 100%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+/* Modal Actions */
+
+.admit-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  padding: 15px 22px 20px;
+}
+
+.admit-cancel-btn,
+.admit-save-btn {
+  min-height: 40px;
+
+  padding: 10px 20px;
+
+  border: none;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.admit-cancel-btn {
+  background: #f0f2f5;
+  color: #566477;
+}
+
+.admit-cancel-btn:hover {
+  background: #e1e6ec;
+}
+
+.admit-save-btn {
+  background: #378dcc;
+  color: #ffffff;
+}
+
+.admit-save-btn:hover {
+  background: #216eae;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes admitFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes admitModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+  .admit-filter {
+    gap: 12px;
+  }
+
+  .admit-select-box {
+    flex: 1 1 calc(33.33% - 12px);
+    max-width: none;
+  }
+
+  .admit-filter-spacer {
+    display: none;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .admit-page {
+    padding: 15px;
+  }
+
+  .admit-orientation {
+    margin-bottom: 18px;
+  }
+
+  .admit-radio-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .admit-radio {
+    font-size: 13px;
+  }
+
+  .admit-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .admit-select-box {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: unset;
+  }
+
+  .admit-get-btn {
+    width: 100%;
+  }
+
+  .admit-date-btn,
+  .admit-print-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .admit-table {
+    min-width: 800px;
+  }
+
+  .admit-modal {
+    max-width: 420px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .admit-page {
+    padding: 12px;
+  }
+
+  .admit-orientation-title {
+    font-size: 14px;
+  }
+
+  .admit-radio {
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .admit-filter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .admit-select-box {
+    height: 44px;
+    width: 100%;
+  }
+
+  .admit-select-box select {
+    font-size: 13px;
+    padding-left: 12px;
+    padding-right: 38px;
+  }
+
+  .admit-select-box > svg {
+    right: 10px;
+  }
+
+  .admit-get-btn,
+  .admit-date-btn,
+  .admit-print-btn {
+    width: 100%;
+    height: 43px;
+    font-size: 13px;
+  }
+
+  .admit-table {
+    min-width: 780px;
+  }
+
+  .admit-empty-message {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Modal */
+
+  .admit-modal-overlay {
+    padding: 13px;
+  }
+
+  .admit-modal {
+    max-width: 100%;
+    border-radius: 12px;
+  }
+
+  .admit-modal-header {
+    padding: 17px;
+  }
+
+  .admit-modal-header h3 {
+    font-size: 16px;
+  }
+
+  .admit-modal-body {
+    padding: 17px;
+  }
+
+  .admit-modal-actions {
+    padding: 12px 17px 17px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 350px) {
+  .admit-page {
+    padding: 9px;
+  }
+
+  .admit-radio {
+    font-size: 11px;
+  }
+
+  .admit-select-box select {
+    font-size: 12px;
+  }
+
+  .admit-get-btn,
+  .admit-date-btn,
+  .admit-print-btn {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+
+  .admit-modal-header,
+  .admit-modal-body {
+    padding: 14px;
+  }
+
+  .admit-modal-actions {
+    padding: 10px 14px 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .admit-page *,
+  .admit-page *::before,
+  .admit-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   PRINT STYLES
+========================================= */
+
+@media print {
+  .admit-orientation,
+  .admit-filter-wrapper,
+  .admit-modal-overlay,
+  .admit-empty-message {
+    display: none !important;
+  }
+
+  .admit-page {
+    padding: 0;
+    min-height: auto;
+  }
+
+  .admit-table-responsive {
+    overflow: visible;
+  }
+
+  .admit-table {
+    width: 100%;
+    min-width: 100%;
+  }
+}
